@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="<%= lang === 'en' ? 'en-CA' : 'fr-CA' %>">
+<head>
+<meta charset="utf-8">
+<base href="<%= tenantRoot %>">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title><%= t.admin %> · <%= t.brand %></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="public/css/site.css">
+</head>
+<body class="admin">
+<header class="top">
+  <a class="mark" href="<%= homeHref %>"><span class="mark-glyph" aria-hidden="true">P<span>$</span></span><span class="mark-word"><%= t.admin %></span></a>
+  <span class="admin-links">
+    <a class="lang" href="admin?lang=<%= lang === 'en' ? 'fr' : 'en' %>"><%= t.other_language %></a>
+    <a class="lang" href="<%= homeHref %>" target="_blank" rel="noopener"><%= t.admin_view %></a>
+  </span>
+</header>
+<main class="admin-main">
+  <p class="admin-intro"><%= t.admin_intro %></p>
+  <form id="copy-form" novalidate data-saving="<%= t.saving %>" data-saved="<%= t.saved %>" data-save="<%= t.save %>" data-error="<%= t.server_error %>">
+    <% fields.forEach(function (field) { %>
+    <fieldset>
+      <legend><%= t.fields[field] %></legend>
+      <% ['fr', 'en'].forEach(function (l) { var key = field + '_' + l; var long = defaults[key].length > 60; %>
+      <label>
+        <span><%= l.toUpperCase() %></span>
+        <% if (long) { %>
+        <textarea name="<%= key %>" rows="3" maxlength="<%= limit %>" placeholder="<%= defaults[key] %>"><%= words[key] === defaults[key] ? '' : words[key] %></textarea>
+        <% } else { %>
+        <input name="<%= key %>" maxlength="<%= limit %>" placeholder="<%= defaults[key] %>" value="<%= words[key] === defaults[key] ? '' : words[key] %>">
+        <% } %>
+      </label>
+      <% }) %>
+    </fieldset>
+    <% }) %>
+    <div class="admin-bar">
+      <button type="submit"><%= t.save %></button>
+      <span class="toast" role="status" aria-live="polite"></span>
+    </div>
+  </form>
+</main>
+<script src="public/js/admin.js"></script>
+</body>
+</html>

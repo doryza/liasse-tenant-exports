@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="<%= lang === 'en' ? 'en-CA' : 'fr-CA' %>">
+<head>
+<meta charset="utf-8">
+<base href="<%= tenantRoot %>">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title><%= t.brand %></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="public/css/site.css">
+</head>
+<body>
+<main class="lost">
+  <span class="mark-glyph" aria-hidden="true">P<span>$</span></span>
+  <h1><%= errorText %></h1>
+  <p><a href="<%= homeHref %>"><%= t.back_home %></a></p>
+</main>
+</body>
+</html>
