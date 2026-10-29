@@ -11,26 +11,6 @@ function tenantPath(req, target) {
   return String(req.baseUrl || '').replace(/\/$/, '') + target;
 }
 
-/** 240 → « 2,40 $ » / "$2.40". */
-function money(cents, lang) {
-  const v = (Math.abs(cents) / 100).toFixed(2);
-  return lang === 'en' ? '$' + v : v.replace('.', ',') + ' $';
-}
-
-/** The illustrative ledger: three earns elsewhere, then the whole balance spent with you. */
-function ledger(lang) {
-  let balance = 0;
-  return T[lang].ledger_rows.map((row) => {
-    const amount = row.spend ? -balance : row.amount;
-    balance += amount;
-    return {
-      who: row.who, spend: !!row.spend,
-      entry: (amount < 0 ? '−' : '+') + money(amount, lang),
-      balance: money(balance, lang),
-    };
-  });
-}
-
 module.exports = function (services) {
   const express = require('express');
   // Strict routing: /en/ is canonical and /en 301s to it without looping.
@@ -73,7 +53,7 @@ module.exports = function (services) {
 
   // --- The page -----------------------------------------------------------
   function renderHome(req, res) {
-    res.render('index', { rows: ledger(req.lang), canonical: req.lang === 'en' ? 'en/' : '.' });
+    res.render('index', { canonical: req.lang === 'en' ? 'en/' : '.' });
   }
   router.get('/', renderHome);
   router.get('/en/', renderHome);
@@ -100,5 +80,3 @@ module.exports = function (services) {
   return router;
 };
 
-module.exports.money = money;
-module.exports.ledger = ledger;

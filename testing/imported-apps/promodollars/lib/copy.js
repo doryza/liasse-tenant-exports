@@ -4,35 +4,15 @@
  * The inline editor finds them through data-setting-key on the page.
  */
 const DEFAULTS = {
-  status_fr: 'Bientôt',
-  status_en: 'Coming soon',
-  motto_a_fr: 'Gagnés ailleurs.',
-  motto_a_en: 'Earned elsewhere.',
-  motto_b_fr: 'Dépensés chez vous.',
-  motto_b_en: 'Spent with you.',
-  lede_fr: 'Le registre promo partagé qui fait rouler les commerces. Tout commerce peut y adhérer.',
-  lede_en: 'The shared promo ledger that drives business. Any business can opt in.',
-  how_title_fr: 'Comment ça marche',
-  how_title_en: 'How it works',
-  step1_title_fr: 'Vos clients accumulent',
-  step1_title_en: 'Customers earn',
-  step1_body_fr: 'Chaque achat chez un commerce participant rapporte des dollars promo à son client.',
-  step1_body_en: 'Every purchase at a participating business earns its customer promo dollars.',
-  step2_title_fr: 'Un seul solde',
-  step2_title_en: 'One balance',
-  step2_body_fr: 'Tout est inscrit dans un registre commun et une carte dans le Wallet du téléphone. Le solde suit le client d’un commerce à l’autre.',
-  step2_body_en: 'Everything is recorded in one shared ledger and a card in the phone’s Wallet. The balance follows the customer from one business to the next.',
-  step3_title_fr: 'Vous fixez la part',
-  step3_title_en: 'You set the share',
-  step3_body_fr: 'Vous choisissez quelle part d’un achat vous acceptez en dollars promo, et vous la changez quand vous voulez.',
-  step3_body_en: 'You choose how much of a purchase you accept in promo dollars, and you can change it whenever you like.',
-  network_fr: 'Les dollars gagnés au café du coin se dépensent à votre comptoir. Chaque commerce qui adhère amène ses clients aux autres.',
-  network_en: 'Dollars earned at the café down the street get spent at your counter. Every business that joins brings its customers to the others.',
-  origin_fr: 'Déjà en service auprès des restaurants de Command.Restaurant.',
-  origin_en: 'Already running with the restaurants on Command.Restaurant.',
+  status_fr: 'Le registre s’ouvre bientôt',
+  status_en: 'The ledger opens soon',
+  motto_fr: 'Gagnés ailleurs. Dépensés chez vous.',
+  motto_en: 'Earned elsewhere. Spent with you.',
+  aside_fr: 'Tout s’inscrit au registre.',
+  aside_en: 'It’s all in the ledger.',
 };
 
-const LIMIT = 400;
+const LIMIT = 200;
 const KEYS = Object.keys(DEFAULTS);
 const FIELDS = [...new Set(KEYS.map((k) => k.replace(/_(fr|en)$/, '')))];
 

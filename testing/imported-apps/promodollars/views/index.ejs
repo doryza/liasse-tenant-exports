@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <base href="<%= tenantRoot %>">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F3EFE4">
+<meta name="theme-color" content="#060D0A">
 <title><%= t.page_title %></title>
 <meta name="description" content="<%= t.page_description %>">
 <link rel="canonical" href="<%= canonical %>">
@@ -13,72 +13,28 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Instrument+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="public/css/site.css">
 </head>
-<body>
+<body class="stage-page">
 <a class="skip" href="#main"><%= t.skip %></a>
 
 <header class="top">
-  <a class="mark" href="<%= homeHref %>" aria-label="<%= t.brand %>">
-    <span class="mark-glyph" aria-hidden="true">P<span>$</span></span>
-    <span class="mark-word"><%= t.brand %></span>
-  </a>
-  <a class="lang" href="<%= otherLangHref %>" hreflang="<%= lang === 'en' ? 'fr' : 'en' %>" lang="<%= lang === 'en' ? 'fr' : 'en' %>"><%= t.other_language %></a>
+  <a class="house" href="<%= homeHref %>"><%= t.brand %></a>
+  <a class="lang" href="<%= otherLangHref %>" hreflang="<%= lang === 'en' ? 'fr' : 'en' %>" lang="<%= lang === 'en' ? 'fr' : 'en' %>" aria-label="<%= t.other_language_label %>"><%= t.other_language %></a>
 </header>
 
-<main id="main">
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="status"><span class="dot" aria-hidden="true"></span><span data-setting-key="<%= wordKey('status') %>"><%= word('status') %></span></p>
-      <h1 class="motto">
-        <span class="motto-a" data-setting-key="<%= wordKey('motto_a') %>"><%= word('motto_a') %></span>
-        <span class="motto-b" data-setting-key="<%= wordKey('motto_b') %>"><%= word('motto_b') %></span>
-      </h1>
-      <p class="lede" data-setting-key="<%= wordKey('lede') %>"><%= word('lede') %></p>
-    </div>
-
-    <figure class="ledger" aria-labelledby="ledger-caption">
-      <div class="ledger-head">
-        <span class="ledger-label" data-lk="t:ledger_label"><%= t.ledger_label %></span>
-        <span class="ledger-unit" data-lk="t:currency_note"><%= t.currency_note %></span>
-      </div>
-      <table>
-        <thead>
-          <tr><th scope="col"><%= t.col_business %></th><th scope="col" class="num"><%= t.col_entry %></th><th scope="col" class="num"><%= t.col_balance %></th></tr>
-        </thead>
-        <tbody>
-          <% rows.forEach(function (row, i) { %>
-          <tr class="<%= row.spend ? 'is-spend' : 'is-earn' %>" style="--i:<%= i %>">
-            <th scope="row"><%= row.who %><small><%= row.spend ? t.spent : t.earned %></small></th>
-            <td class="num entry"><%= row.entry %></td>
-            <td class="num"><%= row.balance %></td>
-          </tr>
-          <% }) %>
-        </tbody>
-      </table>
-      <figcaption id="ledger-caption"><%= t.ledger_caption %></figcaption>
-    </figure>
-  </section>
-
-  <section class="how" aria-labelledby="how-title">
-    <h2 id="how-title" data-setting-key="<%= wordKey('how_title') %>"><%= word('how_title') %></h2>
-    <ol class="steps">
-      <% ['step1', 'step2', 'step3'].forEach(function (step, i) { %>
-      <li>
-        <span class="step-no" aria-hidden="true">0<%= i + 1 %></span>
-        <h3 data-setting-key="<%= wordKey(step + '_title') %>"><%= word(step + '_title') %></h3>
-        <p data-setting-key="<%= wordKey(step + '_body') %>"><%= word(step + '_body') %></p>
-      </li>
-      <% }) %>
-    </ol>
-    <p class="network" data-setting-key="<%= wordKey('network') %>"><%= word('network') %></p>
-  </section>
+<main id="main" class="stage">
+  <div class="emblem"><%- include('partials/coin') %></div>
+  <h1 class="name"><%= t.brand %><span class="dot" aria-hidden="true">.</span></h1>
+  <div class="rule" aria-hidden="true"></div>
+  <p class="status" data-setting-key="<%= wordKey('status') %>"><%= word('status') %></p>
+  <p class="motto" data-setting-key="<%= wordKey('motto') %>"><%= word('motto') %></p>
 </main>
 
 <footer class="foot">
-  <p class="origin" data-setting-key="<%= wordKey('origin') %>"><%= word('origin') %></p>
-  <p class="legal">© <%= currentYear %> <%= t.brand %> · promodollars.ca · <%= t.footer_rights %></p>
+  <span>© <%= currentYear %> <%= t.brand %></span>
+  <span class="aside" data-setting-key="<%= wordKey('aside') %>"><%= word('aside') %></span>
 </footer>
 </body>
 </html>

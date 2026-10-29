@@ -8,14 +8,16 @@
 <title><%= t.brand %></title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600&family=Instrument+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="public/css/site.css">
 </head>
-<body>
-<main class="lost">
-  <span class="mark-glyph" aria-hidden="true">P<span>$</span></span>
+<body class="stage-page lost">
+<header class="top"><a class="house" href="<%= homeHref %>"><%= t.brand %></a></header>
+<main class="stage">
+  <div class="emblem"><%- include('partials/coin') %></div>
   <h1><%= errorText %></h1>
   <p><a href="<%= homeHref %>"><%= t.back_home %></a></p>
 </main>
+<footer class="foot"><span>© <%= currentYear %> <%= t.brand %></span></footer>
 </body>
 </html>

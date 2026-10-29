@@ -1,0 +1,45 @@
+<svg class="coin" viewBox="0 0 400 400" role="img" aria-label="<%= t.brand %>">
+  <defs>
+    <radialGradient id="pd-rim" cx="35%" cy="28%" r="85%">
+      <stop offset="0" stop-color="#FFF0BF"/>
+      <stop offset="0.35" stop-color="#E2BC63"/>
+      <stop offset="0.7" stop-color="#A27629"/>
+      <stop offset="1" stop-color="#4E3510"/>
+    </radialGradient>
+    <radialGradient id="pd-face" cx="38%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#FBE7AE"/>
+      <stop offset="0.45" stop-color="#D9B15C"/>
+      <stop offset="1" stop-color="#8A6222"/>
+    </radialGradient>
+    <radialGradient id="pd-field" cx="60%" cy="70%" r="90%">
+      <stop offset="0" stop-color="#C99D48"/>
+      <stop offset="1" stop-color="#E9C979"/>
+    </radialGradient>
+    <linearGradient id="pd-strike" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF3CC"/>
+      <stop offset="1" stop-color="#C79A45"/>
+    </linearGradient>
+    <linearGradient id="pd-sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="pd-clip"><circle cx="200" cy="200" r="192"/></clipPath>
+    <path id="pd-ring" d="M200,200 m-151,0 a151,151 0 1,1 302,0 a151,151 0 1,1 -302,0"/>
+  </defs>
+  <circle cx="200" cy="200" r="192" fill="url(#pd-rim)"/>
+  <circle cx="200" cy="200" r="187" fill="none" stroke="#3E2A0C" stroke-width="8" stroke-dasharray="1.4 2.6" opacity="0.5"/>
+  <circle cx="200" cy="200" r="177" fill="url(#pd-face)"/>
+  <circle cx="200" cy="200" r="177" fill="none" stroke="#FFF4D2" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text class="coin-legend" font-size="15.5" fill="#6B4A16">
+    <textPath href="#pd-ring" startOffset="0" textLength="944" lengthAdjust="spacing"><%= t.coin_legend %><%= t.coin_legend %></textPath>
+  </text>
+  <circle cx="200" cy="200" r="133" fill="url(#pd-field)" stroke="#7A5820" stroke-width="2.5"/>
+  <circle cx="200" cy="200" r="127" fill="none" stroke="#FFF1C4" stroke-opacity="0.35" stroke-width="1"/>
+  <g class="coin-mark" text-anchor="middle" font-size="150">
+    <text x="203" y="253" fill="#4A3210" opacity="0.55">P$</text>
+    <text x="198.5" y="248.5" fill="#FFF6D6" opacity="0.8">P$</text>
+    <text x="200" y="250" fill="url(#pd-strike)">P$</text>
+  </g>
+  <g clip-path="url(#pd-clip)"><rect class="coin-sheen" x="-120" y="-60" width="90" height="520" fill="url(#pd-sheen)" transform="rotate(18 200 200)"/></g>
+</svg>
