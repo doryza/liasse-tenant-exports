@@ -1,0 +1,230 @@
+{
+  "exportedAt": "2026-12-02T17:18:59.610Z",
+  "tables": {
+    "admin_users": {
+      "columns": [
+        "id",
+        "name",
+        "email",
+        "password_hash",
+        "display_name",
+        "role",
+        "active",
+        "activation_token",
+        "invited_by",
+        "invite_token",
+        "invite_expires_at",
+        "last_login_at",
+        "is_active",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_invites": {
+      "columns": [
+        "id",
+        "email",
+        "token",
+        "role",
+        "status",
+        "invited_by",
+        "expires_at",
+        "accepted_at",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_webauthn_credentials": {
+      "columns": [
+        "id",
+        "admin_user_id",
+        "credential_id",
+        "public_key",
+        "counter",
+        "device_name",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_settings": {
+      "columns": [
+        "key",
+        "value",
+        "updated_at"
+      ],
+      "totalRows": 37,
+      "sampleRows": [
+        {
+          "key": "business_name",
+          "value": "ValeurImmo",
+          "updated_at": "2026-12-02T17:18:45.296Z"
+        },
+        {
+          "key": "hero_title",
+          "value": "Votre adresse.\nNotre analyse.",
+          "updated_at": "2026-12-02T17:18:45.308Z"
+        },
+        {
+          "key": "hero_subtitle",
+          "value": "Avant de vendre ou de refinancer, voyez comment votre propriété se compare aux ventes récentes du secteur.",
+          "updated_at": "2026-12-02T17:18:45.316Z"
+        },
+        {
+          "key": "tagline",
+          "value": "Analyse comparative gratuite",
+          "updated_at": "2026-12-02T17:18:45.329Z"
+        },
+        {
+          "key": "about_text",
+          "value": "Votre adresse, votre nom et votre téléphone servent à préparer le rappel que vous demandez.",
+          "updated_at": "2026-12-02T17:18:45.339Z"
+        },
+        {
+          "key": "_p_nav_logo_url",
+          "value": "https://media.liasse.tech/upload/v1796229730/lp_brief_attachments/9b90c1f2-9ca3-429e-a239-5d57051c4c13.jpg",
+          "updated_at": "2026-12-02T17:18:45.351Z"
+        },
+        {
+          "key": "_p_hero_image_url",
+          "value": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Vieux-Limoilou_-_Vue_a%C3%A9rienne_2025_%281%29.jpg",
+          "updated_at": "2026-12-02T17:18:45.360Z"
+        },
+        {
+          "key": "_seed_version",
+          "value": "0c20e3adbdfc",
+          "updated_at": "2026-12-02T17:18:45.510Z"
+        },
+        {
+          "key": "_seeded_at",
+          "value": "2026-12-02 17:18:45.520529+00",
+          "updated_at": "2026-12-02T17:18:45.520Z"
+        },
+        {
+          "key": "_p_seo_title_fr",
+          "value": "ValeurImmo — Analyse comparative gratuite au Québec",
+          "updated_at": "2026-12-02T17:18:45.851Z"
+        }
+      ]
+    },
+    "site_visits": {
+      "columns": [
+        "id",
+        "path",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "posts": {
+      "columns": [
+        "id",
+        "title",
+        "content",
+        "image_url",
+        "category",
+        "published",
+        "title_en",
+        "content_en",
+        "position",
+        "seed_key",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 5,
+      "sampleRows": [
+        {
+          "id": 1,
+          "title": "Ventes récentes du secteur",
+          "content": "Le point de départ est une vente conclue, plutôt qu’un prix affiché. Le courtier cherche des propriétés comparables et vous explique pourquoi certaines ventes sont plus pertinentes que d’autres.",
+          "image_url": "https://media.liasse.tech/upload/v1796230869/tapavis_tenant_valeurimmo/build_valeurimmo_d8127c0d-9d35-4f7b-835e-7255a7873f6f.png",
+          "category": "comparaison",
+          "published": 1,
+          "title_en": "Recent nearby sales",
+          "content_en": "The starting point is a completed sale, not an asking price. A broker looks for comparable homes and explains why some sales make better reference points than others.",
+          "position": 1,
+          "seed_key": "sales",
+          "created_at": "2026-12-02T17:18:45.369Z",
+          "updated_at": "2026-12-02T17:18:45.369Z"
+        },
+        {
+          "id": 2,
+          "title": "Superficie et état",
+          "content": "Deux maisons d’une même rue peuvent offrir des espaces très différents. Les pièces habitables, les rénovations et les travaux à prévoir donnent du contexte à la comparaison.",
+          "image_url": "https://media.liasse.tech/upload/v1796230870/tapavis_tenant_valeurimmo/build_valeurimmo_784f0a87-596e-41cb-9cff-11727df66d9d.png",
+          "category": "comparaison",
+          "published": 1,
+          "title_en": "Size and condition",
+          "content_en": "Two houses on the same street can offer quite different living spaces. Usable floor area, renovations and work still to be done help put the comparison in context.",
+          "position": 2,
+          "seed_key": "condition",
+          "created_at": "2026-12-02T17:18:45.384Z",
+          "updated_at": "2026-12-02T17:18:45.384Z"
+        },
+        {
+          "id": 3,
+          "title": "Emplacement",
+          "content": "Une façade sur une artère passante ne se compare pas toujours à une cour donnant sur une ruelle. Le courtier situe votre propriété dans son îlot, puis dans son quartier.",
+          "image_url": "https://media.liasse.tech/upload/v1796230869/tapavis_tenant_valeurimmo/build_valeurimmo_3f7f65ed-80f3-4b38-8588-ad4c0091cecc.png",
+          "category": "comparaison",
+          "published": 1,
+          "title_en": "Location",
+          "content_en": "A home facing a busy road can differ from one backing onto a quiet lane. Your broker looks at the immediate block as well as the wider neighbourhood.",
+          "position": 3,
+          "seed_key": "location",
+          "created_at": "2026-12-02T17:18:45.399Z",
+          "updated_at": "2026-12-02T17:18:45.399Z"
+        },
+        {
+          "id": 4,
+          "title": "Avant le rappel",
+          "content": "Si vous les avez sous la main, notez la superficie approximative de votre propriété et les principaux travaux effectués. Aucun document n’est nécessaire pour demander le premier rappel.",
+          "image_url": "https://media.liasse.tech/upload/v1796230877/tapavis_tenant_valeurimmo/build_valeurimmo_cd296898-586c-4d6b-8280-f34b02de3ce2.png",
+          "category": "echange",
+          "published": 1,
+          "title_en": "Before the call",
+          "content_en": "If you have them handy, jot down the approximate size of your property and any major improvements. You don’t need documents to request the first call.",
+          "position": 4,
+          "seed_key": "prepare",
+          "created_at": "2026-12-02T17:18:45.411Z",
+          "updated_at": "2026-12-02T17:18:45.411Z"
+        },
+        {
+          "id": 5,
+          "title": "Votre projet",
+          "content": "Dites simplement au courtier ce qui motive votre démarche : vendre, envisager un refinancement ou mieux connaître votre propriété. La conversation commence par votre question, pas par un engagement à vendre.",
+          "image_url": "https://media.liasse.tech/upload/v1796230868/tapavis_tenant_valeurimmo/build_valeurimmo_0ac151d8-bf92-4b10-a035-2479496a25a0.png",
+          "category": "echange",
+          "published": 1,
+          "title_en": "Your plans",
+          "content_en": "Tell the broker what brings you here: a possible sale, refinancing or simply getting to know your property better. The conversation starts with your question, not a commitment to sell.",
+          "position": 5,
+          "seed_key": "purpose",
+          "created_at": "2026-12-02T17:18:45.420Z",
+          "updated_at": "2026-12-02T17:18:45.420Z"
+        }
+      ]
+    },
+    "callback_requests": {
+      "columns": [
+        "id",
+        "full_name",
+        "phone",
+        "address",
+        "address_mode",
+        "language",
+        "status",
+        "notes",
+        "image_url",
+        "request_key",
+        "notification_status",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    }
+  }
+}
