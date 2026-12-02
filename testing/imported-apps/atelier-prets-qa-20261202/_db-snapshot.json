@@ -1,0 +1,224 @@
+{
+  "exportedAt": "2026-12-02T21:03:42.796Z",
+  "tables": {
+    "admin_users": {
+      "columns": [
+        "id",
+        "name",
+        "email",
+        "password_hash",
+        "display_name",
+        "role",
+        "active",
+        "activation_token",
+        "invited_by",
+        "invite_token",
+        "invite_expires_at",
+        "last_login_at",
+        "is_active",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_invites": {
+      "columns": [
+        "id",
+        "email",
+        "token",
+        "role",
+        "status",
+        "invited_by",
+        "expires_at",
+        "accepted_at",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_webauthn_credentials": {
+      "columns": [
+        "id",
+        "admin_user_id",
+        "credential_id",
+        "public_key",
+        "counter",
+        "device_name",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_settings": {
+      "columns": [
+        "key",
+        "value",
+        "updated_at"
+      ],
+      "totalRows": 32,
+      "sampleRows": [
+        {
+          "key": "desk_name",
+          "value": "Atelier des prêts QA",
+          "updated_at": "2026-12-02T21:03:24.847Z"
+        },
+        {
+          "key": "_p_hero_image_url",
+          "value": "https://media.liasse.tech/upload/v1796239052/tapavis_tenant_atelier-prets-qa-20261202/build_atelier-prets-qa-20261202_7d7562c8-e9f9-416b-b1eb-b1c0a3c0dba6.png",
+          "updated_at": "2026-12-02T21:03:24.855Z"
+        },
+        {
+          "key": "_seed_version",
+          "value": "ffead4c853bd",
+          "updated_at": "2026-12-02T21:03:24.992Z"
+        },
+        {
+          "key": "_seeded_at",
+          "value": "2026-12-02 21:03:25.000172+00",
+          "updated_at": "2026-12-02T21:03:25.000Z"
+        },
+        {
+          "key": "_p_seo_title_fr",
+          "value": "Atelier des prêts QA — Comptoir de prêt",
+          "updated_at": "2026-12-02T21:03:25.397Z"
+        },
+        {
+          "key": "_p_seo_source_title_fr",
+          "value": "ai",
+          "updated_at": "2026-12-02T21:03:25.407Z"
+        },
+        {
+          "key": "_p_seo_description_fr",
+          "value": "Choisissez un trépied ou un projecteur, enregistrez une demande avec un alias fictif et consultez son état sur le ticket.",
+          "updated_at": "2026-12-02T21:03:25.424Z"
+        },
+        {
+          "key": "_p_seo_source_description_fr",
+          "value": "ai",
+          "updated_at": "2026-12-02T21:03:25.431Z"
+        },
+        {
+          "key": "_p_seo_keywords_fr",
+          "value": "demande de prêt, matériel de démonstration, ticket",
+          "updated_at": "2026-12-02T21:03:25.445Z"
+        },
+        {
+          "key": "_p_seo_source_keywords_fr",
+          "value": "ai",
+          "updated_at": "2026-12-02T21:03:25.452Z"
+        }
+      ]
+    },
+    "site_visits": {
+      "columns": [
+        "id",
+        "path",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "posts": {
+      "columns": [
+        "id",
+        "title",
+        "content",
+        "image_url",
+        "category",
+        "published",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 4,
+      "sampleRows": [
+        {
+          "id": 1,
+          "title": "Essayer le comptoir",
+          "content": "Choisissez un seul objet, inventez un alias et donnez une courte référence à la demande. N’utilisez pas de renseignements personnels.",
+          "image_url": null,
+          "category": "Démonstration",
+          "published": 0,
+          "created_at": "2026-12-02T21:03:24.884Z",
+          "updated_at": "2026-12-02T21:03:24.884Z"
+        },
+        {
+          "id": 2,
+          "title": "Relire un ticket",
+          "content": "Refaites une demande avec le même objet, le même alias et la même référence. Le comptoir retrouve le ticket et affiche son état actuel.",
+          "image_url": null,
+          "category": "Vérification",
+          "published": 0,
+          "created_at": "2026-12-02T21:03:24.894Z",
+          "updated_at": "2026-12-02T21:03:24.894Z"
+        },
+        {
+          "id": 3,
+          "title": "Distinguer deux demandes",
+          "content": "Si une référence correspond à une autre combinaison d’objet et d’alias, choisissez une nouvelle référence. Le comptoir ne remplace pas la demande existante.",
+          "image_url": null,
+          "category": "Références",
+          "published": 0,
+          "created_at": "2026-12-02T21:03:24.901Z",
+          "updated_at": "2026-12-02T21:03:24.901Z"
+        },
+        {
+          "id": 4,
+          "title": "Préparer le matériel",
+          "content": "Dans Demandes de prêt, repérez la référence, puis marquez la demande comme prête. Le ticket affichera ce nouvel état à sa prochaine ouverture.",
+          "image_url": null,
+          "category": "Registre",
+          "published": 0,
+          "created_at": "2026-12-02T21:03:24.909Z",
+          "updated_at": "2026-12-02T21:03:24.909Z"
+        }
+      ]
+    },
+    "requests": {
+      "columns": [
+        "id",
+        "reference",
+        "equipment_id",
+        "borrower_alias",
+        "status",
+        "receipt_key",
+        "image_url",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "equipment": {
+      "columns": [
+        "id",
+        "kind",
+        "name_fr",
+        "name_en",
+        "image_url",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 2,
+      "sampleRows": [
+        {
+          "id": 1,
+          "kind": "tripod",
+          "name_fr": "Trépied QA",
+          "name_en": "QA Tripod",
+          "image_url": "https://media.liasse.tech/upload/v1796239051/tapavis_tenant_atelier-prets-qa-20261202/build_atelier-prets-qa-20261202_a77d0da6-2175-4882-83ce-2f26055629bf.png",
+          "created_at": "2026-12-02T21:03:24.863Z",
+          "updated_at": "2026-12-02T21:03:24.863Z"
+        },
+        {
+          "id": 2,
+          "kind": "projector",
+          "name_fr": "Projecteur QA",
+          "name_en": "QA Projector",
+          "image_url": "https://media.liasse.tech/upload/v1796239053/tapavis_tenant_atelier-prets-qa-20261202/build_atelier-prets-qa-20261202_8a36f418-455b-4668-b3df-a1a72a1ef078.png",
+          "created_at": "2026-12-02T21:03:24.877Z",
+          "updated_at": "2026-12-02T21:03:24.877Z"
+        }
+      ]
+    }
+  }
+}

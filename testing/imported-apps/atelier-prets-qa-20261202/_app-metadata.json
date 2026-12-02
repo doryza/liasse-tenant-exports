@@ -1,0 +1,137 @@
+{
+  "slug": "atelier-prets-qa-20261202",
+  "displayName": "Atelier des prêts QA",
+  "description": "Build a bilingual French/English equipment-loan desk called Atelier des prêts QA. It is a disposable demonstration operated entirely with fictional records. Use two seeded demonstration items, « Trépied QA » and « Projecteur QA ». A visitor chooses an item and enters a fictional borrower alias and a short request reference of their choice. Save the request, show its reference and confirmation, and make resubmission of the same reference and details idempotent. A reference already used for different details should show a clear conflict. The tenant administrator can list requests and update a request from « Reçue » to « Prête » in their ordinary administration. Include a usable small-screen layout and a language switcher. There is no checkout, fee, contact-address collection, external delivery, or email in this first version. Use a typographic identity when no logo is supplied.",
+  "status": "active",
+  "generationVersion": 1,
+  "primaryColor": "#2858ef",
+  "iconUrl": "https://media.liasse.tech/upload/v1796245416/tapavis_tenant_atelier-prets-qa-20261202/icon_atelier-prets-qa-20261202_30ab9675-1db5-4feb-96d8-0cf4dae651b7.png",
+  "enabledAuthMethods": [
+    "webauthn",
+    "sms",
+    "email"
+  ],
+  "notificationsEnabled": true,
+  "geolocationEnabled": true,
+  "customConfig": {
+    "language": "both",
+    "buildNotify": {
+      "sms": false,
+      "push": false,
+      "email": true,
+      "language": "fr",
+      "smsNumber": null
+    },
+    "businessName": "Atelier des prêts QA",
+    "contactEmail": "atelier-prets@fixture.invalid",
+    "contactPhone": null,
+    "siteImportId": null,
+    "homepageBrief": "Build a bilingual French/English equipment-loan desk called Atelier des prêts QA. It is a disposable demonstration operated entirely with fictional records. Use two seeded demonstration items, « Trépied QA » and « Projecteur QA ». A visitor chooses an item and enters a fictional borrower alias and a short request reference of their choice. Save the request, show its reference and confirmation, and make resubmission of the same reference and details idempotent. A reference already used for different details should show a clear conflict. The tenant administrator can list requests and update a request from « Reçue » to « Prête » in their ordinary administration. Include a usable small-screen layout and a language switcher. There is no checkout, fee, contact-address collection, external delivery, or email in this first version. Use a typographic identity when no logo is supplied.",
+    "tenantJourney": "single-design",
+    "designManifest": {
+      "concept": "Registre à souche",
+      "copyVoice": "Helpful desk-clerk French and English, one language at a time: name the object, ask for a fictional alias, confirm the request rather than a booking.",
+      "elements": {
+        "blogSurfaced": false,
+        "pages": [
+          "Comptoir / Desk",
+          "Ticket enregistré / Saved ticket",
+          "Administration",
+          "Demandes de prêt / Loan requests",
+          "Matériel / Equipment",
+          "Notes de l’atelier / Desk notes",
+          "Textes et identité / Copy and identity"
+        ],
+        "userLogin": false
+      },
+      "heroThesis": "Choose one of two illustrated demonstration items and watch the reference you enter become the slip you keep.",
+      "iconDirection": "A square cobalt tile carries a narrow white QA monogram to the left of a single dashed white perforation.",
+      "palette": {
+        "accents": [
+          "#FFFFFF",
+          "#CECABD",
+          "#226347",
+          "#A53527"
+        ],
+        "ground": "#F5F2E9",
+        "ink": "#19252D",
+        "primary": "#2858EF"
+      },
+      "signatureMove": "A single dashed perforation joins the working sheet to a live cobalt slip; on phones the same join turns horizontal, and after saving the slip shows the stored status.",
+      "summary": "A white loan sheet and its cobalt counterfoil make the visitor’s reference visible while it is being written, then carry it unchanged onto the saved ticket.",
+      "typography": "Barlow Condensed SemiBold for the 27px wordmark, 72px desktop and 46px mobile headline, and 36px receipt reference; IBM Plex Sans for operational copy, controls and tracked counterfoil captions."
+    },
+    "businessAddress": null,
+    "buildRequestedAt": "2026-12-02T18:25:40.393Z",
+    "designDirections": {
+      "directions": [
+        {
+          "concept": "Registre à souche",
+          "palette": {
+            "ink": "#19252D",
+            "ground": "#F5F2E9",
+            "accents": [
+              "#FFFFFF",
+              "#CECABD",
+              "#226347",
+              "#A53527"
+            ],
+            "primary": "#2858EF"
+          }
+        }
+      ],
+      "recommendedIndex": 0
+    },
+    "siteImportSnapshot": null,
+    "consultationPresentedAt": null
+  },
+  "promptHistory": [
+    {
+      "prompt": "Build a bilingual French/English equipment-loan desk called Atelier des prêts QA. It is a disposable demonstration operated entirely with fictional records. Use two seeded demonstration items, « Trépied QA » and « Projecteur QA ». A visitor chooses an item and enters a fictional borrower alias and a short request reference of their choice. Save the request, show its reference and confirmation, and make resubmission of the same reference and details idempotent. A reference already used for different details should show a clear conflict. The tenant administrator can list requests and update a request from « Reçue » to « Prête » in their ordinary administration. Include a usable small-screen layout and a language switcher. There is no checkout, fee, contact-address collection, external delivery, or email in this first version. Use a typographic identity when no logo is supplied.",
+      "timestamp": "2026-12-02T21:03:39.797Z",
+      "changeNotes": "I built the bilingual loan desk around two fictional items and a detachable-style reference slip. Matching submissions return the original request and its current status; conflicting submissions keep the draft intact without revealing another borrower’s details. Administrators can mark requests as ready, with no reverse transition. The public flow requires no account and collects no contact or payment information.\n\nAdministrators can filter requests by Received or Ready alongside the existing search and sort controls. The equipment editor now offers only vacant slots when adding an item and directs administrators to edit existing items when both slots are occupied. Module discovery returns the dashboard’s expected array, and reseeding preserves the administrator’s saved cover image.\n\nThe receipt now leads with the save result and puts the reference before the New request link in reading order and on phones, while preserving the desktop layout. The bilingual defaults explain how to choose a reference and why to keep the ticket link, and the desk headline wraps by phrase. Confirmed ready updates restore the register filters, sort, page, and focus; failures stay inline and retryable, and ready status appears only once per row. Responsive wrapping was not browser-tested.",
+      "generationId": 10723,
+      "filesModified": [
+        "seed.js",
+        "routes.js",
+        "schema.sql",
+        "lib/copy.js",
+        "lib/media.js",
+        "manifest.json",
+        "lib/catalog.js",
+        "lib/register.js",
+        "views/admin.ejs",
+        "views/index.ejs",
+        "public/js/app.js",
+        "views/notice.ejs",
+        "views/ticket.ejs",
+        "public/art/qa.svg",
+        "public/js/desk.js",
+        "public/js/menu.js",
+        "site.contract.json",
+        "public/art/tripod.svg",
+        "public/css/styles.css",
+        "views/admin-posts.ejs",
+        "public/js/admin-base.js",
+        "views/partials/slip.ejs",
+        "public/art/projector.svg",
+        "views/admin-requests.ejs",
+        "views/admin-settings.ejs",
+        "views/partials/intro.ejs",
+        "public/js/admin-module.js",
+        "views/admin-equipment.ejs",
+        "views/partials/footer.ejs",
+        "views/partials/header.ejs",
+        "public/css/admin-styles.css",
+        "views/partials/admin-open.ejs",
+        "views/partials/admin-shell.ejs",
+        "views/partials/admin-editor.ejs",
+        "views/partials/admin-sidebar.ejs"
+      ]
+    }
+  ],
+  "apiVariables": [],
+  "createdAt": "2026-12-02T18:25:40.402Z",
+  "updatedAt": "2026-12-02T21:03:42.510Z",
+  "exportedAt": "2026-12-02T21:03:42.778Z"
+}
