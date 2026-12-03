@@ -1,0 +1,1 @@
+<% if(typeof pages!=='undefined'&&pages>1){ %><nav class="pager" aria-label="<%= t.page %>"><% if(page>1){ %><a href="<%= link({page:String(page-1)}) %>" data-lk="t:prev"><%= t.prev %></a><% } %><span><%= page %> / <%= pages %></span><% if(page<pages){ %><a href="<%= link({page:String(page+1)}) %>" data-lk="t:next"><%= t.next %></a><% } %></nav><% } %>

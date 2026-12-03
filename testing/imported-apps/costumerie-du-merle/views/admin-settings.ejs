@@ -1,0 +1,1 @@
+<%- include('partials/admin-start') %><h1><%= t.settings %></h1><form id="setting-form" action="api/admin/settings" method="post"><label><%= t.publicName %><input name="business_name" value="<%= settings.business_name %>" required maxlength="120"></label><button class="button primary"><%= t.save %></button><output role="status"></output></form><%- include('partials/admin-end') %>

@@ -1,0 +1,143 @@
+{
+  "slug": "costumerie-du-merle",
+  "displayName": "Costumerie du Merle",
+  "description": "Créer une costumerie de théâtre fictive bilingue français/anglais pour prêter des costumes à des troupes. Catalogue illustré de six costumes avec tailles, quantités par variante et filtre par époque. Une troupe choisit plusieurs articles, quantités et dates de retrait/retour et reçoit une seule référence à l’écran. La disponibilité dépend du chevauchement des dates et du stock par taille. Si un article manque, ne pas réserver partiellement le panier; proposer de changer les quantités ou les dates. Le personnel gère les réservations, retraits, retours partiels et pièces endommagées; ces dernières restent hors circulation. Prévoir des données fictives et une vue quotidienne du stock. Aucun paiement ni notification externe.",
+  "status": "active",
+  "generationVersion": 1,
+  "primaryColor": "#2858ef",
+  "iconUrl": "https://media.liasse.tech/upload/v1796277663/tapavis_tenant_costumerie-du-merle/icon_costumerie-du-merle_dd26f552-88fd-4737-b7dd-7cc3f722e9fe.png",
+  "enabledAuthMethods": [
+    "webauthn",
+    "sms",
+    "email"
+  ],
+  "notificationsEnabled": true,
+  "geolocationEnabled": true,
+  "customConfig": {
+    "language": "both",
+    "buildNotify": {
+      "sms": false,
+      "push": false,
+      "email": true,
+      "language": "fr",
+      "smsNumber": null
+    },
+    "businessName": "Costumerie du Merle",
+    "contactEmail": "costumerie-du-merle@example.invalid",
+    "contactPhone": null,
+    "siteImportId": null,
+    "homepageBrief": "Créer une costumerie de théâtre fictive bilingue français/anglais pour prêter des costumes à des troupes. Catalogue illustré de six costumes avec tailles, quantités par variante et filtre par époque. Une troupe choisit plusieurs articles, quantités et dates de retrait/retour et reçoit une seule référence à l’écran. La disponibilité dépend du chevauchement des dates et du stock par taille. Si un article manque, ne pas réserver partiellement le panier; proposer de changer les quantités ou les dates. Le personnel gère les réservations, retraits, retours partiels et pièces endommagées; ces dernières restent hors circulation. Prévoir des données fictives et une vue quotidienne du stock. Aucun paiement ni notification externe.",
+    "tenantJourney": "single-design",
+    "designManifest": {
+      "concept": "Le Bordereau Bleu",
+      "copyVoice": "A wardrobe keeper addressing a stage manager: tactile garment descriptions, literal actions and explicit stock counts, in French or English.",
+      "elements": {
+        "blogSurfaced": false,
+        "pages": [
+          "Catalogue",
+          "Mon prêt",
+          "Confirmation",
+          "Régie — réservations",
+          "Régie — prêt et retours",
+          "Régie — stock du jour",
+          "Administration"
+        ],
+        "userLogin": true
+      },
+      "heroThesis": "A cobalt court coat beside « Toute la troupe, un seul prêt. » introduces the promise that several costumes and sizes can travel under one confirmed reference.",
+      "iconDirection": "A plump ink-black bird holds one short cobalt thread against plain ivory paper, with a distinct tail and beak and no lettering.",
+      "palette": {
+        "accents": [
+          "#DED8C9",
+          "#DCE4FC",
+          "#983F31",
+          "#526847",
+          "#B68C49"
+        ],
+        "ground": "#F8F5ED",
+        "ink": "#20231F",
+        "primary": "#2858EF"
+      },
+      "signatureMove": "A narrow pale-blue slip with a cobalt top rule and two semicircular end notches carries each plate’s size counts, stacks in the basket and joins into one saved reference slip.",
+      "summary": "An illustrated theatre wardrobe on bare paper becomes a working loan book through the same cobalt-ruled slip at selection, confirmation and pickup.",
+      "typography": "Bodoni Moda Semibold for the house name, headline and costume names; italic for the blue second line. IBM Plex Sans with tabular numerals for controls, quantities, dates and references."
+    },
+    "businessAddress": null,
+    "buildRequestedAt": "2026-12-03T04:38:14.263Z",
+    "designDirections": {
+      "directions": [
+        {
+          "concept": "Le Bordereau Bleu",
+          "palette": {
+            "ink": "#20231F",
+            "ground": "#F8F5ED",
+            "accents": [
+              "#DED8C9",
+              "#DCE4FC",
+              "#983F31",
+              "#526847",
+              "#B68C49"
+            ],
+            "primary": "#2858EF"
+          }
+        }
+      ],
+      "recommendedIndex": 0
+    },
+    "siteImportSnapshot": null,
+    "consultationPresentedAt": null
+  },
+  "promptHistory": [
+    {
+      "prompt": "Créer une costumerie de théâtre fictive bilingue français/anglais pour prêter des costumes à des troupes. Catalogue illustré de six costumes avec tailles, quantités par variante et filtre par époque. Une troupe choisit plusieurs articles, quantités et dates de retrait/retour et reçoit une seule référence à l’écran. La disponibilité dépend du chevauchement des dates et du stock par taille. Si un article manque, ne pas réserver partiellement le panier; proposer de changer les quantités ou les dates. Le personnel gère les réservations, retraits, retours partiels et pièces endommagées; ces dernières restent hors circulation. Prévoir des données fictives et une vue quotidienne du stock. Aucun paiement ni notification externe.",
+      "timestamp": "2026-12-03T06:01:04.278Z",
+      "changeNotes": "I built the bilingual wardrobe catalogue, a shared-date loan basket, and a staff desk for reservations, pickups, partial returns and daily stock. A version-checked database write commits every line together or none, and the daily ledger distinguishes returned, damaged and overdue pieces. Loan confirmations stay on screen and in the troupe’s account; no payment or outbound loan notification is triggered.\n\nLe registre propose trois listes de travail : retraits du jour, retours du jour et prêts en retard. Elles se combinent avec la recherche par troupe ou référence. La régie peut aussi réessayer une création de prêt ou un retour après une interruption sans compter deux fois les mêmes pièces.\n\nCatalogue dates can be edited without reloading, and availability counts are labeled with the applied range. Size steppers now account for pieces already on the draft without changing the printed stock counts; the illustrations sit directly on the page paper. Empty slips point back to the wardrobe without hiding loan history, daily stock shows free pieces beside each size, and the draft and confirmation wording was updated in both languages.",
+      "generationId": 10730,
+      "filesModified": [
+        "lib/language.js",
+        "lib/modules.js",
+        "lib/stock.js",
+        "manifest.json",
+        "public/css/admin-styles.css",
+        "public/css/styles.css",
+        "public/js/admin.js",
+        "public/js/app.js",
+        "public/js/basket.js",
+        "public/js/desk.js",
+        "public/paper.svg",
+        "routes.js",
+        "schema.sql",
+        "seed.js",
+        "site.contract.json",
+        "views/admin-costumes.ejs",
+        "views/admin-posts.ejs",
+        "views/admin-reservations.ejs",
+        "views/admin-settings.ejs",
+        "views/admin.ejs",
+        "views/basket.ejs",
+        "views/confirmation.ejs",
+        "views/daily.ejs",
+        "views/desk-loan.ejs",
+        "views/index.ejs",
+        "views/ledger.ejs",
+        "views/locked.ejs",
+        "views/partials/admin-end.ejs",
+        "views/partials/admin-shell.ejs",
+        "views/partials/admin-sidebar.ejs",
+        "views/partials/admin-start.ejs",
+        "views/partials/arrow.ejs",
+        "views/partials/desk-tabs.ejs",
+        "views/partials/footer.ejs",
+        "views/partials/header.ejs",
+        "views/partials/ledger-table.ejs",
+        "views/partials/pager.ejs",
+        "views/partials/slip.ejs",
+        "views/problem.ejs"
+      ]
+    }
+  ],
+  "apiVariables": [],
+  "createdAt": "2026-12-03T04:38:14.267Z",
+  "updatedAt": "2026-12-03T06:01:07.101Z",
+  "exportedAt": "2026-12-03T06:01:07.365Z"
+}

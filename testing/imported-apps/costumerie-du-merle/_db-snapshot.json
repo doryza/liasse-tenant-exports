@@ -1,0 +1,389 @@
+{
+  "exportedAt": "2026-12-03T06:01:07.389Z",
+  "tables": {
+    "admin_users": {
+      "columns": [
+        "id",
+        "name",
+        "email",
+        "password_hash",
+        "display_name",
+        "role",
+        "active",
+        "activation_token",
+        "invited_by",
+        "invite_token",
+        "invite_expires_at",
+        "last_login_at",
+        "is_active",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_invites": {
+      "columns": [
+        "id",
+        "email",
+        "token",
+        "role",
+        "status",
+        "invited_by",
+        "expires_at",
+        "accepted_at",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_webauthn_credentials": {
+      "columns": [
+        "id",
+        "admin_user_id",
+        "credential_id",
+        "public_key",
+        "counter",
+        "device_name",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_settings": {
+      "columns": [
+        "key",
+        "value",
+        "updated_at"
+      ],
+      "totalRows": 33,
+      "sampleRows": [
+        {
+          "key": "_p_hero_image_url",
+          "value": "https://media.liasse.tech/upload/v1796273715/tapavis_tenant_costumerie-du-merle/build_costumerie-du-merle_0bebee59-71fb-42ee-9297-ae6dc865c083.png",
+          "updated_at": "2026-12-03T06:00:52.253Z"
+        },
+        {
+          "key": "_p_nav_logo_url",
+          "value": "https://media.liasse.tech/upload/v1796273715/tapavis_tenant_costumerie-du-merle/build_costumerie-du-merle_7b4defdc-03b0-4408-b095-cbc3b126a033.png",
+          "updated_at": "2026-12-03T06:00:52.264Z"
+        },
+        {
+          "key": "_p_book_seeded",
+          "value": "1",
+          "updated_at": "2026-12-03T06:00:52.430Z"
+        },
+        {
+          "key": "_seed_version",
+          "value": "3bf5d5da4f9a",
+          "updated_at": "2026-12-03T06:00:52.524Z"
+        },
+        {
+          "key": "_seeded_at",
+          "value": "2026-12-03 06:00:52.532788+00",
+          "updated_at": "2026-12-03T06:00:52.532Z"
+        },
+        {
+          "key": "_p_seo_title_fr",
+          "value": "Costumerie du Merle — Prêts de costumes de théâtre",
+          "updated_at": "2026-12-03T06:00:52.936Z"
+        },
+        {
+          "key": "_p_seo_source_title_fr",
+          "value": "ai",
+          "updated_at": "2026-12-03T06:00:52.945Z"
+        },
+        {
+          "key": "_p_seo_description_fr",
+          "value": "Parcourez le catalogue illustré par époque, choisissez les tailles et vérifiez la disponibilité pour les dates de votre troupe.",
+          "updated_at": "2026-12-03T06:00:52.962Z"
+        },
+        {
+          "key": "_p_seo_source_description_fr",
+          "value": "ai",
+          "updated_at": "2026-12-03T06:00:52.974Z"
+        },
+        {
+          "key": "_p_seo_keywords_fr",
+          "value": "prêt de costumes, costumes de théâtre, catalogue par époque",
+          "updated_at": "2026-12-03T06:00:52.991Z"
+        }
+      ]
+    },
+    "site_visits": {
+      "columns": [
+        "id",
+        "path",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "posts": {
+      "columns": [
+        "id",
+        "title",
+        "content",
+        "image_url",
+        "category",
+        "published",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 4,
+      "sampleRows": [
+        {
+          "id": 1,
+          "title": "Préparer une housse",
+          "content": "Glisser le bordereau dans la poche de la housse avant le retrait.",
+          "image_url": null,
+          "category": "Régie",
+          "published": 0,
+          "created_at": "2026-12-03T06:00:52.357Z",
+          "updated_at": "2026-12-03T06:00:52.357Z"
+        },
+        {
+          "id": 2,
+          "title": "Compter au retour",
+          "content": "Séparer les pièces en bon état des pièces endommagées avant de valider la réception.",
+          "image_url": null,
+          "category": "Régie",
+          "published": 0,
+          "created_at": "2026-12-03T06:00:52.365Z",
+          "updated_at": "2026-12-03T06:00:52.365Z"
+        },
+        {
+          "id": 3,
+          "title": "Lire une disponibilité",
+          "content": "Les jours de retrait et de retour font tous deux partie du prêt.",
+          "image_url": null,
+          "category": "Régie",
+          "published": 0,
+          "created_at": "2026-12-03T06:00:52.376Z",
+          "updated_at": "2026-12-03T06:00:52.376Z"
+        },
+        {
+          "id": 4,
+          "title": "Suivre une pièce",
+          "content": "Ouvrir la taille dans le stock du jour pour retrouver les références qui la mobilisent.",
+          "image_url": null,
+          "category": "Régie",
+          "published": 0,
+          "created_at": "2026-12-03T06:00:52.386Z",
+          "updated_at": "2026-12-03T06:00:52.386Z"
+        }
+      ]
+    },
+    "costumes": {
+      "columns": [
+        "id",
+        "plate",
+        "title_fr",
+        "title_en",
+        "detail_fr",
+        "detail_en",
+        "era",
+        "s",
+        "m",
+        "l",
+        "published",
+        "image_url",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 6,
+      "sampleRows": [
+        {
+          "id": 1,
+          "plate": 1,
+          "title_fr": "Justaucorps de cour",
+          "title_en": "Court coat",
+          "detail_fr": "Des rameaux d’or courent sur le drap cobalt, jusqu’aux revers de dentelle.",
+          "detail_en": "Gold sprigs trace the cobalt wool down to its lace cuffs.",
+          "era": "court",
+          "s": 1,
+          "m": 2,
+          "l": 1,
+          "published": 1,
+          "image_url": "https://media.liasse.tech/upload/v1796273714/tapavis_tenant_costumerie-du-merle/build_costumerie-du-merle_610ab1e7-e23b-43cd-9b02-73a6d22eb6c7.png",
+          "created_at": "2026-12-03T06:00:52.290Z",
+          "updated_at": "2026-12-03T06:00:52.290Z"
+        },
+        {
+          "id": 2,
+          "plate": 2,
+          "title_fr": "Robe à paniers",
+          "title_en": "Pannier gown",
+          "detail_fr": "La soie garance se déploie sur de larges paniers latéraux.",
+          "detail_en": "Madder silk opens over generous side hoops.",
+          "era": "court",
+          "s": 1,
+          "m": 1,
+          "l": 2,
+          "published": 1,
+          "image_url": "https://media.liasse.tech/upload/v1796273717/tapavis_tenant_costumerie-du-merle/build_costumerie-du-merle_2126feed-5916-491c-9320-b2a35861cf03.png",
+          "created_at": "2026-12-03T06:00:52.302Z",
+          "updated_at": "2026-12-03T06:00:52.302Z"
+        },
+        {
+          "id": 3,
+          "plate": 3,
+          "title_fr": "Redingote de ville",
+          "title_en": "Town frock coat",
+          "detail_fr": "Un col de velours noir tranche sur la laine anthracite.",
+          "detail_en": "A black velvet collar meets the dense charcoal wool.",
+          "era": "town",
+          "s": 2,
+          "m": 2,
+          "l": 1,
+          "published": 1,
+          "image_url": "https://media.liasse.tech/upload/v1796273715/tapavis_tenant_costumerie-du-merle/build_costumerie-du-merle_ae1c951b-4fea-4ac5-9002-8c5b8566aed3.png",
+          "created_at": "2026-12-03T06:00:52.315Z",
+          "updated_at": "2026-12-03T06:00:52.315Z"
+        },
+        {
+          "id": 4,
+          "plate": 4,
+          "title_fr": "Robe de promenade",
+          "title_en": "Walking dress",
+          "detail_fr": "De profonds plis de sergé sauge dessinent la tournure.",
+          "detail_en": "Deep folds of sage twill gather into the bustle.",
+          "era": "town",
+          "s": 1,
+          "m": 2,
+          "l": 2,
+          "published": 1,
+          "image_url": "https://media.liasse.tech/upload/v1796273714/tapavis_tenant_costumerie-du-merle/build_costumerie-du-merle_5c8c9ef2-5861-4781-8b82-59bdc19753fe.png",
+          "created_at": "2026-12-03T06:00:52.324Z",
+          "updated_at": "2026-12-03T06:00:52.324Z"
+        },
+        {
+          "id": 5,
+          "plate": 5,
+          "title_fr": "Veste de canotier",
+          "title_en": "Boating blazer",
+          "detail_fr": "Les rayures ocre et crème se répondent de part et d’autre du revers.",
+          "detail_en": "Ochre and cream stripes meet at the turned lapel.",
+          "era": "jazz",
+          "s": 1,
+          "m": 3,
+          "l": 1,
+          "published": 1,
+          "image_url": "https://media.liasse.tech/upload/v1796273714/tapavis_tenant_costumerie-du-merle/build_costumerie-du-merle_b72403df-e528-48e7-a378-96c7782610f0.png",
+          "created_at": "2026-12-03T06:00:52.332Z",
+          "updated_at": "2026-12-03T06:00:52.332Z"
+        },
+        {
+          "id": 6,
+          "plate": 6,
+          "title_fr": "Robe à franges",
+          "title_en": "Fringe dress",
+          "detail_fr": "Sous les perles en gradins, trois rangs de franges rouge brique dansent.",
+          "detail_en": "Three tiers of brick-red fringe swing beneath stepped beadwork.",
+          "era": "jazz",
+          "s": 2,
+          "m": 1,
+          "l": 1,
+          "published": 1,
+          "image_url": "https://media.liasse.tech/upload/v1796273714/tapavis_tenant_costumerie-du-merle/build_costumerie-du-merle_a814a354-031b-4a5a-ac05-8c4683fecad7.png",
+          "created_at": "2026-12-03T06:00:52.347Z",
+          "updated_at": "2026-12-03T06:00:52.347Z"
+        }
+      ]
+    },
+    "inventory_clock": {
+      "columns": [
+        "id",
+        "version"
+      ],
+      "totalRows": 1,
+      "sampleRows": [
+        {
+          "id": 1,
+          "version": "0"
+        }
+      ]
+    },
+    "reservations": {
+      "columns": [
+        "id",
+        "user_key",
+        "request_key",
+        "troupe",
+        "pickup",
+        "due",
+        "lines",
+        "status",
+        "issued",
+        "cancelled_on",
+        "receipts",
+        "image_url",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 2,
+      "sampleRows": [
+        {
+          "id": 1,
+          "user_key": null,
+          "request_key": "sample-lucioles",
+          "troupe": "Les Lucioles",
+          "pickup": "2026-12-03T00:00:00.000Z",
+          "due": "2026-12-04T00:00:00.000Z",
+          "lines": [
+            {
+              "qty": 1,
+              "size": "M",
+              "costume_id": 1
+            },
+            {
+              "qty": 1,
+              "size": "L",
+              "costume_id": 4
+            }
+          ],
+          "status": "waiting",
+          "issued": null,
+          "cancelled_on": null,
+          "receipts": [],
+          "image_url": null,
+          "created_at": "2026-12-03T06:00:52.403Z",
+          "updated_at": "2026-12-03T06:00:52.403Z"
+        },
+        {
+          "id": 2,
+          "user_key": null,
+          "request_key": "sample-ormes",
+          "troupe": "Théâtre des Ormes",
+          "pickup": "2026-12-01T00:00:00.000Z",
+          "due": "2026-12-04T00:00:00.000Z",
+          "lines": [
+            {
+              "qty": 3,
+              "size": "M",
+              "costume_id": 5
+            }
+          ],
+          "status": "partial",
+          "issued": "2026-12-01T00:00:00.000Z",
+          "cancelled_on": null,
+          "receipts": [
+            {
+              "day": "2026-12-02",
+              "lines": [
+                {
+                  "size": "M",
+                  "sound": 1,
+                  "damaged": 1,
+                  "costume_id": 5
+                }
+              ]
+            }
+          ],
+          "image_url": null,
+          "created_at": "2026-12-01T06:00:52.414Z",
+          "updated_at": "2026-12-03T06:00:52.414Z"
+        }
+      ]
+    }
+  }
+}
