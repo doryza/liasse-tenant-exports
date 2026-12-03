@@ -1,0 +1,134 @@
+{
+  "slug": "herbier-du-cap-silex",
+  "displayName": "Herbier du Cap Silex",
+  "description": "Créer l’herbier de poche d’un club botanique fictif du Québec. Sur une page publique en français, montrer six fiches illustrées avec le nom et l’habitat de chaque plante. Inclure l’Épilobe à feuilles étroites en prairie et donner deux autres plantes de prairie et trois de forêt. Chercher « epilobe » sans accent doit trouver l’Épilobe. Le filtre forêt et la recherche doivent fonctionner ensemble, y compris un résultat vide avec un bouton permettant de revoir les six plantes. Une fiche s’ouvre et se referme au clavier. Une présentation lisible sur téléphone, sans inscription ni formulaire de contact.",
+  "status": "active",
+  "generationVersion": 1,
+  "primaryColor": "#2858ef",
+  "iconUrl": "https://media.liasse.tech/upload/v1796335886/tapavis_tenant_herbier-du-cap-silex/icon_herbier-du-cap-silex_ce9cdd2f-df1b-497d-9c1c-d03508c4a033.png",
+  "enabledAuthMethods": [
+    "webauthn",
+    "sms",
+    "email"
+  ],
+  "notificationsEnabled": true,
+  "geolocationEnabled": true,
+  "customConfig": {
+    "language": "fr",
+    "buildNotify": {
+      "sms": false,
+      "push": false,
+      "email": true,
+      "language": "fr",
+      "smsNumber": null
+    },
+    "businessName": "Herbier du Cap Silex",
+    "contactEmail": "herbier-du-cap-silex@example.invalid",
+    "contactPhone": null,
+    "siteImportId": null,
+    "homepageBrief": "Créer l’herbier de poche d’un club botanique fictif du Québec. Sur une page publique en français, montrer six fiches illustrées avec le nom et l’habitat de chaque plante. Inclure l’Épilobe à feuilles étroites en prairie et donner deux autres plantes de prairie et trois de forêt. Chercher « epilobe » sans accent doit trouver l’Épilobe. Le filtre forêt et la recherche doivent fonctionner ensemble, y compris un résultat vide avec un bouton permettant de revoir les six plantes. Une fiche s’ouvre et se referme au clavier. Une présentation lisible sur téléphone, sans inscription ni formulaire de contact.",
+    "tenantJourney": "single-design",
+    "designManifest": {
+      "concept": "Planches de poche",
+      "copyVoice": "Français de carnet de terrain : nom commun sur la face, nom latin et observation du spécimen à l’ouverture.",
+      "elements": {
+        "blogSurfaced": false,
+        "pages": [
+          "Herbier public : la couverture et les six planches",
+          "Cabinet privé : vue d’ensemble",
+          "Gestion des planches",
+          "Notes du club",
+          "Textes et images"
+        ],
+        "userLogin": false
+      },
+      "heroThesis": "Une grande étude de l’épilobe fait face au titre « L’herbier de poche » : le premier objet que l’on voit est aussi la première plante que l’on peut reconnaître dans la collection.",
+      "iconDirection": "Une tige d’épilobe à deux feuilles se détache en vert encre sur un carré ivoire, avec une bride cobalt sans numéro près de la base.",
+      "palette": {
+        "accents": [
+          "#687D58",
+          "#B75E85",
+          "#C59530",
+          "#D8D8C8"
+        ],
+        "ground": "#F7F5EB",
+        "ink": "#24352C",
+        "primary": "#2858EF"
+      },
+      "signatureMove": "Une bande cobalt traverse le bas de chaque tige et porte en blanc son numéro permanent, de 1 à 6 ; elle s’agrandit dans la couverture et reste attachée au même spécimen pendant le filtrage.",
+      "summary": "Un herbier québécois rassemble six silhouettes botaniques sur un papier ivoire, chacune maintenue par une bride cobalt qui porte son numéro de collection.",
+      "typography": "Newsreader pour le titre de 88 px, son italique cobalt, les noms communs de 28 px et les noms latins en italique ; IBM Plex Sans pour les commandes, les habitats et les chiffres tabulaires."
+    },
+    "businessAddress": null,
+    "buildRequestedAt": "2026-12-03T19:54:03.170Z",
+    "designDirections": {
+      "directions": [
+        {
+          "concept": "Planches de poche",
+          "palette": {
+            "ink": "#24352C",
+            "ground": "#F7F5EB",
+            "accents": [
+              "#687D58",
+              "#B75E85",
+              "#C59530",
+              "#D8D8C8"
+            ],
+            "primary": "#2858EF"
+          }
+        }
+      ],
+      "recommendedIndex": 0
+    },
+    "siteImportSnapshot": null,
+    "consultationPresentedAt": null
+  },
+  "promptHistory": [
+    {
+      "prompt": "Créer l’herbier de poche d’un club botanique fictif du Québec. Sur une page publique en français, montrer six fiches illustrées avec le nom et l’habitat de chaque plante. Inclure l’Épilobe à feuilles étroites en prairie et donner deux autres plantes de prairie et trois de forêt. Chercher « epilobe » sans accent doit trouver l’Épilobe. Le filtre forêt et la recherche doivent fonctionner ensemble, y compris un résultat vide avec un bouton permettant de revoir les six plantes. Une fiche s’ouvre et se referme au clavier. Une présentation lisible sur téléphone, sans inscription ni formulaire de contact.",
+      "timestamp": "2026-12-03T22:11:28.916Z",
+      "changeNotes": "I built one public field guide in French with six distinct botanical drawings, permanent specimen numbers, accent-insensitive search, habitat filters and keyboard-operated cards. The private cabinet lets the owner manage specimens, illustrations, notes and site copy without adding accounts or contact forms to the public guide. The site contract includes acceptance checks for filtering, keyboard behavior and administrative access; live platform verification remains pending.\n\nLe tableau de bord peut découvrir les modules Planches et Notes du club : routes.js renvoyait un objet au lieu du tableau attendu. Dans lib/library.js, le formulaire enregistrait parfois un libellé sous une autre clé que celle affichée ; il modifie désormais la clé effectivement lue. L’emblème local prend le relais si aucun logo n’est configuré. Les contrôles d’accès restent inchangés : seul l’administrateur peut consulter le cabinet et modifier son contenu ; seules les planches publiées sont accessibles au public. Les scénarios de vérification sont précisés pour le banc isolé, sans prétendre les avoir exécutés.\n\nDans lib/library.js, la recherche native appliquait les minuscules avant de retirer les accents, contrairement au navigateur : la requête SQL les applique désormais après, sans changer le filtre d’habitat ni l’ordre des planches. Échap ne ferme que la fiche ouverte qui contient le focus, l’habitat décrit désormais le sommaire fermé, et les filtres, les numéros mobiles et le message sans résultat sont plus lisibles, sans écraser les textes personnalisés du club. La revue de routes.js confirme que la collection publiée reste publique et que les lectures et écritures du cabinet exigent toujours le statut d’administrateur, même avec une configuration vide. Le banc isolé n’a pas été exécuté ici : restent à vérifier la recherche sans JavaScript (Épilobe seul avec Tous, zéro avec Forêt, puis retour aux six planches dans l’ordre), le clavier, l’annonce de l’habitat, les couleurs forcées et la lisibilité à 320 px.",
+      "generationId": 10754,
+      "filesModified": [
+        "lib/images.js",
+        "lib/library.js",
+        "lib/modules.js",
+        "lib/words.js",
+        "manifest.json",
+        "public/art/asclepiade.svg",
+        "public/art/cornouiller.svg",
+        "public/art/epilobe.svg",
+        "public/art/maiantheme.svg",
+        "public/art/marque.svg",
+        "public/art/trille.svg",
+        "public/art/verge-or.svg",
+        "public/css/admin-styles.css",
+        "public/css/styles.css",
+        "public/js/admin.js",
+        "public/js/app.js",
+        "public/js/herbier.js",
+        "routes.js",
+        "schema.sql",
+        "seed.js",
+        "site.contract.json",
+        "views/admin-plants.ejs",
+        "views/admin-posts.ejs",
+        "views/admin-settings.ejs",
+        "views/admin.ejs",
+        "views/index.ejs",
+        "views/indisponible.ejs",
+        "views/partials/admin-module.ejs",
+        "views/partials/admin-sidebar.ejs",
+        "views/partials/admin-start.ejs",
+        "views/partials/footer.ejs",
+        "views/partials/header.ejs",
+        "views/partials/image-tools.ejs",
+        "views/partials/plant.ejs"
+      ]
+    }
+  ],
+  "apiVariables": [],
+  "createdAt": "2026-12-03T19:54:03.178Z",
+  "updatedAt": "2026-12-03T22:11:31.550Z",
+  "exportedAt": "2026-12-03T22:11:31.818Z"
+}

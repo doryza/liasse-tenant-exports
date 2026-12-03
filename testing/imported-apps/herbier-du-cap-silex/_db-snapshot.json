@@ -1,0 +1,259 @@
+{
+  "exportedAt": "2026-12-03T22:11:31.836Z",
+  "tables": {
+    "admin_users": {
+      "columns": [
+        "id",
+        "name",
+        "email",
+        "password_hash",
+        "display_name",
+        "role",
+        "active",
+        "activation_token",
+        "invited_by",
+        "invite_token",
+        "invite_expires_at",
+        "last_login_at",
+        "is_active",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_invites": {
+      "columns": [
+        "id",
+        "email",
+        "token",
+        "role",
+        "status",
+        "invited_by",
+        "expires_at",
+        "accepted_at",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_webauthn_credentials": {
+      "columns": [
+        "id",
+        "admin_user_id",
+        "credential_id",
+        "public_key",
+        "counter",
+        "device_name",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "posts": {
+      "columns": [
+        "id",
+        "title",
+        "content",
+        "image_url",
+        "category",
+        "published",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 4,
+      "sampleRows": [
+        {
+          "id": 1,
+          "title": "Suivre la grappe",
+          "content": "Sur la planche de l’épilobe, partir des fleurs ouvertes et remonter jusqu’aux boutons. Le dessin garde ensemble ces deux états de la grappe.",
+          "image_url": "https://media.liasse.tech/upload/v1796332825/tapavis_tenant_herbier-du-cap-silex/build_herbier-du-cap-silex_86c06d4d-f4c2-4bcc-abf6-e97befec381e.png",
+          "category": "Lecture de planche",
+          "published": 0,
+          "created_at": "2026-12-03T22:11:17.344Z",
+          "updated_at": "2026-12-03T22:11:17.344Z"
+        },
+        {
+          "id": 2,
+          "title": "Regarder entre les feuilles",
+          "content": "Chez l’asclépiade, les bouquets occupent les intervalles entre les grandes feuilles. Dans le carnet, laisser du papier libre autour de chaque bouquet.",
+          "image_url": "https://media.liasse.tech/upload/v1796332827/tapavis_tenant_herbier-du-cap-silex/build_herbier-du-cap-silex_a037a856-4200-447f-9844-7c29d4d270e3.png",
+          "category": "Dessin",
+          "published": 0,
+          "created_at": "2026-12-03T22:11:17.362Z",
+          "updated_at": "2026-12-03T22:11:17.362Z"
+        },
+        {
+          "id": 3,
+          "title": "Dessiner le port avant le détail",
+          "content": "Commencer la verge d’or par la courbe de ses rameaux. Ajouter ensuite les petits capitules, sans perdre la silhouette de la branche.",
+          "image_url": "https://media.liasse.tech/upload/v1796332824/tapavis_tenant_herbier-du-cap-silex/build_herbier-du-cap-silex_729845b2-da2b-4a09-a723-d0abac1a4559.png",
+          "category": "Dessin",
+          "published": 0,
+          "created_at": "2026-12-03T22:11:17.380Z",
+          "updated_at": "2026-12-03T22:11:17.380Z"
+        },
+        {
+          "id": 4,
+          "title": "Compter autour du centre",
+          "content": "Comparer les trois pétales du trille aux quatre bractées du cornouiller. Noter la différence avec les mots de chaque fiche.",
+          "image_url": "https://media.liasse.tech/upload/v1796332823/tapavis_tenant_herbier-du-cap-silex/build_herbier-du-cap-silex_cb140289-fb86-4abf-81da-1f59a5048be8.png",
+          "category": "Lecture de planche",
+          "published": 0,
+          "created_at": "2026-12-03T22:11:17.402Z",
+          "updated_at": "2026-12-03T22:11:17.402Z"
+        }
+      ]
+    },
+    "admin_settings": {
+      "columns": [
+        "key",
+        "value",
+        "updated_at"
+      ],
+      "totalRows": 33,
+      "sampleRows": [
+        {
+          "key": "club_name",
+          "value": "Club botanique du Cap Silex",
+          "updated_at": "2026-12-03T22:11:17.111Z"
+        },
+        {
+          "key": "region",
+          "value": "Québec",
+          "updated_at": "2026-12-03T22:11:17.126Z"
+        },
+        {
+          "key": "hero_title",
+          "value": "L’herbier",
+          "updated_at": "2026-12-03T22:11:17.138Z"
+        },
+        {
+          "key": "hero_italic",
+          "value": "de poche",
+          "updated_at": "2026-12-03T22:11:17.150Z"
+        },
+        {
+          "key": "hero_subtitle",
+          "value": "Six plantes du Québec, de la prairie au sous-bois.",
+          "updated_at": "2026-12-03T22:11:17.162Z"
+        },
+        {
+          "key": "colophon",
+          "value": "Herbier de poche du Club botanique du Cap Silex · Club fictif du Québec",
+          "updated_at": "2026-12-03T22:11:17.176Z"
+        },
+        {
+          "key": "_p_hero_image_url",
+          "value": "https://media.liasse.tech/upload/v1796332825/tapavis_tenant_herbier-du-cap-silex/build_herbier-du-cap-silex_86c06d4d-f4c2-4bcc-abf6-e97befec381e.png",
+          "updated_at": "2026-12-03T22:11:17.190Z"
+        },
+        {
+          "key": "_p_nav_logo_url",
+          "value": "https://media.liasse.tech/upload/v1796332825/tapavis_tenant_herbier-du-cap-silex/build_herbier-du-cap-silex_dc5c6d13-b244-445a-a168-6daa3863550b.png",
+          "updated_at": "2026-12-03T22:11:17.206Z"
+        },
+        {
+          "key": "_p_seed_planches_v1",
+          "value": "1",
+          "updated_at": "2026-12-03T22:11:17.419Z"
+        },
+        {
+          "key": "_seed_version",
+          "value": "cc210fbf5cf0",
+          "updated_at": "2026-12-03T22:11:17.573Z"
+        }
+      ]
+    },
+    "site_visits": {
+      "columns": [
+        "id",
+        "path",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "plants": {
+      "columns": [
+        "id",
+        "name",
+        "habitat",
+        "scientific_name",
+        "observation",
+        "image_url",
+        "published",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 6,
+      "sampleRows": [
+        {
+          "id": 1,
+          "name": "Épilobe à feuilles étroites",
+          "habitat": "Prairie",
+          "scientific_name": "Chamaenerion angustifolium",
+          "observation": "Les fleurs roses s’ouvrent de bas en haut le long de la grappe.",
+          "image_url": "public/art/epilobe.svg",
+          "published": 1,
+          "created_at": "2026-12-03T22:11:17.237Z",
+          "updated_at": "2026-12-03T22:11:17.237Z"
+        },
+        {
+          "id": 2,
+          "name": "Asclépiade commune",
+          "habitat": "Prairie",
+          "scientific_name": "Asclepias syriaca",
+          "observation": "De petites fleurs roses forment des bouquets arrondis entre les larges feuilles.",
+          "image_url": "public/art/asclepiade.svg",
+          "published": 1,
+          "created_at": "2026-12-03T22:11:17.259Z",
+          "updated_at": "2026-12-03T22:11:17.259Z"
+        },
+        {
+          "id": 3,
+          "name": "Verge d’or du Canada",
+          "habitat": "Prairie",
+          "scientific_name": "Solidago canadensis",
+          "observation": "Les rameaux fleuris se courbent sous une multitude de petits capitules jaunes.",
+          "image_url": "public/art/verge-or.svg",
+          "published": 1,
+          "created_at": "2026-12-03T22:11:17.287Z",
+          "updated_at": "2026-12-03T22:11:17.287Z"
+        },
+        {
+          "id": 4,
+          "name": "Trille blanc",
+          "habitat": "Forêt",
+          "scientific_name": "Trillium grandiflorum",
+          "observation": "Trois pétales blancs se dressent au-dessus de trois larges feuilles.",
+          "image_url": "public/art/trille.svg",
+          "published": 1,
+          "created_at": "2026-12-03T22:11:17.302Z",
+          "updated_at": "2026-12-03T22:11:17.302Z"
+        },
+        {
+          "id": 5,
+          "name": "Maïanthème du Canada",
+          "habitat": "Forêt",
+          "scientific_name": "Maianthemum canadense",
+          "observation": "Une courte grappe de fleurs blanches surmonte les feuilles en cœur.",
+          "image_url": "public/art/maiantheme.svg",
+          "published": 1,
+          "created_at": "2026-12-03T22:11:17.314Z",
+          "updated_at": "2026-12-03T22:11:17.314Z"
+        },
+        {
+          "id": 6,
+          "name": "Cornouiller du Canada",
+          "habitat": "Forêt",
+          "scientific_name": "Cornus canadensis",
+          "observation": "Quatre bractées blanches entourent le bouquet de fleurs minuscules.",
+          "image_url": "public/art/cornouiller.svg",
+          "published": 1,
+          "created_at": "2026-12-03T22:11:17.328Z",
+          "updated_at": "2026-12-03T22:11:17.328Z"
+        }
+      ]
+    }
+  }
+}
