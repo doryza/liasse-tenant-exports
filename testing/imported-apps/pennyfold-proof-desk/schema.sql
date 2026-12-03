@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS admin_settings (key TEXT PRIMARY KEY,value TEXT,updated_at TIMESTAMPTZ DEFAULT NOW());
+CREATE TABLE IF NOT EXISTS site_visits (id BIGSERIAL PRIMARY KEY,path TEXT NOT NULL,created_at TIMESTAMPTZ DEFAULT NOW());
+CREATE TABLE IF NOT EXISTS posts (id SERIAL PRIMARY KEY,title TEXT NOT NULL,content TEXT,image_url TEXT,category TEXT,published INTEGER DEFAULT 1,created_at TIMESTAMPTZ DEFAULT NOW(),updated_at TIMESTAMPTZ DEFAULT NOW());
+CREATE TABLE IF NOT EXISTS club_prints (id SERIAL PRIMARY KEY,title TEXT NOT NULL,caption TEXT NOT NULL,image_url TEXT,published INTEGER DEFAULT 1,created_at TIMESTAMPTZ DEFAULT NOW(),updated_at TIMESTAMPTZ DEFAULT NOW());
+CREATE TABLE IF NOT EXISTS pack_pricing (id INTEGER PRIMARY KEY CHECK (id=1),unit_price_cents INTEGER NOT NULL CHECK (unit_price_cents BETWEEN 1 AND 99999999),updated_at TIMESTAMPTZ DEFAULT NOW());
+CREATE TABLE IF NOT EXISTS receipts (reference UUID PRIMARY KEY,issue_key TEXT NOT NULL UNIQUE,quantity INTEGER NOT NULL CHECK (quantity BETWEEN 1 AND 10000),unit_price_cents INTEGER NOT NULL CHECK (unit_price_cents>0),total_cents BIGINT NOT NULL CHECK (total_cents=quantity::bigint*unit_price_cents),envelope_count INTEGER NOT NULL CHECK (envelope_count BETWEEN 2 AND 7),envelope_amounts JSONB NOT NULL CHECK (jsonb_typeof(envelope_amounts)='array' AND jsonb_array_length(envelope_amounts)=envelope_count),created_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
+CREATE TABLE IF NOT EXISTS type_assets (name TEXT PRIMARY KEY,bytes TEXT NOT NULL);

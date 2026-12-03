@@ -1,0 +1,264 @@
+{
+  "exportedAt": "2026-12-03T08:56:20.448Z",
+  "tables": {
+    "admin_users": {
+      "columns": [
+        "id",
+        "name",
+        "email",
+        "password_hash",
+        "display_name",
+        "role",
+        "active",
+        "activation_token",
+        "invited_by",
+        "invite_token",
+        "invite_expires_at",
+        "last_login_at",
+        "is_active",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_invites": {
+      "columns": [
+        "id",
+        "email",
+        "token",
+        "role",
+        "status",
+        "invited_by",
+        "expires_at",
+        "accepted_at",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_webauthn_credentials": {
+      "columns": [
+        "id",
+        "admin_user_id",
+        "credential_id",
+        "public_key",
+        "counter",
+        "device_name",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "posts": {
+      "columns": [
+        "id",
+        "title",
+        "content",
+        "image_url",
+        "category",
+        "published",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 4,
+      "sampleRows": [
+        {
+          "id": 1,
+          "title": "What goes in the first envelope?",
+          "content": "When the bill won’t divide evenly in cents, fill the numbered envelopes in order. The first ones take one extra cent apiece.",
+          "image_url": null,
+          "category": "Splitting the bill",
+          "published": 1,
+          "created_at": "2026-12-03T08:56:07.232Z",
+          "updated_at": "2026-12-03T08:56:07.232Z"
+        },
+        {
+          "id": 2,
+          "title": "Do we need an account?",
+          "content": "No. Choose your packs and envelopes, then create one receipt for the club. Anyone with its link can read it.",
+          "image_url": null,
+          "category": "At the desk",
+          "published": 1,
+          "created_at": "2026-12-03T08:56:07.243Z",
+          "updated_at": "2026-12-03T08:56:07.243Z"
+        },
+        {
+          "id": 3,
+          "title": "Can we read the ticket again?",
+          "content": "Copy the receipt link before you close the tab. The same link opens the same ticket, even if the price at the desk changes.",
+          "image_url": null,
+          "category": "Keeping a receipt",
+          "published": 1,
+          "created_at": "2026-12-03T08:56:07.251Z",
+          "updated_at": "2026-12-03T08:56:07.251Z"
+        },
+        {
+          "id": 4,
+          "title": "Where do we pay?",
+          "content": "Nowhere on this desk. It’s a fictional print counter for working out a cash split; no payment is taken and no postcards are shipped.",
+          "image_url": null,
+          "category": "Demo orders",
+          "published": 1,
+          "created_at": "2026-12-03T08:56:07.258Z",
+          "updated_at": "2026-12-03T08:56:07.258Z"
+        }
+      ]
+    },
+    "admin_settings": {
+      "columns": [
+        "key",
+        "value",
+        "updated_at"
+      ],
+      "totalRows": 30,
+      "sampleRows": [
+        {
+          "key": "hero_title",
+          "value": "One print run.",
+          "updated_at": "2026-12-03T08:56:07.141Z"
+        },
+        {
+          "key": "hero_accent",
+          "value": "An even split.",
+          "updated_at": "2026-12-03T08:56:07.147Z"
+        },
+        {
+          "key": "hero_subtitle",
+          "value": "Order postcard packs for your club. We’ll work out what goes in each cash envelope.",
+          "updated_at": "2026-12-03T08:56:07.154Z"
+        },
+        {
+          "key": "drawer_intro",
+          "value": "A look at the fictional club prints on our counter.",
+          "updated_at": "2026-12-03T08:56:07.162Z"
+        },
+        {
+          "key": "_p_hero_image_url",
+          "value": "https://media.liasse.tech/upload/v1796286640/tapavis_tenant_pennyfold-proof-desk/build_pennyfold-proof-desk_9c1b382a-899f-46ed-8723-0eab7fb2fb33.png",
+          "updated_at": "2026-12-03T08:56:07.169Z"
+        },
+        {
+          "key": "_pf_drawer_seeded",
+          "value": "1",
+          "updated_at": "2026-12-03T08:56:07.265Z"
+        },
+        {
+          "key": "_seed_version",
+          "value": "86c1e6bf2e6f",
+          "updated_at": "2026-12-03T08:56:07.342Z"
+        },
+        {
+          "key": "_seeded_at",
+          "value": "2026-12-03 08:56:07.354255+00",
+          "updated_at": "2026-12-03T08:56:07.354Z"
+        },
+        {
+          "key": "_p_seo_title_en",
+          "value": "Pennyfold Print Desk | Club postcard orders",
+          "updated_at": "2026-12-03T08:56:07.779Z"
+        },
+        {
+          "key": "_p_seo_source_title_en",
+          "value": "ai",
+          "updated_at": "2026-12-03T08:56:07.786Z"
+        }
+      ]
+    },
+    "site_visits": {
+      "columns": [
+        "id",
+        "path",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "club_prints": {
+      "columns": [
+        "id",
+        "title",
+        "caption",
+        "image_url",
+        "published",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 4,
+      "sampleRows": [
+        {
+          "id": 1,
+          "title": "Northbank Ramblers",
+          "caption": "A cream footpath winds between two banks of blue.",
+          "image_url": "https://media.liasse.tech/upload/v1796286641/tapavis_tenant_pennyfold-proof-desk/build_pennyfold-proof-desk_a7d8964f-3e42-42f1-abaf-679dae253288.png",
+          "published": 1,
+          "created_at": "2026-12-03T08:56:07.195Z",
+          "updated_at": "2026-12-03T08:56:07.195Z"
+        },
+        {
+          "id": 2,
+          "title": "Little Reach Rowing Club",
+          "caption": "Three bright oars mark a turn in the river.",
+          "image_url": "https://media.liasse.tech/upload/v1796286642/tapavis_tenant_pennyfold-proof-desk/build_pennyfold-proof-desk_2e99b684-eee2-4f7e-a219-3e7b87b9c4b2.png",
+          "published": 1,
+          "created_at": "2026-12-03T08:56:07.209Z",
+          "updated_at": "2026-12-03T08:56:07.209Z"
+        },
+        {
+          "id": 3,
+          "title": "Orchard Field Society",
+          "caption": "A cut apple and a leaf, printed in two passes.",
+          "image_url": "https://placehold.co/800x450/e2e8f0/64748b/png?text=Image+Coming+Soon#%7B%7BIMG_APPLE%7D%7D",
+          "published": 1,
+          "created_at": "2026-12-03T08:56:07.217Z",
+          "updated_at": "2026-12-03T08:56:07.217Z"
+        },
+        {
+          "id": 4,
+          "title": "Dusk Watch Club",
+          "caption": "An apricot moon hangs over the observatory roof.",
+          "image_url": "https://media.liasse.tech/upload/v1796286640/tapavis_tenant_pennyfold-proof-desk/build_pennyfold-proof-desk_9b416a7f-66d2-4d8f-9f06-021c7aa8cb69.png",
+          "published": 1,
+          "created_at": "2026-12-03T08:56:07.225Z",
+          "updated_at": "2026-12-03T08:56:07.225Z"
+        }
+      ]
+    },
+    "pack_pricing": {
+      "columns": [
+        "id",
+        "unit_price_cents",
+        "updated_at"
+      ],
+      "totalRows": 1,
+      "sampleRows": [
+        {
+          "id": 1,
+          "unit_price_cents": 725,
+          "updated_at": "2026-12-03T08:56:07.178Z"
+        }
+      ]
+    },
+    "receipts": {
+      "columns": [
+        "reference",
+        "issue_key",
+        "quantity",
+        "unit_price_cents",
+        "total_cents",
+        "envelope_count",
+        "envelope_amounts",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "type_assets": {
+      "columns": [
+        "name",
+        "bytes"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    }
+  }
+}

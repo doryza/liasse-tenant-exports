@@ -1,0 +1,137 @@
+{
+  "slug": "pennyfold-proof-desk",
+  "displayName": "Pennyfold Print Desk",
+  "description": "Build Pennyfold Print Desk, a small English-language demo print shop for clubs. A customer orders packs of postcards, 725 cents per pack at launch, then splits the full bill evenly across 2 to 7 numbered cash envelopes. Use CAD. Show each envelope on the final receipt; the first envelopes take any extra cents. Example: two packs split three ways give $4.84, $4.83, $4.83. Let customers reopen their receipt by its unique link after refreshing or closing the browser. Staff can change the price per pack for future orders. Existing receipts must preserve the original pack price, total and envelope amounts. Provide a public order and receipt flow and a staff price-setting screen. No payment provider, real payments, email or external services are needed. Use fictional data.",
+  "status": "active",
+  "generationVersion": 1,
+  "primaryColor": "#2858ef",
+  "iconUrl": "https://media.liasse.tech/upload/v1796288176/tapavis_tenant_pennyfold-proof-desk/icon_pennyfold-proof-desk_67495700-b26b-490c-b647-a71f4321bdc4.png",
+  "enabledAuthMethods": [
+    "webauthn",
+    "sms",
+    "email"
+  ],
+  "notificationsEnabled": true,
+  "geolocationEnabled": true,
+  "customConfig": {
+    "language": "en",
+    "buildNotify": {
+      "sms": false,
+      "push": false,
+      "email": true,
+      "language": "en",
+      "smsNumber": null
+    },
+    "businessName": "Pennyfold Print Desk",
+    "contactEmail": "pennyfold-proof-desk@example.invalid",
+    "contactPhone": null,
+    "siteImportId": null,
+    "homepageBrief": "Build Pennyfold Print Desk, a small English-language demo print shop for clubs. A customer orders packs of postcards, 725 cents per pack at launch, then splits the full bill evenly across 2 to 7 numbered cash envelopes. Use CAD. Show each envelope on the final receipt; the first envelopes take any extra cents. Example: two packs split three ways give $4.84, $4.83, $4.83. Let customers reopen their receipt by its unique link after refreshing or closing the browser. Staff can change the price per pack for future orders. Existing receipts must preserve the original pack price, total and envelope amounts. Provide a public order and receipt flow and a staff price-setting screen. No payment provider, real payments, email or external services are needed. Use fictional data.",
+    "tenantJourney": "single-design",
+    "designManifest": {
+      "concept": "Club Post Envelope",
+      "copyVoice": "Neighbourhood print-counter English: warm on the front, exact about packs, envelopes and CAD amounts on the ticket.",
+      "elements": {
+        "blogSurfaced": false,
+        "pages": [
+          "Order desk and postcard drawer",
+          "Permanent order receipt",
+          "Staff pack pricing",
+          "Administrator dashboard",
+          "Club prints",
+          "Counter notes",
+          "Desk lettering"
+        ],
+        "userLogin": false
+      },
+      "heroThesis": "One print run becomes a set of numbered cash envelopes whose contents add up to the bill, down to the last cent.",
+      "iconDirection": "A solid cobalt envelope with a cream flap cutline and an apricot postcard corner peeking out, drawn without lettering.",
+      "palette": {
+        "accents": [
+          "#F58D65",
+          "#E6C89D",
+          "#FFFDF7",
+          "#CECBBE"
+        ],
+        "ground": "#F6F3EA",
+        "ink": "#202720",
+        "primary": "#2858EF"
+      },
+      "signatureMove": "The large Northbank Ramblers envelope introduces the product, then reappears as a miniature numbered envelope beside every amount on the proof and saved receipt.",
+      "summary": "A fictional walking-club postcard emerges from a kraft envelope beside the headline; the same envelope becomes the unit of account on the working proof and permanent ticket.",
+      "typography": "Tenant-served Fraunces SemiBold for the wordmark and titles, with its italic reserved for “An even split.”; IBM Plex Sans for instructions, controls and tabular CAD figures."
+    },
+    "businessAddress": null,
+    "buildRequestedAt": "2026-12-03T08:20:11.317Z",
+    "designDirections": {
+      "directions": [
+        {
+          "concept": "Club Post Envelope",
+          "palette": {
+            "ink": "#202720",
+            "ground": "#F6F3EA",
+            "accents": [
+              "#F58D65",
+              "#E6C89D",
+              "#FFFDF7",
+              "#CECBBE"
+            ],
+            "primary": "#2858EF"
+          }
+        }
+      ],
+      "recommendedIndex": 0
+    },
+    "siteImportSnapshot": null,
+    "consultationPresentedAt": null
+  },
+  "promptHistory": [
+    {
+      "prompt": "Build Pennyfold Print Desk, a small English-language demo print shop for clubs. A customer orders packs of postcards, 725 cents per pack at launch, then splits the full bill evenly across 2 to 7 numbered cash envelopes. Use CAD. Show each envelope on the final receipt; the first envelopes take any extra cents. Example: two packs split three ways give $4.84, $4.83, $4.83. Let customers reopen their receipt by its unique link after refreshing or closing the browser. Staff can change the price per pack for future orders. Existing receipts must preserve the original pack price, total and envelope amounts. Provide a public order and receipt flow and a staff price-setting screen. No payment provider, real payments, email or external services are needed. Use fictional data.",
+      "timestamp": "2026-12-03T08:56:17.460Z",
+      "changeNotes": "Built the public order desk with a live, whole-cent envelope split and permanent receipt links. Each receipt stores its original pack price, total and envelope amounts; later price changes affect only new orders. Staff pricing and all management operations require the tenant administrator, while customers can order and reopen receipts without an account. The print run is fictional: no payment, email or shipment is triggered.\n\nAdministrators can now browse receipts beyond the latest ten without gaining edit or delete controls. Two management defects are also corrected: routes.js wrapped the module discovery array in an object, and seed.js overwrote the owner's saved hero image on reseeding. Pricing remains administrator-only, even with empty configuration. Ordering stays anonymous, and a receipt link still opens only its own saved ticket.\n\nIn public/js/order.js, Back could restore an editable proof whose spent token still returned the first receipt; the desk now fetches a fresh form when the browser restores a submitted document, without changing native submission or duplicate protection. The price-change warning receives focus beside the revised proof, the receipt link controls sit above the envelope list and stay out of print, and the shorter mobile hero and paper drawer labels leave the original artwork and URLs intact. Source review of routes.js confirms that even with empty configuration, only the tenant administrator can edit pricing or list receipts; anyone can place a demo order or reopen a single receipt by its link. The isolated browser fixture was not run here: acceptance is two distinct receipt URLs after Back ($4.84/$4.83/$4.83, then $3.63/$3.62), a focused $16.20 revised proof with three $5.40 shares and no ticket until resubmission, an unchanged seven-envelope ticket reopened from its copied link without cookies after a price change, and a full postcard with setup roughly 65 px higher at 375 px.",
+      "generationId": 10746,
+      "filesModified": [
+        "lib/catalog.js",
+        "lib/copy.js",
+        "lib/desk.js",
+        "lib/security.js",
+        "lib/type.js",
+        "manifest.json",
+        "public/art/desk-icon.svg",
+        "public/art/envelope-proof.svg",
+        "public/css/admin-styles.css",
+        "public/css/styles.css",
+        "public/js/admin-editor.js",
+        "public/js/admin-nav.js",
+        "public/js/admin-settings.js",
+        "public/js/navigation.js",
+        "public/js/order.js",
+        "public/js/platform.js",
+        "public/js/receipt.js",
+        "routes.js",
+        "schema.sql",
+        "seed.js",
+        "site.contract.json",
+        "views/admin-club_prints.ejs",
+        "views/admin-posts.ejs",
+        "views/admin-settings.ejs",
+        "views/admin.ejs",
+        "views/index.ejs",
+        "views/notice.ejs",
+        "views/partials/admin-shell.ejs",
+        "views/partials/admin-sidebar.ejs",
+        "views/partials/admin-top.ejs",
+        "views/partials/face.ejs",
+        "views/partials/footer.ejs",
+        "views/partials/header.ejs",
+        "views/receipt.ejs",
+        "views/staff.ejs"
+      ]
+    }
+  ],
+  "apiVariables": [],
+  "createdAt": "2026-12-03T08:20:11.321Z",
+  "updatedAt": "2026-12-03T08:56:20.190Z",
+  "exportedAt": "2026-12-03T08:56:20.435Z"
+}

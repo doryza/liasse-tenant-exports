@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+<main id="main" class="measure ticket-wrap">
+<% if (typeof record!=='undefined' && record && typeof amounts!=='undefined' && Array.isArray(amounts) && typeof money==='function') { %>
+<article class="ticket paper">
+<div class="ticket-emblem" aria-hidden="true"><%- include('partials/face',{number:record.envelope_count}) %></div>
+<h1 data-lk="t:receipt"><%= t.receipt %></h1>
+<div class="ticket-share">
+<p data-lk="t:keep"><%= t.keep %></p>
+<button type="button" class="primary" id="copy-link" data-lk="t:copy"><%= t.copy %></button>
+<p id="copy-confirm" hidden role="status" data-lk="t:copied"><%= t.copied %></p>
+<div id="manual-copy" hidden><label for="permalink" data-lk="t:copy_help"><%= t.copy_help %></label><input id="permalink" readonly></div>
+</div>
+<div class="ticket-math"><span data-content-source="receipts:quantity" data-content-id="<%= record.reference %>"><%= record.quantity %></span> <%= record.quantity===1 ? t.pack : t.pack_plural %> × <span data-content-source="receipts:unit_price_cents" data-content-id="<%= record.reference %>"><%= money(record.unit_price_cents) %></span></div>
+<div class="ticket-total"><span data-lk="t:total_cad"><%= t.total_cad %></span><strong data-content-source="receipts:total_cents" data-content-id="<%= record.reference %>"><%= money(record.total_cents) %></strong></div>
+<h2 class="ticket-envelopes" data-lk="t:envelopes"><%= t.envelopes %></h2>
+<ol class="split-list"><% amounts.forEach(function(amount,i){ %><li><%- include('partials/face',{number:i+1}) %><span><%= t.envelope %> <%= i+1 %></span><strong data-content-source="receipts:envelope_amounts" data-content-id="<%= record.reference %>"><%= money(amount) %></strong></li><% }); %></ol>
+<div class="reference"><span class="unit-label" data-lk="t:reference"><%= t.reference %></span><code data-content-source="receipts:reference" data-content-id="<%= record.reference %>"><%= record.reference %></code></div>
+<div class="ticket-actions"><a class="return" href="." data-lk="t:again"><%= t.again %></a></div>
+<p class="ticket-demo" data-lk="t:demo"><%= t.demo %></p>
+</article>
+<% } %>
+</main>
+<script defer src="public/js/receipt.js"></script><%- include('partials/footer') %>
