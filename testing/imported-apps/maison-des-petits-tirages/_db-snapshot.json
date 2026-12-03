@@ -1,0 +1,247 @@
+{
+  "exportedAt": "2026-12-03T07:02:14.686Z",
+  "tables": {
+    "admin_users": {
+      "columns": [
+        "id",
+        "name",
+        "email",
+        "password_hash",
+        "display_name",
+        "role",
+        "active",
+        "activation_token",
+        "invited_by",
+        "invite_token",
+        "invite_expires_at",
+        "last_login_at",
+        "is_active",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_invites": {
+      "columns": [
+        "id",
+        "email",
+        "token",
+        "role",
+        "status",
+        "invited_by",
+        "expires_at",
+        "accepted_at",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_webauthn_credentials": {
+      "columns": [
+        "id",
+        "admin_user_id",
+        "credential_id",
+        "public_key",
+        "counter",
+        "device_name",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_settings": {
+      "columns": [
+        "key",
+        "value",
+        "updated_at"
+      ],
+      "totalRows": 30,
+      "sampleRows": [
+        {
+          "key": "hero_title",
+          "value": "Catalogue",
+          "updated_at": "2026-12-03T07:01:48.896Z"
+        },
+        {
+          "key": "tagline",
+          "value": "Le fonds de la maison, tirages épuisés compris.",
+          "updated_at": "2026-12-03T07:01:48.904Z"
+        },
+        {
+          "key": "footer_text",
+          "value": "Microédition indépendante",
+          "updated_at": "2026-12-03T07:01:48.911Z"
+        },
+        {
+          "key": "personnel_ids",
+          "value": "",
+          "updated_at": "2026-12-03T07:01:48.919Z"
+        },
+        {
+          "key": "_p_nav_logo_url",
+          "value": "https://media.liasse.tech/upload/v1796280010/tapavis_tenant_maison-des-petits-tirages/build_maison-des-petits-tirages_7a45b868-6699-4745-9869-6a39bff8fdcb.png",
+          "updated_at": "2026-12-03T07:01:48.926Z"
+        },
+        {
+          "key": "_p_fonds_initial",
+          "value": "1",
+          "updated_at": "2026-12-03T07:01:49.011Z"
+        },
+        {
+          "key": "_seed_version",
+          "value": "e508c251dd84",
+          "updated_at": "2026-12-03T07:01:49.088Z"
+        },
+        {
+          "key": "_seeded_at",
+          "value": "2026-12-03 07:01:49.096132+00",
+          "updated_at": "2026-12-03T07:01:49.096Z"
+        },
+        {
+          "key": "_p_seo_title_fr",
+          "value": "Maison des Petits Tirages — Catalogue de zines",
+          "updated_at": "2026-12-03T07:01:49.493Z"
+        },
+        {
+          "key": "_p_seo_source_title_fr",
+          "value": "ai",
+          "updated_at": "2026-12-03T07:01:49.509Z"
+        }
+      ]
+    },
+    "site_visits": {
+      "columns": [
+        "id",
+        "path",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "posts": {
+      "columns": [
+        "id",
+        "title",
+        "content",
+        "image_url",
+        "category",
+        "published",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 4,
+      "sampleRows": [
+        {
+          "id": 1,
+          "title": "Le papier en réserve",
+          "content": "Dans Passages, les surfaces claires ne sont pas une encre supplémentaire : ce sont les endroits laissés au papier.",
+          "image_url": null,
+          "category": "Note d’atelier",
+          "published": 0,
+          "created_at": "2026-12-03T07:01:48.978Z",
+          "updated_at": "2026-12-03T07:01:48.978Z"
+        },
+        {
+          "id": 2,
+          "title": "Une tige sur la feuille",
+          "content": "Pour l’Herbier de trottoir, la silhouette compte davantage que le nom de la plante.",
+          "image_url": null,
+          "category": "Note d’atelier",
+          "published": 0,
+          "created_at": "2026-12-03T07:01:48.986Z",
+          "updated_at": "2026-12-03T07:01:48.986Z"
+        },
+        {
+          "id": 3,
+          "title": "La fenêtre allumée",
+          "content": "Une seule ouverture claire interrompt la répétition de la façade de Fenêtres tardives.",
+          "image_url": null,
+          "category": "Note d’atelier",
+          "published": 0,
+          "created_at": "2026-12-03T07:01:48.995Z",
+          "updated_at": "2026-12-03T07:01:48.995Z"
+        },
+        {
+          "id": 4,
+          "title": "Le dessin des intervalles",
+          "content": "Dans Contretemps, le motif naît de la distance entre deux lignes autant que des lignes elles-mêmes.",
+          "image_url": null,
+          "category": "Note d’atelier",
+          "published": 0,
+          "created_at": "2026-12-03T07:01:49.004Z",
+          "updated_at": "2026-12-03T07:01:49.004Z"
+        }
+      ]
+    },
+    "zines": {
+      "columns": [
+        "id",
+        "reference",
+        "title",
+        "imprint",
+        "notice",
+        "stock",
+        "archived",
+        "image_url",
+        "revision",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 4,
+      "sampleRows": [
+        {
+          "id": 1,
+          "reference": "mpt-01",
+          "title": "Passages",
+          "imprint": "Passages",
+          "notice": "Un escalier monte à travers la feuille. À chaque marche, le bleu change de face ; le blanc du papier laisse entrer la lumière.",
+          "stock": 12,
+          "archived": false,
+          "image_url": "https://media.liasse.tech/upload/v1796280011/tapavis_tenant_maison-des-petits-tirages/build_maison-des-petits-tirages_98fe4d44-6c39-401e-a5f6-dbbd78b5d89f.png",
+          "revision": 1,
+          "created_at": "2026-12-03T07:01:48.941Z",
+          "updated_at": "2026-12-03T07:01:48.941Z"
+        },
+        {
+          "id": 2,
+          "reference": "mpt-02",
+          "title": "Herbier de trottoir",
+          "imprint": "Herbier de trottoir",
+          "notice": "Trois herbes poussées entre les dalles, ramenées à leur silhouette. Sur le papier anis, une tige pliée prend autant de place qu’un épi.",
+          "stock": 6,
+          "archived": false,
+          "image_url": "https://media.liasse.tech/upload/v1796280012/tapavis_tenant_maison-des-petits-tirages/build_maison-des-petits-tirages_6c36fbc7-e5ec-4d6b-929c-645c2b5eea9d.png",
+          "revision": 1,
+          "created_at": "2026-12-03T07:01:48.954Z",
+          "updated_at": "2026-12-03T07:01:48.954Z"
+        },
+        {
+          "id": 3,
+          "reference": "mpt-03",
+          "title": "Fenêtres tardives",
+          "imprint": "Fenêtres tardives",
+          "notice": "La nuit tient dans un quadrillage de fenêtres. Une seule reste allumée : une petite réserve de papier dans la façade corail.",
+          "stock": 0,
+          "archived": false,
+          "image_url": "https://media.liasse.tech/upload/v1796280011/tapavis_tenant_maison-des-petits-tirages/build_maison-des-petits-tirages_9eaffd1e-42e5-45b8-a7b5-dbd2eb8f63be.png",
+          "revision": 1,
+          "created_at": "2026-12-03T07:01:48.963Z",
+          "updated_at": "2026-12-03T07:01:48.963Z"
+        },
+        {
+          "id": 4,
+          "reference": "mpt-04",
+          "title": "Contretemps",
+          "imprint": "Contretemps",
+          "notice": "Deux disques tracés à intervalles réguliers glissent l’un sur l’autre. Là où les lignes se rencontrent, le rose se met à vibrer.",
+          "stock": 9,
+          "archived": false,
+          "image_url": "https://media.liasse.tech/upload/v1796280011/tapavis_tenant_maison-des-petits-tirages/build_maison-des-petits-tirages_adae132b-e757-40ae-bdf4-c8461994a2a2.png",
+          "revision": 1,
+          "created_at": "2026-12-03T07:01:48.970Z",
+          "updated_at": "2026-12-03T07:01:48.970Z"
+        }
+      ]
+    }
+  }
+}

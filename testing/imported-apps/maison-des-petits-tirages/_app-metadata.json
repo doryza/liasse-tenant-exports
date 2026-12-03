@@ -1,0 +1,140 @@
+{
+  "slug": "maison-des-petits-tirages",
+  "displayName": "Maison des Petits Tirages",
+  "description": "Une microédition fictive catalogue quatre zines dont un épuisé. Le personnel connecté change le stock et le titre d’un zine et peut archiver puis réactiver la fiche. Une fiche archivée disparaît du catalogue et de la recherche publique; une fiche réactivée retrouve son adresse et sa couverture. Distinguer épuisé et archivé, ajouter une vue des archives du personnel. Aucune vente.",
+  "status": "active",
+  "generationVersion": 1,
+  "primaryColor": "#2858ef",
+  "iconUrl": "https://media.liasse.tech/upload/v1796281317/tapavis_tenant_maison-des-petits-tirages/icon_maison-des-petits-tirages_b1020d8e-c69a-4488-8847-8a6dd921cb1b.png",
+  "enabledAuthMethods": [
+    "webauthn",
+    "sms",
+    "email"
+  ],
+  "notificationsEnabled": true,
+  "geolocationEnabled": true,
+  "customConfig": {
+    "language": "fr",
+    "buildNotify": {
+      "sms": false,
+      "push": false,
+      "email": true,
+      "language": "fr",
+      "smsNumber": null
+    },
+    "businessName": "Maison des Petits Tirages",
+    "contactEmail": "maison-des-petits-tirages@example.invalid",
+    "contactPhone": null,
+    "siteImportId": null,
+    "homepageBrief": "Une microédition fictive catalogue quatre zines dont un épuisé. Le personnel connecté change le stock et le titre d’un zine et peut archiver puis réactiver la fiche. Une fiche archivée disparaît du catalogue et de la recherche publique; une fiche réactivée retrouve son adresse et sa couverture. Distinguer épuisé et archivé, ajouter une vue des archives du personnel. Aucune vente.",
+    "tenantJourney": "single-design",
+    "designManifest": {
+      "concept": "Catalogue à souche",
+      "copyVoice": "Français d’atelier : des gestes courts, des quantités exactes et une distinction nette entre le tirage épuisé et la fiche archivée.",
+      "elements": {
+        "blogSurfaced": false,
+        "pages": [
+          "Catalogue et recherche",
+          "Fiche publique",
+          "Accès du personnel",
+          "Registre des zines",
+          "Modification d’une fiche",
+          "Archives du personnel",
+          "Administration, notes internes et réglages"
+        ],
+        "userLogin": true
+      },
+      "heroThesis": "La planche donne à Fenêtres tardives, tirage épuisé, exactement le même espace qu’aux trois zines dont il reste des exemplaires.",
+      "iconDirection": "Une couverture ivoire légèrement décalée sur carré cobalt, trois incisions courtes dans le talon gauche, sans lettre ni ombre.",
+      "palette": {
+        "accents": [
+          "#C8D785",
+          "#EE805F",
+          "#EAC4CF"
+        ],
+        "ground": "#F6F3E9",
+        "ink": "#24251F",
+        "primary": "#2858EF"
+      },
+      "signatureMove": "Un talon ivoire de 24 px avec filet microperforé et référence cobalt verticale accompagne chaque original de la planche à la fiche, puis en miniature dans le registre et les archives.",
+      "summary": "Quatre originaux imprimés forment une planche de consultation sur papier ivoire ; le registre change, mais chaque couverture garde sa souche et son inscription.",
+      "typography": "Fraunces 650 pour Catalogue, les titres de fiches et les noms des zines ; IBM Plex Sans pour les notices et commandes, avec chiffres tabulaires pour le stock et les références."
+    },
+    "businessAddress": null,
+    "buildRequestedAt": "2026-12-03T06:21:59.096Z",
+    "designDirections": {
+      "directions": [
+        {
+          "concept": "Catalogue à souche",
+          "palette": {
+            "ink": "#24251F",
+            "ground": "#F6F3E9",
+            "accents": [
+              "#C8D785",
+              "#EE805F",
+              "#EAC4CF"
+            ],
+            "primary": "#2858EF"
+          }
+        }
+      ],
+      "recommendedIndex": 0
+    },
+    "siteImportSnapshot": null,
+    "consultationPresentedAt": null
+  },
+  "promptHistory": [
+    {
+      "prompt": "Une microédition fictive catalogue quatre zines dont un épuisé. Le personnel connecté change le stock et le titre d’un zine et peut archiver puis réactiver la fiche. Une fiche archivée disparaît du catalogue et de la recherche publique; une fiche réactivée retrouve son adresse et sa couverture. Distinguer épuisé et archivé, ajouter une vue des archives du personnel. Aucune vente.",
+      "timestamp": "2026-12-03T07:01:57.918Z",
+      "changeNotes": "Built the four-zine catalogue with permanent references, independent cover lettering, live search, and a protected staff register. A zero stock keeps the zine visible as « Épuisé »; archiving hides it from the catalogue, search, and direct public access without changing its cover or address. Staff authentication uses the platform’s verified login instead of a separate password form. No sales, reservations, or public customer accounts were added.\n\nL’administration permet de filtrer les zines par état : actifs en stock, actifs épuisés ou archivés. Le filtre se combine avec la recherche et le tri. Les redirections vers le registre et ses archives conservent le chemin du site après identification. Les confirmations de sauvegarde et de suppression exigent désormais une réponse JSON valide du serveur.\n\nDe 360 à 599 px, le catalogue présente deux originaux par rangée, sans changer les proportions ni le talon de 24 px. Chaque original n’a plus qu’un seul arrêt clavier : le lien porte le titre du catalogue et annonce la quantité ou la mention « Épuisé ». Sur mobile, l’éditeur du personnel place la couverture à côté de la référence et de l’adresse, au-dessus des champs, sans modifier la fiche publique. Les libellés distinguent le stock de l’archivage, un conflit de réactivation renvoie aux archives et « Effacer » disparaît de la barre de recherche quand le champ est vide.",
+      "generationId": 10738,
+      "filesModified": [
+        "lib/admin-data.js",
+        "lib/catalogue.js",
+        "lib/modules.js",
+        "lib/words.js",
+        "manifest.json",
+        "public/art/mpt-01.svg",
+        "public/art/mpt-02.svg",
+        "public/art/mpt-03.svg",
+        "public/art/mpt-04.svg",
+        "public/art/original.svg",
+        "public/css/admin-styles.css",
+        "public/css/styles.css",
+        "public/icon.svg",
+        "public/js/admin.js",
+        "public/js/app.js",
+        "public/js/catalogue.js",
+        "public/js/navigation.js",
+        "public/js/personnel.js",
+        "routes.js",
+        "schema.sql",
+        "seed.js",
+        "site.contract.json",
+        "views/absente.ejs",
+        "views/acces.ejs",
+        "views/admin-posts.ejs",
+        "views/admin-reglages.ejs",
+        "views/admin-zines.ejs",
+        "views/admin.ejs",
+        "views/editer.ejs",
+        "views/incident.ejs",
+        "views/index.ejs",
+        "views/partials/admin-shell.ejs",
+        "views/partials/admin-sidebar.ejs",
+        "views/partials/admin-top.ejs",
+        "views/partials/couverture.ejs",
+        "views/partials/footer.ejs",
+        "views/partials/header.ejs",
+        "views/partials/planche.ejs",
+        "views/registre.ejs",
+        "views/zine.ejs"
+      ]
+    }
+  ],
+  "apiVariables": [],
+  "createdAt": "2026-12-03T06:21:59.152Z",
+  "updatedAt": "2026-12-03T07:02:14.436Z",
+  "exportedAt": "2026-12-03T07:02:14.666Z"
+}
