@@ -1,0 +1,22 @@
+const {defaults}=require('./lib/copy');
+module.exports=async function(db,services){
+const config=services?.config||{};
+const values={...defaults,business_name:config.businessName||config.displayName,contact_email:config.contactEmail,contact_phone:config.contactPhone,business_address:config.businessAddress};
+for(const [key,value] of Object.entries(values)) if(value) await db.run('INSERT INTO admin_settings (key,value) VALUES ($1,$2) ON CONFLICT (key) DO NOTHING',[key,value]);
+for(const [key,value] of [['_p_hero_image_url','https://media.liasse.tech/upload/v1796273714/tapavis_tenant_atelier-mosaique-minute/build_atelier-mosaique-minute_8b3f942a-64a4-4e20-be63-439648c14f70.png'],['_p_nav_logo_url','https://media.liasse.tech/upload/v1796273716/tapavis_tenant_atelier-mosaique-minute/build_atelier-mosaique-minute_243af12e-7418-46c0-8045-a921c9b85dce.png']]) await db.run('INSERT INTO admin_settings (key,value) VALUES ($1,$2) ON CONFLICT (key) DO NOTHING',[key,value]);
+if(await db.get("SELECT key FROM admin_settings WHERE key='_mm_demo_seeded'")) return;
+const rows=[['damier','Sous-verre damier','Composez un sous-verre en damier. Retournez les triangles de grès pour faire courir une diagonale bleue d’un bord à l’autre.','2026-10-03','10:00','Initiation','https://media.liasse.tech/upload/v1796273716/tapavis_tenant_atelier-mosaique-minute/build_atelier-mosaique-minute_fee3f2f4-f4a4-4814-9a99-2a5ebce0c254.png',[1,3,5,8]],['eventail','Miroir éventail','Entourez un petit miroir de quarts de disque. Faites pivoter chaque éventail pour que le mouvement se poursuive autour du reflet.','2026-10-10','14:00','Intermédiaire','https://media.liasse.tech/upload/v1796273716/tapavis_tenant_atelier-mosaique-minute/build_atelier-mosaique-minute_251018dd-c583-41ca-871d-65fd2191ec53.png',[1,2,3,4,6,7,9]],['frise','Frise en chevrons','Alignez deux rangées de tesselles terre cuite. Ajustez les pointes de vos chevrons avant de poser le joint clair.','2026-10-17','10:00','Avancé','https://media.liasse.tech/upload/v1796273716/tapavis_tenant_atelier-mosaique-minute/build_atelier-mosaique-minute_e942de3d-074b-4c5f-941a-0bfda87cfe45.png',[1,2,3,4,5,6,7,8,9]],['rosace','Rosace de poche','Rassemblez des pétales de faïence sur un petit médaillon. Un quart de tour suffit pour faire naître la rosace.','2026-10-24','14:00','Initiation','https://media.liasse.tech/upload/v1796273716/tapavis_tenant_atelier-mosaique-minute/build_atelier-mosaique-minute_2bb4d078-fdcf-43e8-aa03-d2aea06e42c3.png',[3,5,7]]];
+const names=['Galet bleu','Sureau','Lune de craie','Fève','Plume','Argile','Capucine','Pépin','Lichen','Jonquille','Brin de lin','Coquille','Roseau','Ocre','Cobalt','Anémone','Silex','Pivoine','Orme','Écume','Sauge','Grès fin','Nacre'];
+let index=0;
+for(const [motif,title,description,date,time,level,image,seats] of rows){
+await db.run('INSERT INTO workshops (seed_key,title,description,session_date,start_time,level,motif,image_url) VALUES ($1,$2,$3,$4,$5,$6,$1,$7) ON CONFLICT (seed_key) DO NOTHING',[motif,title,description,date,time,level,image]);
+const w=await db.get('SELECT id FROM workshops WHERE seed_key=$1',[motif]);
+for(const seat of seats){
+const ref='MM-D'+(2700+index*43).toString();
+await db.run('INSERT INTO registrations (workshop_id,pseudonym,reference,request_key,seat_no) VALUES ($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING',[w.id,names[index],ref,'exemple-'+motif+'-'+seat,seat]);
+index++;
+}
+}
+for(const [title,content] of [['Le joint fait partie du motif','Avant de fixer votre composition, regardez les espaces entre les pièces. Ce sont eux qui dessineront le joint.'],['Essayer un quart de tour','Posez les éventails à sec. Faites tourner une seule pièce et observez le passage d’une courbe à la suivante.'],['Accorder deux bleus','Rassemblez vos tesselles sous la même lumière pour distinguer la couleur de l’émail de son reflet.'],['Partir du centre','Pour une rosace, posez d’abord les pétales du centre. Ajustez ensuite la couronne extérieure.']]) await db.run("INSERT INTO posts (title,content,category,published) SELECT $1,$2,'Note d’atelier',0 WHERE NOT EXISTS (SELECT 1 FROM posts WHERE title=$1)",[title,content]);
+await db.run("INSERT INTO admin_settings (key,value) VALUES ('_mm_demo_seeded','1') ON CONFLICT (key) DO NOTHING");
+};

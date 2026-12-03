@@ -1,0 +1,1 @@
+<span class="free-count" data-count="<%= w.id %>" data-one="<%= compact?t.short_one:t.free_one %>" data-many="<%= compact?t.short_many:t.free_many %>"><b><%= w.free %></b> <span data-lk="t:<%= compact?(w.free<=1?'short_one':'short_many'):(w.free<=1?'free_one':'free_many') %>"><%= compact?(w.free<=1?t.short_one:t.short_many):(w.free<=1?t.free_one:t.free_many) %></span></span>

@@ -1,0 +1,13 @@
+<%- include('partials/admin-start') %>
+<% const choices=typeof ws!=='undefined'&&Array.isArray(ws)?ws:[];
+const w=typeof session!=='undefined'&&session?session:null;
+const entries=typeof rows!=='undefined'&&Array.isArray(rows)?rows:[];
+const p=typeof current==='number'?current:1;
+const last=typeof pages==='number'?pages:1; %>
+<header class="admin-title"><h1>Historique des annulations</h1><a href="admin/registrations<%= w?'?seance='+w.id:'' %>">Retour aux inscriptions actives →</a></header>
+<% if(choices.length){ %>
+<form class="tools" action="admin/annulations" method="get"><label>Séance<select name="seance"><% for(const s of choices){ %><option value="<%= s.id %>" <%= w&&s.id===w.id?'selected':'' %>><%= s.title %> · <%= s.session_date %> · <%= s.start_time %></option><% } %></select></label><button type="submit">Afficher</button></form>
+<% if(w){ %><h2><%= w.title %></h2><% } %>
+<% if(entries.length){ %><div class="table-scroll"><table><thead><tr><th>Pseudonyme</th><th>Référence</th><th>Annulation (UTC)</th></tr></thead><tbody><% for(const r of entries){ %><tr><td><%= r.pseudonym %></td><td><%= r.reference %></td><td><%= r.stamp %></td></tr><% } %></tbody></table></div><% }else{ %><p>Aucune inscription annulée pour cette séance.</p><% } %>
+<% if(w&&last>1){ %><nav class="admin-pager" aria-label="Pages de l’historique"><% if(p>1){ %><a href="admin/annulations?seance=<%= w.id %>&amp;page=<%= p-1 %>">Précédent</a><% } %><span>Page <%= p %> sur <%= last %></span><% if(p<last){ %><a href="admin/annulations?seance=<%= w.id %>&amp;page=<%= p+1 %>">Suivant</a><% } %></nav><% } %>
+<% }else{ %><p>Aucune séance au programme.</p><% } %></main></body></html>

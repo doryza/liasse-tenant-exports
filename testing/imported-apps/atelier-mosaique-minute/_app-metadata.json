@@ -1,0 +1,135 @@
+{
+  "slug": "atelier-mosaique-minute",
+  "displayName": "Atelier Mosaïque Minute",
+  "description": "Construire un petit site de réservation pour quatre ateliers fictifs de mosaïque. Montrer pour chaque séance la date, le niveau et les places disponibles. On réserve gratuitement une place avec un pseudonyme, on reçoit une référence à l’écran et les places restantes diminuent. Une séance complète reste visible avec son état complet. Le personnel authentifié consulte les inscrits et annule une inscription pour libérer la place. Données de démonstration, sans paiement ni envoi de messages.",
+  "status": "active",
+  "generationVersion": 1,
+  "primaryColor": "#2858ef",
+  "iconUrl": "https://media.liasse.tech/upload/v1796274684/tapavis_tenant_atelier-mosaique-minute/icon_atelier-mosaique-minute_5cc43384-999b-4aed-ba6b-7f9b7dd38f95.png",
+  "enabledAuthMethods": [
+    "webauthn",
+    "sms",
+    "email"
+  ],
+  "notificationsEnabled": true,
+  "geolocationEnabled": true,
+  "customConfig": {
+    "language": "fr",
+    "buildNotify": {
+      "sms": false,
+      "push": false,
+      "email": true,
+      "language": "fr",
+      "smsNumber": null
+    },
+    "businessName": "Atelier Mosaïque Minute",
+    "contactEmail": "atelier-mosaique-minute@example.invalid",
+    "contactPhone": null,
+    "siteImportId": null,
+    "homepageBrief": "Construire un petit site de réservation pour quatre ateliers fictifs de mosaïque. Montrer pour chaque séance la date, le niveau et les places disponibles. On réserve gratuitement une place avec un pseudonyme, on reçoit une référence à l’écran et les places restantes diminuent. Une séance complète reste visible avec son état complet. Le personnel authentifié consulte les inscrits et annule une inscription pour libérer la place. Données de démonstration, sans paiement ni envoi de messages.",
+    "tenantJourney": "single-design",
+    "designManifest": {
+      "concept": "La planche vivante",
+      "copyVoice": "Français au vouvoiement, précis sur les gestes, les objets et le nombre de places, sans urgence commerciale.",
+      "elements": {
+        "blogSurfaced": false,
+        "pages": [
+          "Programme des séances",
+          "Réservation par pseudonyme",
+          "Confirmation et référence",
+          "Accès personnel",
+          "Registre des inscrits",
+          "Gestion des séances, notes et réglages"
+        ],
+        "userLogin": false
+      },
+      "heroThesis": "À côté de « Une place dans la mosaïque. », quatre motifs à neuf tesselles montrent exactement les places que vous pouvez réserver.",
+      "iconDirection": "Sur crème, quatre quarts de disque cobalt forment une rosace séparée par un joint en croix ; le quart supérieur droit reste en contour.",
+      "palette": {
+        "accents": [
+          "#BB573D",
+          "#FFFDFA"
+        ],
+        "ground": "#F7F3E9",
+        "ink": "#222620",
+        "primary": "#2858EF"
+      },
+      "signatureMove": "Sur le support mat, chaque tesselle correspond à un emplacement unique : le triangle, l’éventail, le chevron terre cuite ou le pétale passe du contour à l’aplat quand cette place est prise et revient au contour lorsqu’elle est libérée.",
+      "summary": "Une planche de quatre échantillons rend les places lisibles dans la matière même des motifs : le programme, le formulaire et le reçu reprennent la même composition.",
+      "typography": "Bricolage Grotesque 700 pour la marque, les ateliers et le titre de 80 px, ramené à 46 px sur petit écran ; IBM Plex Sans pour les textes, les légendes et les chiffres tabulaires."
+    },
+    "businessAddress": null,
+    "buildRequestedAt": "2026-12-03T04:38:14.254Z",
+    "designDirections": {
+      "directions": [
+        {
+          "concept": "La planche vivante",
+          "palette": {
+            "ink": "#222620",
+            "ground": "#F7F3E9",
+            "accents": [
+              "#BB573D",
+              "#FFFDFA"
+            ],
+            "primary": "#2858EF"
+          }
+        }
+      ],
+      "recommendedIndex": 0
+    },
+    "siteImportSnapshot": null,
+    "consultationPresentedAt": null
+  },
+  "promptHistory": [
+    {
+      "prompt": "Construire un petit site de réservation pour quatre ateliers fictifs de mosaïque. Montrer pour chaque séance la date, le niveau et les places disponibles. On réserve gratuitement une place avec un pseudonyme, on reçoit une référence à l’écran et les places restantes diminuent. Une séance complète reste visible avec son état complet. Le personnel authentifié consulte les inscrits et annule une inscription pour libérer la place. Données de démonstration, sans paiement ni envoi de messages.",
+      "timestamp": "2026-12-03T05:11:25.610Z",
+      "changeNotes": "I kept the four October 2026 sessions as a fictional, bookable programme, with the requested initial availability of 5, 2, 0 and 6 places. Each reservation fills one tile and produces a private confirmation with a copyable reference; staff cancellation releases that tile. Visitors need only a pseudonym, while staff use the platform’s protected owner access rather than a separate password form. No payment or message is sent.\n\nLe personnel peut consulter les annulations de chaque séance depuis le registre. Cet historique est en lecture seule, distinct des inscriptions actives. La suppression d’une séance est refusée tant qu’une inscription, même annulée, lui est rattachée. Les images choisies par le personnel sont conservées lors du réamorçage des données de démonstration.\n\nLes places réservées remplissent désormais la tesselle elle-même, sans changer son support. Sur mobile, les quatre échantillons tiennent sur une rangée et les boutons du registre actif restent sous le pseudonyme et la référence. La mention « Complet » se distingue du bouton de réservation, les deux textes demandés sont précisés et le reçu permet aux pseudonymes longs de revenir à la ligne. La vérification visuelle à 320 px reste à faire dans un navigateur.",
+      "generationId": 10729,
+      "filesModified": [
+        "lib/copy.js",
+        "lib/media.js",
+        "lib/modules.js",
+        "lib/program.js",
+        "lib/seats.js",
+        "lib/settings.js",
+        "manifest.json",
+        "public/css/admin-styles.css",
+        "public/css/styles.css",
+        "public/js/admin-media.js",
+        "public/js/admin-module.js",
+        "public/js/admin-settings.js",
+        "public/js/app.js",
+        "public/js/board.js",
+        "public/support.svg",
+        "routes.js",
+        "schema.sql",
+        "seed.js",
+        "site.contract.json",
+        "views/admin-annulations.ejs",
+        "views/admin-posts.ejs",
+        "views/admin-registrations.ejs",
+        "views/admin-settings.ejs",
+        "views/admin-workshops.ejs",
+        "views/admin.ejs",
+        "views/confirmation.ejs",
+        "views/index.ejs",
+        "views/message.ejs",
+        "views/partials/admin-shell.ejs",
+        "views/partials/admin-sidebar.ejs",
+        "views/partials/admin-start.ejs",
+        "views/partials/footer.ejs",
+        "views/partials/free.ejs",
+        "views/partials/header.ejs",
+        "views/partials/icon.ejs",
+        "views/partials/sample.ejs",
+        "views/personnel-connexion.ejs",
+        "views/reservation.ejs"
+      ]
+    }
+  ],
+  "apiVariables": [],
+  "createdAt": "2026-12-03T04:38:14.257Z",
+  "updatedAt": "2026-12-03T05:12:05.535Z",
+  "exportedAt": "2026-12-03T05:12:05.835Z"
+}

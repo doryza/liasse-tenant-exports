@@ -1,0 +1,395 @@
+{
+  "exportedAt": "2026-12-03T05:12:05.857Z",
+  "tables": {
+    "admin_invites": {
+      "columns": [
+        "id",
+        "email",
+        "token",
+        "role",
+        "status",
+        "invited_by",
+        "expires_at",
+        "accepted_at",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_webauthn_credentials": {
+      "columns": [
+        "id",
+        "admin_user_id",
+        "credential_id",
+        "public_key",
+        "counter",
+        "device_name",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_users": {
+      "columns": [
+        "id",
+        "name",
+        "email",
+        "password_hash",
+        "display_name",
+        "role",
+        "active",
+        "activation_token",
+        "invited_by",
+        "invite_token",
+        "invite_expires_at",
+        "last_login_at",
+        "is_active",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_settings": {
+      "columns": [
+        "key",
+        "value",
+        "updated_at"
+      ],
+      "totalRows": 32,
+      "sampleRows": [
+        {
+          "key": "brand_name",
+          "value": "Mosaïque Minute",
+          "updated_at": "2026-12-03T05:11:16.148Z"
+        },
+        {
+          "key": "season",
+          "value": "Atelier de mosaïque / Octobre 2026",
+          "updated_at": "2026-12-03T05:11:16.160Z"
+        },
+        {
+          "key": "hero_title",
+          "value": "Une place dans\nla mosaïque.",
+          "updated_at": "2026-12-03T05:11:16.168Z"
+        },
+        {
+          "key": "hero_subtitle",
+          "value": "Choisissez votre atelier. Un pseudonyme suffit, la réservation est gratuite.",
+          "updated_at": "2026-12-03T05:11:16.175Z"
+        },
+        {
+          "key": "footer_note",
+          "value": "Site de démonstration · Aucun paiement, aucun envoi de message.",
+          "updated_at": "2026-12-03T05:11:16.182Z"
+        },
+        {
+          "key": "_p_hero_image_url",
+          "value": "https://media.liasse.tech/upload/v1796273714/tapavis_tenant_atelier-mosaique-minute/build_atelier-mosaique-minute_8b3f942a-64a4-4e20-be63-439648c14f70.png",
+          "updated_at": "2026-12-03T05:11:16.192Z"
+        },
+        {
+          "key": "_p_nav_logo_url",
+          "value": "https://media.liasse.tech/upload/v1796273716/tapavis_tenant_atelier-mosaique-minute/build_atelier-mosaique-minute_243af12e-7418-46c0-8045-a921c9b85dce.png",
+          "updated_at": "2026-12-03T05:11:16.199Z"
+        },
+        {
+          "key": "_mm_demo_seeded",
+          "value": "1",
+          "updated_at": "2026-12-03T05:11:16.511Z"
+        },
+        {
+          "key": "_seed_version",
+          "value": "4ac9a66f1ce4",
+          "updated_at": "2026-12-03T05:11:16.600Z"
+        },
+        {
+          "key": "_seeded_at",
+          "value": "2026-12-03 05:11:16.607642+00",
+          "updated_at": "2026-12-03T05:11:16.607Z"
+        }
+      ]
+    },
+    "site_visits": {
+      "columns": [
+        "id",
+        "path",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "posts": {
+      "columns": [
+        "id",
+        "title",
+        "content",
+        "image_url",
+        "category",
+        "published",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 4,
+      "sampleRows": [
+        {
+          "id": 1,
+          "title": "Le joint fait partie du motif",
+          "content": "Avant de fixer votre composition, regardez les espaces entre les pièces. Ce sont eux qui dessineront le joint.",
+          "image_url": null,
+          "category": "Note d’atelier",
+          "published": 0,
+          "created_at": "2026-12-03T05:11:16.481Z",
+          "updated_at": "2026-12-03T05:11:16.481Z"
+        },
+        {
+          "id": 2,
+          "title": "Essayer un quart de tour",
+          "content": "Posez les éventails à sec. Faites tourner une seule pièce et observez le passage d’une courbe à la suivante.",
+          "image_url": null,
+          "category": "Note d’atelier",
+          "published": 0,
+          "created_at": "2026-12-03T05:11:16.489Z",
+          "updated_at": "2026-12-03T05:11:16.489Z"
+        },
+        {
+          "id": 3,
+          "title": "Accorder deux bleus",
+          "content": "Rassemblez vos tesselles sous la même lumière pour distinguer la couleur de l’émail de son reflet.",
+          "image_url": null,
+          "category": "Note d’atelier",
+          "published": 0,
+          "created_at": "2026-12-03T05:11:16.497Z",
+          "updated_at": "2026-12-03T05:11:16.497Z"
+        },
+        {
+          "id": 4,
+          "title": "Partir du centre",
+          "content": "Pour une rosace, posez d’abord les pétales du centre. Ajustez ensuite la couronne extérieure.",
+          "image_url": null,
+          "category": "Note d’atelier",
+          "published": 0,
+          "created_at": "2026-12-03T05:11:16.504Z",
+          "updated_at": "2026-12-03T05:11:16.504Z"
+        }
+      ]
+    },
+    "workshops": {
+      "columns": [
+        "id",
+        "seed_key",
+        "title",
+        "description",
+        "session_date",
+        "start_time",
+        "level",
+        "motif",
+        "image_url",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 4,
+      "sampleRows": [
+        {
+          "id": 1,
+          "seed_key": "damier",
+          "title": "Sous-verre damier",
+          "description": "Composez un sous-verre en damier. Retournez les triangles de grès pour faire courir une diagonale bleue d’un bord à l’autre.",
+          "session_date": "2026-10-03T00:00:00.000Z",
+          "start_time": "10:00",
+          "level": "Initiation",
+          "motif": "damier",
+          "image_url": "https://media.liasse.tech/upload/v1796273716/tapavis_tenant_atelier-mosaique-minute/build_atelier-mosaique-minute_fee3f2f4-f4a4-4814-9a99-2a5ebce0c254.png",
+          "created_at": "2026-12-03T05:11:16.213Z",
+          "updated_at": "2026-12-03T05:11:16.213Z"
+        },
+        {
+          "id": 2,
+          "seed_key": "eventail",
+          "title": "Miroir éventail",
+          "description": "Entourez un petit miroir de quarts de disque. Faites pivoter chaque éventail pour que le mouvement se poursuive autour du reflet.",
+          "session_date": "2026-10-10T00:00:00.000Z",
+          "start_time": "14:00",
+          "level": "Intermédiaire",
+          "motif": "eventail",
+          "image_url": "https://media.liasse.tech/upload/v1796273716/tapavis_tenant_atelier-mosaique-minute/build_atelier-mosaique-minute_251018dd-c583-41ca-871d-65fd2191ec53.png",
+          "created_at": "2026-12-03T05:11:16.274Z",
+          "updated_at": "2026-12-03T05:11:16.274Z"
+        },
+        {
+          "id": 3,
+          "seed_key": "frise",
+          "title": "Frise en chevrons",
+          "description": "Alignez deux rangées de tesselles terre cuite. Ajustez les pointes de vos chevrons avant de poser le joint clair.",
+          "session_date": "2026-10-17T00:00:00.000Z",
+          "start_time": "10:00",
+          "level": "Avancé",
+          "motif": "frise",
+          "image_url": "https://media.liasse.tech/upload/v1796273716/tapavis_tenant_atelier-mosaique-minute/build_atelier-mosaique-minute_e942de3d-074b-4c5f-941a-0bfda87cfe45.png",
+          "created_at": "2026-12-03T05:11:16.343Z",
+          "updated_at": "2026-12-03T05:11:16.343Z"
+        },
+        {
+          "id": 4,
+          "seed_key": "rosace",
+          "title": "Rosace de poche",
+          "description": "Rassemblez des pétales de faïence sur un petit médaillon. Un quart de tour suffit pour faire naître la rosace.",
+          "session_date": "2026-10-24T00:00:00.000Z",
+          "start_time": "14:00",
+          "level": "Initiation",
+          "motif": "rosace",
+          "image_url": "https://media.liasse.tech/upload/v1796273716/tapavis_tenant_atelier-mosaique-minute/build_atelier-mosaique-minute_2bb4d078-fdcf-43e8-aa03-d2aea06e42c3.png",
+          "created_at": "2026-12-03T05:11:16.434Z",
+          "updated_at": "2026-12-03T05:11:16.434Z"
+        }
+      ]
+    },
+    "registrations": {
+      "columns": [
+        "id",
+        "workshop_id",
+        "pseudonym",
+        "reference",
+        "request_key",
+        "receipt_token",
+        "seat_no",
+        "cancelled_at",
+        "image_url",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 23,
+      "sampleRows": [
+        {
+          "id": 1,
+          "workshop_id": 1,
+          "pseudonym": "Galet bleu",
+          "reference": "MM-D2700",
+          "request_key": "exemple-damier-1",
+          "receipt_token": null,
+          "seat_no": 1,
+          "cancelled_at": null,
+          "image_url": null,
+          "created_at": "2026-12-03T05:11:16.233Z",
+          "updated_at": "2026-12-03T05:11:16.233Z"
+        },
+        {
+          "id": 2,
+          "workshop_id": 1,
+          "pseudonym": "Sureau",
+          "reference": "MM-D2743",
+          "request_key": "exemple-damier-3",
+          "receipt_token": null,
+          "seat_no": 3,
+          "cancelled_at": null,
+          "image_url": null,
+          "created_at": "2026-12-03T05:11:16.249Z",
+          "updated_at": "2026-12-03T05:11:16.249Z"
+        },
+        {
+          "id": 3,
+          "workshop_id": 1,
+          "pseudonym": "Lune de craie",
+          "reference": "MM-D2786",
+          "request_key": "exemple-damier-5",
+          "receipt_token": null,
+          "seat_no": 5,
+          "cancelled_at": null,
+          "image_url": null,
+          "created_at": "2026-12-03T05:11:16.258Z",
+          "updated_at": "2026-12-03T05:11:16.258Z"
+        },
+        {
+          "id": 4,
+          "workshop_id": 1,
+          "pseudonym": "Fève",
+          "reference": "MM-D2829",
+          "request_key": "exemple-damier-8",
+          "receipt_token": null,
+          "seat_no": 8,
+          "cancelled_at": null,
+          "image_url": null,
+          "created_at": "2026-12-03T05:11:16.266Z",
+          "updated_at": "2026-12-03T05:11:16.266Z"
+        },
+        {
+          "id": 5,
+          "workshop_id": 2,
+          "pseudonym": "Plume",
+          "reference": "MM-D2872",
+          "request_key": "exemple-eventail-1",
+          "receipt_token": null,
+          "seat_no": 1,
+          "cancelled_at": null,
+          "image_url": null,
+          "created_at": "2026-12-03T05:11:16.288Z",
+          "updated_at": "2026-12-03T05:11:16.288Z"
+        },
+        {
+          "id": 6,
+          "workshop_id": 2,
+          "pseudonym": "Argile",
+          "reference": "MM-D2915",
+          "request_key": "exemple-eventail-2",
+          "receipt_token": null,
+          "seat_no": 2,
+          "cancelled_at": null,
+          "image_url": null,
+          "created_at": "2026-12-03T05:11:16.295Z",
+          "updated_at": "2026-12-03T05:11:16.295Z"
+        },
+        {
+          "id": 7,
+          "workshop_id": 2,
+          "pseudonym": "Capucine",
+          "reference": "MM-D2958",
+          "request_key": "exemple-eventail-3",
+          "receipt_token": null,
+          "seat_no": 3,
+          "cancelled_at": null,
+          "image_url": null,
+          "created_at": "2026-12-03T05:11:16.306Z",
+          "updated_at": "2026-12-03T05:11:16.306Z"
+        },
+        {
+          "id": 8,
+          "workshop_id": 2,
+          "pseudonym": "Pépin",
+          "reference": "MM-D3001",
+          "request_key": "exemple-eventail-4",
+          "receipt_token": null,
+          "seat_no": 4,
+          "cancelled_at": null,
+          "image_url": null,
+          "created_at": "2026-12-03T05:11:16.314Z",
+          "updated_at": "2026-12-03T05:11:16.314Z"
+        },
+        {
+          "id": 9,
+          "workshop_id": 2,
+          "pseudonym": "Lichen",
+          "reference": "MM-D3044",
+          "request_key": "exemple-eventail-6",
+          "receipt_token": null,
+          "seat_no": 6,
+          "cancelled_at": null,
+          "image_url": null,
+          "created_at": "2026-12-03T05:11:16.321Z",
+          "updated_at": "2026-12-03T05:11:16.321Z"
+        },
+        {
+          "id": 10,
+          "workshop_id": 2,
+          "pseudonym": "Jonquille",
+          "reference": "MM-D3087",
+          "request_key": "exemple-eventail-7",
+          "receipt_token": null,
+          "seat_no": 7,
+          "cancelled_at": null,
+          "image_url": null,
+          "created_at": "2026-12-03T05:11:16.329Z",
+          "updated_at": "2026-12-03T05:11:16.329Z"
+        }
+      ]
+    }
+  }
+}
