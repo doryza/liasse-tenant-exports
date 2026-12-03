@@ -1,0 +1,481 @@
+{
+  "exportedAt": "2026-12-03T05:06:12.234Z",
+  "tables": {
+    "admin_invites": {
+      "columns": [
+        "id",
+        "email",
+        "token",
+        "role",
+        "status",
+        "invited_by",
+        "expires_at",
+        "accepted_at",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_users": {
+      "columns": [
+        "id",
+        "name",
+        "email",
+        "password_hash",
+        "display_name",
+        "role",
+        "active",
+        "activation_token",
+        "invited_by",
+        "invite_token",
+        "invite_expires_at",
+        "last_login_at",
+        "is_active",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_webauthn_credentials": {
+      "columns": [
+        "id",
+        "admin_user_id",
+        "credential_id",
+        "public_key",
+        "counter",
+        "device_name",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_settings": {
+      "columns": [
+        "key",
+        "value",
+        "updated_at"
+      ],
+      "totalRows": 37,
+      "sampleRows": [
+        {
+          "key": "business_name",
+          "value": "Traverse Rehearsal Rooms",
+          "updated_at": "2026-12-03T05:05:59.174Z"
+        },
+        {
+          "key": "wordmark",
+          "value": "Traverse",
+          "updated_at": "2026-12-03T05:05:59.189Z"
+        },
+        {
+          "key": "wordmark_suffix",
+          "value": "Rehearsal Rooms",
+          "updated_at": "2026-12-03T05:05:59.197Z"
+        },
+        {
+          "key": "hero_title",
+          "value": "Pick your hour.",
+          "updated_at": "2026-12-03T05:05:59.214Z"
+        },
+        {
+          "key": "hero_subtitle",
+          "value": "Three rehearsal rooms. One-hour sessions. Book with your group alias.",
+          "updated_at": "2026-12-03T05:05:59.224Z"
+        },
+        {
+          "key": "tagline",
+          "value": "Rehearsal rooms, by the hour.",
+          "updated_at": "2026-12-03T05:05:59.232Z"
+        },
+        {
+          "key": "guide_title",
+          "value": "Inside the rooms.",
+          "updated_at": "2026-12-03T05:05:59.246Z"
+        },
+        {
+          "key": "about_text",
+          "value": "Relay, Splice and Loft share one callboard. Choose the space that suits your group, then pick an hour on the board.",
+          "updated_at": "2026-12-03T05:05:59.257Z"
+        },
+        {
+          "key": "footer_text",
+          "value": "Traverse / Rehearsal Rooms",
+          "updated_at": "2026-12-03T05:05:59.266Z"
+        },
+        {
+          "key": "_p_hero_image_url",
+          "value": "https://media.liasse.tech/upload/v1796273410/tapavis_tenant_traverse-rehearsal-rooms/build_traverse-rehearsal-rooms_9303a0ae-d1e6-4973-b5f9-6b03036e2283.png",
+          "updated_at": "2026-12-03T05:05:59.275Z"
+        }
+      ]
+    },
+    "site_visits": {
+      "columns": [
+        "id",
+        "path",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "posts": {
+      "columns": [
+        "id",
+        "title",
+        "content",
+        "image_url",
+        "category",
+        "published",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 4,
+      "sampleRows": [
+        {
+          "id": 1,
+          "title": "Read across the board",
+          "content": "Each row starts at the hour shown on the left. Read across it to compare all three rooms at that time.",
+          "image_url": null,
+          "category": "Studio notes",
+          "published": 1,
+          "created_at": "2026-12-03T05:05:59.318Z",
+          "updated_at": "2026-12-03T05:05:59.318Z"
+        },
+        {
+          "id": 2,
+          "title": "Use a group alias",
+          "content": "Choose a name your group will recognise at the desk. Other guests see only whether the hour is open or booked.",
+          "image_url": null,
+          "category": "Studio notes",
+          "published": 1,
+          "created_at": "2026-12-03T05:05:59.331Z",
+          "updated_at": "2026-12-03T05:05:59.331Z"
+        },
+        {
+          "id": 3,
+          "title": "Keep the reference",
+          "content": "After booking, copy the reference from your confirmation. Staff use it to find your session if your plans change.",
+          "image_url": null,
+          "category": "Studio notes",
+          "published": 1,
+          "created_at": "2026-12-03T05:05:59.339Z",
+          "updated_at": "2026-12-03T05:05:59.339Z"
+        },
+        {
+          "id": 4,
+          "title": "Allow time to pack down",
+          "content": "Your hour includes setting up and clearing the room. Leave the space ready for the group in the next slot.",
+          "image_url": null,
+          "category": "Studio notes",
+          "published": 1,
+          "created_at": "2026-12-03T05:05:59.346Z",
+          "updated_at": "2026-12-03T05:05:59.346Z"
+        }
+      ]
+    },
+    "rooms": {
+      "columns": [
+        "id",
+        "channel",
+        "name",
+        "description",
+        "image_url",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 3,
+      "sampleRows": [
+        {
+          "id": 1,
+          "channel": 1,
+          "name": "Relay",
+          "description": "An open floor with a clear sightline from the vocal mic to the kit. A good starting point for a full-band run-through.",
+          "image_url": "https://media.liasse.tech/upload/v1796273411/tapavis_tenant_traverse-rehearsal-rooms/build_traverse-rehearsal-rooms_5e5248e9-403f-419d-8323-41141204eba4.png",
+          "created_at": "2026-12-03T05:05:59.293Z",
+          "updated_at": "2026-12-03T05:05:59.293Z"
+        },
+        {
+          "id": 2,
+          "channel": 2,
+          "name": "Splice",
+          "description": "A close-set room for working out parts. Pull the stools together for a quiet arrangement, or face the amps for a louder pass.",
+          "image_url": "https://media.liasse.tech/upload/v1796273412/tapavis_tenant_traverse-rehearsal-rooms/build_traverse-rehearsal-rooms_600129ea-6756-4ff7-8dfd-45bb3abf6b14.png",
+          "created_at": "2026-12-03T05:05:59.303Z",
+          "updated_at": "2026-12-03T05:05:59.303Z"
+        },
+        {
+          "id": 3,
+          "channel": 3,
+          "name": "Loft",
+          "description": "High rafters and a little breathing room around the upright piano. A space for playing through a set from beginning to end.",
+          "image_url": "https://media.liasse.tech/upload/v1796273413/tapavis_tenant_traverse-rehearsal-rooms/build_traverse-rehearsal-rooms_a38bf10b-d805-4ae3-b9a3-f063f3c23cee.png",
+          "created_at": "2026-12-03T05:05:59.311Z",
+          "updated_at": "2026-12-03T05:05:59.311Z"
+        }
+      ]
+    },
+    "slots": {
+      "columns": [
+        "id",
+        "room_id",
+        "slot_day",
+        "start_hour",
+        "image_url",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 168,
+      "sampleRows": [
+        {
+          "id": 1,
+          "room_id": 1,
+          "slot_day": "2026-12-04T00:00:00.000Z",
+          "start_hour": 12,
+          "image_url": null,
+          "created_at": "2026-12-03T05:05:59.356Z",
+          "updated_at": "2026-12-03T05:05:59.356Z"
+        },
+        {
+          "id": 2,
+          "room_id": 1,
+          "slot_day": "2026-12-05T00:00:00.000Z",
+          "start_hour": 12,
+          "image_url": null,
+          "created_at": "2026-12-03T05:05:59.356Z",
+          "updated_at": "2026-12-03T05:05:59.356Z"
+        },
+        {
+          "id": 3,
+          "room_id": 1,
+          "slot_day": "2026-12-06T00:00:00.000Z",
+          "start_hour": 12,
+          "image_url": null,
+          "created_at": "2026-12-03T05:05:59.356Z",
+          "updated_at": "2026-12-03T05:05:59.356Z"
+        },
+        {
+          "id": 4,
+          "room_id": 1,
+          "slot_day": "2026-12-07T00:00:00.000Z",
+          "start_hour": 12,
+          "image_url": null,
+          "created_at": "2026-12-03T05:05:59.356Z",
+          "updated_at": "2026-12-03T05:05:59.356Z"
+        },
+        {
+          "id": 5,
+          "room_id": 1,
+          "slot_day": "2026-12-08T00:00:00.000Z",
+          "start_hour": 12,
+          "image_url": null,
+          "created_at": "2026-12-03T05:05:59.356Z",
+          "updated_at": "2026-12-03T05:05:59.356Z"
+        },
+        {
+          "id": 6,
+          "room_id": 1,
+          "slot_day": "2026-12-09T00:00:00.000Z",
+          "start_hour": 12,
+          "image_url": null,
+          "created_at": "2026-12-03T05:05:59.356Z",
+          "updated_at": "2026-12-03T05:05:59.356Z"
+        },
+        {
+          "id": 7,
+          "room_id": 1,
+          "slot_day": "2026-12-10T00:00:00.000Z",
+          "start_hour": 12,
+          "image_url": null,
+          "created_at": "2026-12-03T05:05:59.356Z",
+          "updated_at": "2026-12-03T05:05:59.356Z"
+        },
+        {
+          "id": 8,
+          "room_id": 1,
+          "slot_day": "2026-12-04T00:00:00.000Z",
+          "start_hour": 13,
+          "image_url": null,
+          "created_at": "2026-12-03T05:05:59.356Z",
+          "updated_at": "2026-12-03T05:05:59.356Z"
+        },
+        {
+          "id": 9,
+          "room_id": 1,
+          "slot_day": "2026-12-05T00:00:00.000Z",
+          "start_hour": 13,
+          "image_url": null,
+          "created_at": "2026-12-03T05:05:59.356Z",
+          "updated_at": "2026-12-03T05:05:59.356Z"
+        },
+        {
+          "id": 10,
+          "room_id": 1,
+          "slot_day": "2026-12-06T00:00:00.000Z",
+          "start_hour": 13,
+          "image_url": null,
+          "created_at": "2026-12-03T05:05:59.356Z",
+          "updated_at": "2026-12-03T05:05:59.356Z"
+        }
+      ]
+    },
+    "bookings": {
+      "columns": [
+        "id",
+        "room_id",
+        "slot_day",
+        "start_hour",
+        "group_alias",
+        "reference",
+        "request_key",
+        "user_id",
+        "revision",
+        "image_url",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 63,
+      "sampleRows": [
+        {
+          "id": 1,
+          "room_id": 1,
+          "slot_day": "2026-12-07T00:00:00.000Z",
+          "start_hour": 19,
+          "group_alias": "Blue Cable",
+          "reference": "TR-6FB282",
+          "request_key": null,
+          "user_id": null,
+          "revision": 1,
+          "image_url": null,
+          "created_at": "2026-12-03T05:05:59.386Z",
+          "updated_at": "2026-12-03T05:05:59.386Z"
+        },
+        {
+          "id": 2,
+          "room_id": 1,
+          "slot_day": "2026-12-06T00:00:00.000Z",
+          "start_hour": 19,
+          "group_alias": "Loose Leaf",
+          "reference": "TR-B0753B",
+          "request_key": null,
+          "user_id": null,
+          "revision": 1,
+          "image_url": null,
+          "created_at": "2026-12-03T05:05:59.386Z",
+          "updated_at": "2026-12-03T05:05:59.386Z"
+        },
+        {
+          "id": 3,
+          "room_id": 1,
+          "slot_day": "2026-12-09T00:00:00.000Z",
+          "start_hour": 18,
+          "group_alias": "Side Street",
+          "reference": "TR-C0DFB3",
+          "request_key": null,
+          "user_id": null,
+          "revision": 1,
+          "image_url": null,
+          "created_at": "2026-12-03T05:05:59.386Z",
+          "updated_at": "2026-12-03T05:05:59.386Z"
+        },
+        {
+          "id": 4,
+          "room_id": 1,
+          "slot_day": "2026-12-08T00:00:00.000Z",
+          "start_hour": 18,
+          "group_alias": "North Landing",
+          "reference": "TR-74740E",
+          "request_key": null,
+          "user_id": null,
+          "revision": 1,
+          "image_url": null,
+          "created_at": "2026-12-03T05:05:59.386Z",
+          "updated_at": "2026-12-03T05:05:59.386Z"
+        },
+        {
+          "id": 5,
+          "room_id": 1,
+          "slot_day": "2026-12-06T00:00:00.000Z",
+          "start_hour": 18,
+          "group_alias": "Blue Cable",
+          "reference": "TR-E157C3",
+          "request_key": null,
+          "user_id": null,
+          "revision": 1,
+          "image_url": null,
+          "created_at": "2026-12-03T05:05:59.386Z",
+          "updated_at": "2026-12-03T05:05:59.386Z"
+        },
+        {
+          "id": 6,
+          "room_id": 1,
+          "slot_day": "2026-12-10T00:00:00.000Z",
+          "start_hour": 17,
+          "group_alias": "Soft Signal",
+          "reference": "TR-959759",
+          "request_key": null,
+          "user_id": null,
+          "revision": 1,
+          "image_url": null,
+          "created_at": "2026-12-03T05:05:59.386Z",
+          "updated_at": "2026-12-03T05:05:59.386Z"
+        },
+        {
+          "id": 7,
+          "room_id": 1,
+          "slot_day": "2026-12-06T00:00:00.000Z",
+          "start_hour": 17,
+          "group_alias": "Pocket Radio",
+          "reference": "TR-E615D1",
+          "request_key": null,
+          "user_id": null,
+          "revision": 1,
+          "image_url": null,
+          "created_at": "2026-12-03T05:05:59.386Z",
+          "updated_at": "2026-12-03T05:05:59.386Z"
+        },
+        {
+          "id": 8,
+          "room_id": 1,
+          "slot_day": "2026-12-04T00:00:00.000Z",
+          "start_hour": 17,
+          "group_alias": "Loose Leaf",
+          "reference": "TR-9F5983",
+          "request_key": null,
+          "user_id": null,
+          "revision": 1,
+          "image_url": null,
+          "created_at": "2026-12-03T05:05:59.386Z",
+          "updated_at": "2026-12-03T05:05:59.386Z"
+        },
+        {
+          "id": 9,
+          "room_id": 1,
+          "slot_day": "2026-12-06T00:00:00.000Z",
+          "start_hour": 16,
+          "group_alias": "North Landing",
+          "reference": "TR-0A6746",
+          "request_key": null,
+          "user_id": null,
+          "revision": 1,
+          "image_url": null,
+          "created_at": "2026-12-03T05:05:59.386Z",
+          "updated_at": "2026-12-03T05:05:59.386Z"
+        },
+        {
+          "id": 10,
+          "room_id": 1,
+          "slot_day": "2026-12-05T00:00:00.000Z",
+          "start_hour": 16,
+          "group_alias": "Pocket Radio",
+          "reference": "TR-30971C",
+          "request_key": null,
+          "user_id": null,
+          "revision": 1,
+          "image_url": null,
+          "created_at": "2026-12-03T05:05:59.386Z",
+          "updated_at": "2026-12-03T05:05:59.386Z"
+        }
+      ]
+    }
+  }
+}

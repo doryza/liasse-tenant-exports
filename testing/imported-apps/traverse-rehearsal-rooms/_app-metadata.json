@@ -1,0 +1,137 @@
+{
+  "slug": "traverse-rehearsal-rooms",
+  "displayName": "Traverse Rehearsal Rooms",
+  "description": "Build an English hourly booking calendar for three fictional rehearsal studios. Guests see availability by room and day, enter a group alias, and receive an on-screen booking reference. Two groups choosing the same last slot should produce exactly one reservation and a clear alternative for the other group. In the staff dashboard, move an existing booking to an available hour without changing its reference, releasing the original hour. Prevent moves into an occupied slot. Seed rooms and future bookable times; use local site data without external calendar, payment or email services.",
+  "status": "active",
+  "generationVersion": 1,
+  "primaryColor": "#2858ef",
+  "iconUrl": "https://media.liasse.tech/upload/v1796274368/tapavis_tenant_traverse-rehearsal-rooms/icon_traverse-rehearsal-rooms_7714c18d-6d4c-4319-b2f3-1aeefe5aff5c.png",
+  "enabledAuthMethods": [
+    "webauthn",
+    "sms",
+    "email"
+  ],
+  "notificationsEnabled": true,
+  "geolocationEnabled": true,
+  "customConfig": {
+    "language": "en",
+    "buildNotify": {
+      "sms": false,
+      "push": false,
+      "email": true,
+      "language": "en",
+      "smsNumber": null
+    },
+    "businessName": "Traverse Rehearsal Rooms",
+    "contactEmail": "traverse-rehearsal-rooms@example.invalid",
+    "contactPhone": null,
+    "siteImportId": null,
+    "homepageBrief": "Build an English hourly booking calendar for three fictional rehearsal studios. Guests see availability by room and day, enter a group alias, and receive an on-screen booking reference. Two groups choosing the same last slot should produce exactly one reservation and a clear alternative for the other group. In the staff dashboard, move an existing booking to an available hour without changing its reference, releasing the original hour. Prevent moves into an occupied slot. Seed rooms and future bookable times; use local site data without external calendar, payment or email services.",
+    "tenantJourney": "single-design",
+    "designManifest": {
+      "concept": "Cobalt Callboard",
+      "copyVoice": "Brief front-desk English: name the room, date and hour before commitment, and distinguish a selection from a confirmed booking.",
+      "elements": {
+        "blogSurfaced": false,
+        "pages": [
+          "Booking board",
+          "Room guide",
+          "My hours",
+          "Staff booking desk",
+          "Content dashboard"
+        ],
+        "userLogin": true
+      },
+      "heroThesis": "“Pick your hour.” leads directly into seven London dates and a side-by-side rehearsal-room board, without a photograph between the visitor and the available hours.",
+      "iconDirection": "A cobalt square holds three paper bars; the extended middle bar ends in the clipped corner of the booking strip.",
+      "palette": {
+        "accents": [
+          "#D8D5CA",
+          "#913F29"
+        ],
+        "ground": "#F5F3EA",
+        "ink": "#191C22",
+        "primary": "#2858EF"
+      },
+      "signatureMove": "A flat cobalt transfer strip with one clipped corner pairs the destination with “Selected” before booking and the permanent reference afterward; the same reference stays fixed in the staff move preview.",
+      "summary": "A studio wall planner becomes a working calendar: read across one hour to compare three rooms, then carry the chosen session to the booking station.",
+      "typography": "Tenant-local Barlow Condensed Bold for the wordmark, 68px desktop headline and room names; IBM Plex Sans for instructions and controls, with tabular hours and references."
+    },
+    "businessAddress": null,
+    "buildRequestedAt": "2026-12-03T04:38:14.218Z",
+    "designDirections": {
+      "directions": [
+        {
+          "concept": "Cobalt Callboard",
+          "palette": {
+            "ink": "#191C22",
+            "ground": "#F5F3EA",
+            "accents": [
+              "#D8D5CA",
+              "#913F29"
+            ],
+            "primary": "#2858EF"
+          }
+        }
+      ],
+      "recommendedIndex": 0
+    },
+    "siteImportSnapshot": null,
+    "consultationPresentedAt": null
+  },
+  "promptHistory": [
+    {
+      "prompt": "Build an English hourly booking calendar for three fictional rehearsal studios. Guests see availability by room and day, enter a group alias, and receive an on-screen booking reference. Two groups choosing the same last slot should produce exactly one reservation and a clear alternative for the other group. In the staff dashboard, move an existing booking to an available hour without changing its reference, releasing the original hour. Prevent moves into an occupied slot. Seed rooms and future bookable times; use local site data without external calendar, payment or email services.",
+      "timestamp": "2026-12-03T05:06:09.222Z",
+      "changeNotes": "I built the seven-day London callboard with guest booking, on-screen references and a staff move desk. A database constraint prevents double-booking, and staff moves update the original reservation without changing its reference. Optional sign-in keeps a group’s upcoming hours together; booking itself needs only an alias and uses no external calendar, payment or email service.\n\nStaff can now find an upcoming reservation by reference or group alias, including bookings beyond the first page, and move it from the filtered register. The existing move checks still protect occupied hours and preserve booking references. Reseeding also leaves owner-selected site images intact.\n\nFull-day notices now appear above the timetable, and changing dates temporarily disables the outgoing hours without locking the date rail. Booking conflicts focus the station right away; a failed alternative load keeps the suggestion and group alias available for retry, and a successful choice still requires explicit confirmation. Staff focus moves to the reference preview after a destination pick, while guests who choose another hour return to the active date. Permanent references stand out on strips that stack at narrow widths, availability labels and keyboard focus are easier to see, and the idle hint explains when the reference appears.",
+      "generationId": 10726,
+      "filesModified": [
+        "lib/admin.js",
+        "lib/calendar.js",
+        "lib/copy.js",
+        "lib/modules.js",
+        "lib/type.js",
+        "manifest.json",
+        "public/css/admin-styles.css",
+        "public/css/styles.css",
+        "public/icons.svg",
+        "public/js/account.js",
+        "public/js/admin-module.js",
+        "public/js/admin-nav.js",
+        "public/js/admin-settings.js",
+        "public/js/app.js",
+        "public/js/board.js",
+        "public/js/booking.js",
+        "public/js/menu.js",
+        "public/js/staff.js",
+        "public/mark.svg",
+        "public/room-fallback.svg",
+        "routes.js",
+        "schema.sql",
+        "seed.js",
+        "site.contract.json",
+        "views/admin-bookings.ejs",
+        "views/admin-posts.ejs",
+        "views/admin-rooms.ejs",
+        "views/admin-settings.ejs",
+        "views/admin-slots.ejs",
+        "views/admin.ejs",
+        "views/error.ejs",
+        "views/index.ejs",
+        "views/my-hours.ejs",
+        "views/partials/admin-shell.ejs",
+        "views/partials/admin-sidebar.ejs",
+        "views/partials/admin-top.ejs",
+        "views/partials/board.ejs",
+        "views/partials/footer.ejs",
+        "views/partials/header.ejs",
+        "views/rooms.ejs",
+        "views/staff.ejs"
+      ]
+    }
+  ],
+  "apiVariables": [],
+  "createdAt": "2026-12-03T04:38:14.221Z",
+  "updatedAt": "2026-12-03T05:06:11.951Z",
+  "exportedAt": "2026-12-03T05:06:12.209Z"
+}
