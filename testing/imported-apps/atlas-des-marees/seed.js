@@ -1,0 +1,22 @@
+module.exports = async function(db, context) {
+  const config = context && (context.config || context) || {};
+  const contact = {business_name:config.businessName || config.displayName,contact_email:config.contactEmail,contact_phone:config.contactPhone,business_address:config.businessAddress};
+  for (const [key,value] of Object.entries(contact)) {
+    if (value) await db.run('INSERT INTO admin_settings (key,value) VALUES ($1,$2) ON CONFLICT (key) DO NOTHING',[key,value]);
+  }
+  await db.run("INSERT INTO admin_settings (key,value) VALUES ('_p_hero_image_url',$1) ON CONFLICT (key) DO NOTHING",['https://media.liasse.tech/upload/v1796280041/tapavis_tenant_atlas-des-marees/build_atlas-des-marees_f04bf37b-40cd-44d0-a8bf-831bb41234c9.png']);
+  const seeded = await db.get("SELECT key FROM admin_settings WHERE key='_atlas_inventory_seeded'");
+  if (seeded) return;
+  const works = [
+    [1,'Écluse oblique','Oblique Lock','Deux lames penchent vers le quai. À marée haute, l’eau remplit l’intervalle.','Two blades lean toward the quay. At high tide, water fills the gap.','steel','https://media.liasse.tech/upload/v1796280041/tapavis_tenant_atlas-des-marees/build_atlas-des-marees_b60d36f9-98d2-4987-bded-2bd78bca02d4.png'],
+    [2,'Puits d’ocre','Ochre Well','Un anneau bas affleure entre les dalles. Son ouverture découpe un second rivage dans l’ombre.','A low ring rises between the paving stones. Its opening cuts a second shoreline out of the shade.','terracotta','https://media.liasse.tech/upload/v1796280041/tapavis_tenant_atlas-des-marees/build_atlas-des-marees_e4609b5a-a1cc-43c8-b456-0b05aa991e40.png'],
+    [3,'Peigne de houle','Swell Comb','Sept ailettes se dressent au creux de l’anse. Entre leurs tranches, la houle se lit par fragments.','Seven fins stand in the hollow of the cove. Through their edges, the swell breaks into fragments.','steel','https://media.liasse.tech/upload/v1796280041/tapavis_tenant_atlas-des-marees/build_atlas-des-marees_a424d6fb-e505-4de5-9294-d9cd683ace0e.png'],
+    [4,'Chambres d’air','Air Chambers','Trois dômes percés reposent sur le sable ferme. Leurs ouvertures sombres répondent aux creux laissés par le jusant.','Three pierced domes rest on firm sand. Their dark openings echo the hollows left by the ebb.','terracotta','https://media.liasse.tech/upload/v1796280043/tapavis_tenant_atlas-des-marees/build_atlas-des-marees_5354a690-5568-46d9-abba-55c102b700e7.png'],
+    [5,'Le Grand Pli','The Great Fold','Un ruban d’acier se replie au bord du mur. Son arête prolonge un instant la ligne de la digue.','A steel ribbon folds back at the edge of the wall. For a moment its ridge continues the line of the seawall.','steel','https://media.liasse.tech/upload/v1796280041/tapavis_tenant_atlas-des-marees/build_atlas-des-marees_535215c2-8b55-428c-b67f-a1ca3fccbe6f.png'],
+    [6,'Veilleurs','Lookouts','Deux cylindres fendus se tiennent face au large. Dans chaque fente, la mer devient un trait vertical.','Two slit cylinders face the open water. Through each slit, the sea becomes a vertical stroke.','terracotta','https://media.liasse.tech/upload/v1796280042/tapavis_tenant_atlas-des-marees/build_atlas-des-marees_0f137c3d-5360-4da4-abe2-892e50714733.png']
+  ];
+  for (const row of works) await db.run('INSERT INTO works (plate,title_fr,title_en,notes_fr,notes_en,material,image_url) VALUES ($1,$2,$3,$4,$5,$6,$7) ON CONFLICT (plate) DO NOTHING',row);
+  const notes = [['Le trait du quai','Le bord des dalles suit une ligne brisée. Garder ses décrochements dans chaque tirage.','Dessin'],['Deux terres','Dans l’anse, les dômes et le sable se distinguent par le grain plutôt que par le contour.','Matière'],['Réserve de papier','Dans la planche du Grand Pli, les entailles claires indiquent la face qui reçoit la lumière.','Impression'],['Les noms de la rive','Lower Quay, Dry Cove et East Seawall désignent les mêmes lieux dans l’édition anglaise.','Édition']];
+  for (const n of notes) await db.run('INSERT INTO posts (title,content,category,published) SELECT $1,$2,$3,0 WHERE NOT EXISTS (SELECT 1 FROM posts WHERE title=$1)',n);
+  await db.run("INSERT INTO admin_settings (key,value) VALUES ('_atlas_inventory_seeded','1') ON CONFLICT (key) DO NOTHING");
+};

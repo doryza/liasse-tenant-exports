@@ -1,0 +1,126 @@
+{
+  "slug": "atlas-des-marees",
+  "displayName": "Atlas des Marées",
+  "description": "Créer un atlas fictif d’art littoral bilingue. Six installations, trois quartiers et deux matériaux. Rechercher sans tenir compte des accents, combiner texte et matériau, présenter un état vide avec effacement. Une fiche a une URL à partager; le changement français/anglais conserve la même œuvre. Fournir un petit plan schématique local, sans carte externe.",
+  "status": "active",
+  "generationVersion": 1,
+  "primaryColor": "#2858ef",
+  "iconUrl": "https://media.liasse.tech/upload/v1796281569/tapavis_tenant_atlas-des-marees/icon_atlas-des-marees_827fe756-220a-4f39-905e-96c98bea3244.png",
+  "enabledAuthMethods": [
+    "webauthn",
+    "sms",
+    "email"
+  ],
+  "notificationsEnabled": true,
+  "geolocationEnabled": true,
+  "customConfig": {
+    "language": "both",
+    "buildNotify": {
+      "sms": false,
+      "push": false,
+      "email": true,
+      "language": "fr",
+      "smsNumber": null
+    },
+    "businessName": "Atlas des Marées",
+    "contactEmail": "atlas-des-marees@example.invalid",
+    "contactPhone": null,
+    "siteImportId": null,
+    "homepageBrief": "Créer un atlas fictif d’art littoral bilingue. Six installations, trois quartiers et deux matériaux. Rechercher sans tenir compte des accents, combiner texte et matériau, présenter un état vide avec effacement. Une fiche a une URL à partager; le changement français/anglais conserve la même œuvre. Fournir un petit plan schématique local, sans carte externe.",
+    "tenantJourney": "single-design",
+    "designManifest": {
+      "concept": "Épreuves du rivage",
+      "copyVoice": "Notes en marge d’un atlas : nommer la forme, la situer, décrire ce que l’œil peut vérifier, en français comme en anglais.",
+      "elements": {
+        "blogSurfaced": false,
+        "pages": [
+          "Répertoire et plan de la rive",
+          "Planche individuelle partageable",
+          "Atelier : tableau de bord, œuvres, notes privées, textes et images"
+        ],
+        "userLogin": false
+      },
+      "heroThesis": "Le titre sur deux lignes ouvre sur une rive miniature où chacune des six silhouettes permet d’entrer directement dans sa planche.",
+      "iconDirection": "Sur un carré de papier, une découpe de quai en escalier rencontre l’eau cobalt et les deux lames d’encre de l’Écluse oblique, sans lettres ni texture fine.",
+      "palette": {
+        "accents": [
+          "#A44831"
+        ],
+        "ground": "#F7F4EB",
+        "ink": "#202A29",
+        "primary": "#2858EF"
+      },
+      "signatureMove": "Un seul contour gravé par œuvre, repris sans être redessiné dans le repère du plan, le paysage du répertoire et la grande planche.",
+      "summary": "Un atlas imprimé sur papier ivoire relie six sculptures fictives à la géométrie d’un quai, d’une anse et d’une digue par un plan local en relief.",
+      "typography": "Newsreader Regular pour les titres et les quartiers, Newsreader Italic pour « marées » ou « tides » ; IBM Plex Sans pour les notices et les commandes, chiffres tabulaires pour les références."
+    },
+    "businessAddress": null,
+    "buildRequestedAt": "2026-12-03T06:21:59.385Z",
+    "designDirections": {
+      "directions": [
+        {
+          "concept": "Épreuves du rivage",
+          "palette": {
+            "ink": "#202A29",
+            "ground": "#F7F4EB",
+            "accents": [
+              "#A44831"
+            ],
+            "primary": "#2858EF"
+          }
+        }
+      ],
+      "recommendedIndex": 0
+    },
+    "siteImportSnapshot": null,
+    "consultationPresentedAt": null
+  },
+  "promptHistory": [
+    {
+      "prompt": "Créer un atlas fictif d’art littoral bilingue. Six installations, trois quartiers et deux matériaux. Rechercher sans tenir compte des accents, combiner texte et matériau, présenter un état vide avec effacement. Une fiche a une URL à partager; le changement français/anglais conserve la même œuvre. Fournir un petit plan schématique local, sans carte externe.",
+      "timestamp": "2026-12-03T07:06:10.748Z",
+      "changeNotes": "Built a bilingual atlas of six fictional coastal installations. Each work uses one relief-cut silhouette across the local plan, index print and shareable plate. Search combines both editions with a material filter, and returning from a plate preserves the index filters and reading position. The owner workshop manages the works, bilingual copy, images and private editorial notes.\n\nOwners can now filter works by publication status and private workshop notes by review status, alongside text search. The existing create, edit and confirmed-delete controls remain in place. Module discovery now returns the dashboard’s expected array, language selection uses the current tenant mount, and reseeding no longer overwrites the owner’s shore-plan image.\n\nMap numbers now read as stationary cobalt links, with visible keyboard focus and a ring reserved for the current plate. Each sculpture has contact hatching positioned at its base, and the revised French and English introductions explain what the numbers open without changing owner overrides. Back to index now lands at the register after a map visit and restores a matching row position only once. Tablet district headings sit above wider paired prints, and phone search and material controls share the same width.",
+      "generationId": 10743,
+      "filesModified": [
+        "lib/admin.js",
+        "lib/atlas.js",
+        "lib/language.js",
+        "manifest.json",
+        "public/css/admin-styles.css",
+        "public/css/styles.css",
+        "public/js/admin-media.js",
+        "public/js/admin.js",
+        "public/js/register.js",
+        "public/js/settings.js",
+        "public/js/site.js",
+        "public/mark.svg",
+        "public/sea.svg",
+        "public/shore.svg",
+        "routes.js",
+        "schema.sql",
+        "seed.js",
+        "site.contract.json",
+        "views/admin-posts.ejs",
+        "views/admin-settings.ejs",
+        "views/admin-works.ejs",
+        "views/admin.ejs",
+        "views/index.ejs",
+        "views/notice.ejs",
+        "views/partials/admin-shell.ejs",
+        "views/partials/admin-sidebar.ejs",
+        "views/partials/footer.ejs",
+        "views/partials/header.ejs",
+        "views/partials/image-tools.ejs",
+        "views/partials/plan.ejs",
+        "views/partials/print.ejs",
+        "views/partials/register.ejs",
+        "views/partials/silhouette.ejs",
+        "views/work.ejs"
+      ]
+    }
+  ],
+  "apiVariables": [],
+  "createdAt": "2026-12-03T06:21:59.389Z",
+  "updatedAt": "2026-12-03T07:06:13.466Z",
+  "exportedAt": "2026-12-03T07:06:13.714Z"
+}

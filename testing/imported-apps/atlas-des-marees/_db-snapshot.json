@@ -1,0 +1,273 @@
+{
+  "exportedAt": "2026-12-03T07:06:13.733Z",
+  "tables": {
+    "admin_users": {
+      "columns": [
+        "id",
+        "name",
+        "email",
+        "password_hash",
+        "display_name",
+        "role",
+        "active",
+        "activation_token",
+        "invited_by",
+        "invite_token",
+        "invite_expires_at",
+        "last_login_at",
+        "is_active",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_invites": {
+      "columns": [
+        "id",
+        "email",
+        "token",
+        "role",
+        "status",
+        "invited_by",
+        "expires_at",
+        "accepted_at",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_webauthn_credentials": {
+      "columns": [
+        "id",
+        "admin_user_id",
+        "credential_id",
+        "public_key",
+        "counter",
+        "device_name",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_settings": {
+      "columns": [
+        "key",
+        "value",
+        "updated_at"
+      ],
+      "totalRows": 32,
+      "sampleRows": [
+        {
+          "key": "_p_hero_image_url",
+          "value": "https://media.liasse.tech/upload/v1796280041/tapavis_tenant_atlas-des-marees/build_atlas-des-marees_f04bf37b-40cd-44d0-a8bf-831bb41234c9.png",
+          "updated_at": "2026-12-03T07:06:01.117Z"
+        },
+        {
+          "key": "_atlas_inventory_seeded",
+          "value": "1",
+          "updated_at": "2026-12-03T07:06:01.222Z"
+        },
+        {
+          "key": "_seed_version",
+          "value": "57fb570018c6",
+          "updated_at": "2026-12-03T07:06:01.312Z"
+        },
+        {
+          "key": "_seeded_at",
+          "value": "2026-12-03 07:06:01.32055+00",
+          "updated_at": "2026-12-03T07:06:01.320Z"
+        },
+        {
+          "key": "_p_seo_title_fr",
+          "value": "Atlas des marées — art littoral",
+          "updated_at": "2026-12-03T07:06:01.735Z"
+        },
+        {
+          "key": "_p_seo_source_title_fr",
+          "value": "ai",
+          "updated_at": "2026-12-03T07:06:01.744Z"
+        },
+        {
+          "key": "_p_seo_description_fr",
+          "value": "Explorez six installations en acier et en terre cuite sur le plan d’une rive imaginaire. Retrouvez chaque œuvre par nom, quartier ou matériau.",
+          "updated_at": "2026-12-03T07:06:01.759Z"
+        },
+        {
+          "key": "_p_seo_source_description_fr",
+          "value": "ai",
+          "updated_at": "2026-12-03T07:06:01.767Z"
+        },
+        {
+          "key": "_p_seo_keywords_fr",
+          "value": "art littoral, atlas bilingue, installation artistique, rive imaginaire",
+          "updated_at": "2026-12-03T07:06:01.785Z"
+        },
+        {
+          "key": "_p_seo_source_keywords_fr",
+          "value": "ai",
+          "updated_at": "2026-12-03T07:06:01.794Z"
+        }
+      ]
+    },
+    "site_visits": {
+      "columns": [
+        "id",
+        "path",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "posts": {
+      "columns": [
+        "id",
+        "title",
+        "content",
+        "image_url",
+        "category",
+        "published",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 4,
+      "sampleRows": [
+        {
+          "id": 1,
+          "title": "Le trait du quai",
+          "content": "Le bord des dalles suit une ligne brisée. Garder ses décrochements dans chaque tirage.",
+          "image_url": null,
+          "category": "Dessin",
+          "published": 0,
+          "created_at": "2026-12-03T07:06:01.185Z",
+          "updated_at": "2026-12-03T07:06:01.185Z"
+        },
+        {
+          "id": 2,
+          "title": "Deux terres",
+          "content": "Dans l’anse, les dômes et le sable se distinguent par le grain plutôt que par le contour.",
+          "image_url": null,
+          "category": "Matière",
+          "published": 0,
+          "created_at": "2026-12-03T07:06:01.195Z",
+          "updated_at": "2026-12-03T07:06:01.195Z"
+        },
+        {
+          "id": 3,
+          "title": "Réserve de papier",
+          "content": "Dans la planche du Grand Pli, les entailles claires indiquent la face qui reçoit la lumière.",
+          "image_url": null,
+          "category": "Impression",
+          "published": 0,
+          "created_at": "2026-12-03T07:06:01.204Z",
+          "updated_at": "2026-12-03T07:06:01.204Z"
+        },
+        {
+          "id": 4,
+          "title": "Les noms de la rive",
+          "content": "Lower Quay, Dry Cove et East Seawall désignent les mêmes lieux dans l’édition anglaise.",
+          "image_url": null,
+          "category": "Édition",
+          "published": 0,
+          "created_at": "2026-12-03T07:06:01.214Z",
+          "updated_at": "2026-12-03T07:06:01.214Z"
+        }
+      ]
+    },
+    "works": {
+      "columns": [
+        "id",
+        "plate",
+        "title_fr",
+        "title_en",
+        "notes_fr",
+        "notes_en",
+        "material",
+        "image_url",
+        "published",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 6,
+      "sampleRows": [
+        {
+          "id": 1,
+          "plate": 1,
+          "title_fr": "Écluse oblique",
+          "title_en": "Oblique Lock",
+          "notes_fr": "Deux lames penchent vers le quai. À marée haute, l’eau remplit l’intervalle.",
+          "notes_en": "Two blades lean toward the quay. At high tide, water fills the gap.",
+          "material": "steel",
+          "image_url": "https://media.liasse.tech/upload/v1796280041/tapavis_tenant_atlas-des-marees/build_atlas-des-marees_b60d36f9-98d2-4987-bded-2bd78bca02d4.png",
+          "published": 1,
+          "created_at": "2026-12-03T07:06:01.133Z",
+          "updated_at": "2026-12-03T07:06:01.133Z"
+        },
+        {
+          "id": 2,
+          "plate": 2,
+          "title_fr": "Puits d’ocre",
+          "title_en": "Ochre Well",
+          "notes_fr": "Un anneau bas affleure entre les dalles. Son ouverture découpe un second rivage dans l’ombre.",
+          "notes_en": "A low ring rises between the paving stones. Its opening cuts a second shoreline out of the shade.",
+          "material": "terracotta",
+          "image_url": "https://media.liasse.tech/upload/v1796280041/tapavis_tenant_atlas-des-marees/build_atlas-des-marees_e4609b5a-a1cc-43c8-b456-0b05aa991e40.png",
+          "published": 1,
+          "created_at": "2026-12-03T07:06:01.142Z",
+          "updated_at": "2026-12-03T07:06:01.142Z"
+        },
+        {
+          "id": 3,
+          "plate": 3,
+          "title_fr": "Peigne de houle",
+          "title_en": "Swell Comb",
+          "notes_fr": "Sept ailettes se dressent au creux de l’anse. Entre leurs tranches, la houle se lit par fragments.",
+          "notes_en": "Seven fins stand in the hollow of the cove. Through their edges, the swell breaks into fragments.",
+          "material": "steel",
+          "image_url": "https://media.liasse.tech/upload/v1796280041/tapavis_tenant_atlas-des-marees/build_atlas-des-marees_a424d6fb-e505-4de5-9294-d9cd683ace0e.png",
+          "published": 1,
+          "created_at": "2026-12-03T07:06:01.152Z",
+          "updated_at": "2026-12-03T07:06:01.152Z"
+        },
+        {
+          "id": 4,
+          "plate": 4,
+          "title_fr": "Chambres d’air",
+          "title_en": "Air Chambers",
+          "notes_fr": "Trois dômes percés reposent sur le sable ferme. Leurs ouvertures sombres répondent aux creux laissés par le jusant.",
+          "notes_en": "Three pierced domes rest on firm sand. Their dark openings echo the hollows left by the ebb.",
+          "material": "terracotta",
+          "image_url": "https://media.liasse.tech/upload/v1796280043/tapavis_tenant_atlas-des-marees/build_atlas-des-marees_5354a690-5568-46d9-abba-55c102b700e7.png",
+          "published": 1,
+          "created_at": "2026-12-03T07:06:01.159Z",
+          "updated_at": "2026-12-03T07:06:01.159Z"
+        },
+        {
+          "id": 5,
+          "plate": 5,
+          "title_fr": "Le Grand Pli",
+          "title_en": "The Great Fold",
+          "notes_fr": "Un ruban d’acier se replie au bord du mur. Son arête prolonge un instant la ligne de la digue.",
+          "notes_en": "A steel ribbon folds back at the edge of the wall. For a moment its ridge continues the line of the seawall.",
+          "material": "steel",
+          "image_url": "https://media.liasse.tech/upload/v1796280041/tapavis_tenant_atlas-des-marees/build_atlas-des-marees_535215c2-8b55-428c-b67f-a1ca3fccbe6f.png",
+          "published": 1,
+          "created_at": "2026-12-03T07:06:01.167Z",
+          "updated_at": "2026-12-03T07:06:01.167Z"
+        },
+        {
+          "id": 6,
+          "plate": 6,
+          "title_fr": "Veilleurs",
+          "title_en": "Lookouts",
+          "notes_fr": "Deux cylindres fendus se tiennent face au large. Dans chaque fente, la mer devient un trait vertical.",
+          "notes_en": "Two slit cylinders face the open water. Through each slit, the sea becomes a vertical stroke.",
+          "material": "terracotta",
+          "image_url": "https://media.liasse.tech/upload/v1796280042/tapavis_tenant_atlas-des-marees/build_atlas-des-marees_0f137c3d-5360-4da4-abe2-892e50714733.png",
+          "published": 1,
+          "created_at": "2026-12-03T07:06:01.176Z",
+          "updated_at": "2026-12-03T07:06:01.176Z"
+        }
+      ]
+    }
+  }
+}
