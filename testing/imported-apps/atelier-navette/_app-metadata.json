@@ -1,0 +1,132 @@
+{
+  "slug": "atelier-navette",
+  "displayName": "Atelier Navette",
+  "description": "Construire le site d’un atelier de tissage fictif. Trois prochains ateliers ont une capacité de deux personnes. Un visiteur réserve avec un pseudonyme; à capacité pleine il rejoint une liste d’attente FIFO. Une annulation par le personnel connecté fait passer le premier en attente en confirmé sans dépasser la capacité. Afficher uniquement la disponibilité publiquement; le personnel voit sa liste. Références à l’écran, aucun envoi de messages et aucun paiement.",
+  "status": "active",
+  "generationVersion": 1,
+  "primaryColor": "#2858ef",
+  "iconUrl": "https://media.liasse.tech/upload/v1796280971/tapavis_tenant_atelier-navette/icon_atelier-navette_8ff10ec3-1dff-44b0-a04e-40c4f0fc2643.png",
+  "enabledAuthMethods": [
+    "webauthn",
+    "sms",
+    "email"
+  ],
+  "notificationsEnabled": true,
+  "geolocationEnabled": true,
+  "customConfig": {
+    "language": "fr",
+    "buildNotify": {
+      "sms": false,
+      "push": false,
+      "email": true,
+      "language": "fr",
+      "smsNumber": null
+    },
+    "businessName": "Atelier Navette",
+    "contactEmail": "atelier-navette@example.invalid",
+    "contactPhone": null,
+    "siteImportId": null,
+    "homepageBrief": "Construire le site d’un atelier de tissage fictif. Trois prochains ateliers ont une capacité de deux personnes. Un visiteur réserve avec un pseudonyme; à capacité pleine il rejoint une liste d’attente FIFO. Une annulation par le personnel connecté fait passer le premier en attente en confirmé sans dépasser la capacité. Afficher uniquement la disponibilité publiquement; le personnel voit sa liste. Références à l’écran, aucun envoi de messages et aucun paiement.",
+    "tenantJourney": "single-design",
+    "designManifest": {
+      "concept": "Double Lisière",
+      "copyVoice": "Un vouvoiement d’accueil, des mots de métier pour le tissu et des phrases concrètes pour les places, l’attente et l’annulation.",
+      "elements": {
+        "blogSurfaced": false,
+        "pages": [
+          "Calendrier des ateliers",
+          "Réservation et reçu personnel",
+          "Accès du personnel",
+          "Registre privé",
+          "Tableau de bord",
+          "Gestion des ateliers",
+          "Carnet pédagogique interne",
+          "Textes et images"
+        ],
+        "userLogin": false
+      },
+      "heroThesis": "« Deux places sur le métier. » accompagne une navette miel sur les deux bandes de chaîne de la première séance : le dessin annonce à la fois le geste à apprendre et les places disponibles.",
+      "iconDirection": "Une navette écrue en amande, percée d’un œil cobalt, traverse en diagonale deux fils verticaux sur un carré cobalt, sans lettre ni ombre.",
+      "palette": {
+        "accents": [
+          "#C79764",
+          "#D8D1C3"
+        ],
+        "ground": "#F7F3E9",
+        "ink": "#202723",
+        "primary": "#2858EF"
+      },
+      "signatureMove": "La lisière témoin présente deux bandes distinctes : les fils verticaux restent seuls pour une place libre et reçoivent une trame horizontale pour une place occupée ; le même état se lit en toutes lettres.",
+      "summary": "Sur une feuille écrue, deux bandes de chaîne traduisent les deux places de chaque séance, de la grande planche cobalt au petit échantillon du calendrier.",
+      "typography": "Newsreader Medium pour le mot-symbole, le grand titre et les quantièmes ; vraie italique cobalt pour « sur le métier. ». IBM Plex Sans pour les horaires, les commandes et les références, avec chiffres tabulaires."
+    },
+    "businessAddress": null,
+    "buildRequestedAt": "2026-12-03T06:21:59.016Z",
+    "designDirections": {
+      "directions": [
+        {
+          "concept": "Double Lisière",
+          "palette": {
+            "ink": "#202723",
+            "ground": "#F7F3E9",
+            "accents": [
+              "#C79764",
+              "#D8D1C3"
+            ],
+            "primary": "#2858EF"
+          }
+        }
+      ],
+      "recommendedIndex": 0
+    },
+    "siteImportSnapshot": null,
+    "consultationPresentedAt": null
+  },
+  "promptHistory": [
+    {
+      "prompt": "Construire le site d’un atelier de tissage fictif. Trois prochains ateliers ont une capacité de deux personnes. Un visiteur réserve avec un pseudonyme; à capacité pleine il rejoint une liste d’attente FIFO. Une annulation par le personnel connecté fait passer le premier en attente en confirmé sans dépasser la capacité. Afficher uniquement la disponibilité publiquement; le personnel voit sa liste. Références à l’écran, aucun envoi de messages et aucun paiement.",
+      "timestamp": "2026-12-03T06:56:12.556Z",
+      "changeNotes": "I built a French booking calendar with two places per workshop, pseudonym-only reservations, on-screen references, and a private FIFO register. Cancellation and promotion share one guarded database update; a changed register requires a fresh preview. Staff use the platform’s authenticated personnel access rather than a separate password form. The three initial sessions use upcoming Saturdays in Paris time, and no booking messages or payments are sent.\n\nLe personnel peut préparer une nouvelle séance à partir d’un atelier existant, sans recopier ses réservations. La liste de gestion affiche les places réservées, l’effectif en attente et un accès direct au registre. Les séances réservées restent modifiables pour leur présentation, mais leurs horaires, leur visibilité et leur suppression sont protégés. Les images choisies dans les réglages sont conservées lors du réamorçage du site.\n\nLa copie de la référence devient l’action principale des reçus de confirmation et d’attente ; le retour au calendrier reste un lien secondaire. Le formulaire précise désormais qui voit le pseudonyme, et la disponibilité se lit sous le titre de la planche, sans retouche de l’illustration. Les colonnes du calendrier restent alignées entre 721 et 990 px, et ses actions mesurent au moins 44 px de haut, y compris sur mobile. Le personnel voit l’horaire dans le sélecteur et avant l’aperçu d’annulation ; « Gestion des ateliers » ouvre directement la liste des ateliers.",
+      "generationId": 10736,
+      "filesModified": [
+        "lib/content.js",
+        "lib/copy.js",
+        "lib/registry.js",
+        "manifest.json",
+        "public/css/admin-styles.css",
+        "public/css/styles.css",
+        "public/icon.svg",
+        "public/js/admin.js",
+        "public/js/app.js",
+        "public/plate.svg",
+        "routes.js",
+        "schema.sql",
+        "seed.js",
+        "site.contract.json",
+        "views/access.ejs",
+        "views/admin-posts.ejs",
+        "views/admin-settings.ejs",
+        "views/admin-workshops.ejs",
+        "views/admin.ejs",
+        "views/incident.ejs",
+        "views/index.ejs",
+        "views/partials/admin-end.ejs",
+        "views/partials/admin-module.ejs",
+        "views/partials/admin-sidebar.ejs",
+        "views/partials/admin-start.ejs",
+        "views/partials/footer.ejs",
+        "views/partials/header.ejs",
+        "views/partials/icon.ejs",
+        "views/partials/media-tools.ejs",
+        "views/partials/plate.ejs",
+        "views/partials/swatches.ejs",
+        "views/personnel.ejs",
+        "views/reservation.ejs"
+      ]
+    }
+  ],
+  "apiVariables": [],
+  "createdAt": "2026-12-03T06:21:59.022Z",
+  "updatedAt": "2026-12-03T06:56:16.199Z",
+  "exportedAt": "2026-12-03T06:56:16.485Z"
+}

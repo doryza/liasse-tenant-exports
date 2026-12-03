@@ -1,0 +1,19 @@
+const copy=require('./lib/copy');
+module.exports=async function(db,context={}){
+  const config=context?.config||context||{};
+  const values={...copy.defaults,business_name:config.businessName||config.displayName,contact_email:config.contactEmail,contact_phone:config.contactPhone,business_address:config.businessAddress};
+  for(const [key,value] of Object.entries(values)){
+    if(value) await db.run('INSERT INTO admin_settings (key,value) VALUES ($1,$2) ON CONFLICT (key) DO NOTHING',[key,value]);
+  }
+  for(const [key,url] of [['_p_hero_image_url','https://media.liasse.tech/upload/v1796280024/tapavis_tenant_atelier-navette/build_atelier-navette_c1daeaa8-5a6e-4549-b7b7-4c9ce2fad8b5.png'],['_p_nav_logo_url','https://media.liasse.tech/upload/v1796280024/tapavis_tenant_atelier-navette/build_atelier-navette_d23e85df-2a00-4ed2-abb3-89689d61b878.png']]){
+    await db.run('INSERT INTO admin_settings (key,value) VALUES ($1,$2) ON CONFLICT (key) DO NOTHING',[key,url]);
+  }
+  if(await db.get("SELECT key FROM admin_settings WHERE key='_seed_navette_done'")) return;
+  const sessions=[['toile','Premiers fils de toile','Passez la navette dessus, puis dessous. Vous tisserez un premier échantillon en apprenant à garder deux bords réguliers.',0,'10:00','12:00','https://media.liasse.tech/upload/v1796280026/tapavis_tenant_atelier-navette/build_atelier-navette_fd51eadd-3180-4e1a-8234-aa04cea28df9.png',1],['rayures','Dessiner des rayures','Deux fils de couleurs différentes suffisent. Composez votre rythme de rayures et apprenez à changer de trame au bord du tissu.',7,'14:00','16:00','https://media.liasse.tech/upload/v1796280026/tapavis_tenant_atelier-navette/build_atelier-navette_4b392cf0-fdc7-4a5b-b0ff-bbb48ba03df4.png',1],['serge','Le sergé pas à pas','Décalez le passage du fil d’un cran à chaque rang. Une diagonale se dessine : c’est le point de départ de votre échantillon de sergé.',14,'10:00','12:00','https://media.liasse.tech/upload/v1796280026/tapavis_tenant_atelier-navette/build_atelier-navette_5f1ae996-1f4f-4a36-a3d4-9badaf8bc676.png',1],['bord','Retrouver la lisière','Un exercice de tension pour laisser le fil tourner au bord sans resserrer la largeur de l’ouvrage.',-14,'14:00','16:00','https://media.liasse.tech/upload/v1796280026/tapavis_tenant_atelier-navette/build_atelier-navette_fd51eadd-3180-4e1a-8234-aa04cea28df9.png',0]];
+  for(const s of sessions){
+    await db.run("WITH d AS (SELECT (NOW() AT TIME ZONE 'Europe/Paris')::date AS today) INSERT INTO workshops (seed_key,title,description,day,start_time,end_time,image_url,published) SELECT $1,$2,$3,today+((6-EXTRACT(ISODOW FROM today)::int+6)%7+1)+$4::int,$5::time,$6::time,$7,$8 FROM d ON CONFLICT (seed_key) DO NOTHING",s);
+  }
+  const notes=[['chaine','Reconnaître la chaîne','Avant le premier passage, faites toucher les fils déjà tendus sur le métier. Ce sont les fils de chaîne. La navette transporte celui qui les traverse.','Vocabulaire'],['tension','Laisser respirer le bord','Au retour de la navette, laissez un peu de jeu au fil de trame. Comparez la largeur de l’échantillon à celle des premiers rangs.','Geste'],['couleur','Préparer deux navettes','Enroulez une couleur par navette pour que les changements de fil restent lisibles pendant la séance de rayures.','Préparation'],['memoire','Garder un échantillon témoin','Glissez une petite étiquette sous chaque essai terminé. Notez le type de fil et le rythme des passages pour pouvoir reprendre le même geste.','Échantillons']];
+  for(const n of notes) await db.run('INSERT INTO posts (seed_key,title,content,category,published) VALUES ($1,$2,$3,$4,0) ON CONFLICT (seed_key) DO NOTHING',n);
+  await db.run("INSERT INTO admin_settings (key,value) VALUES ('_seed_navette_done','1') ON CONFLICT (key) DO NOTHING");
+};

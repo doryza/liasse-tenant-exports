@@ -1,0 +1,272 @@
+{
+  "exportedAt": "2026-12-03T06:56:16.532Z",
+  "tables": {
+    "admin_invites": {
+      "columns": [
+        "id",
+        "email",
+        "token",
+        "role",
+        "status",
+        "invited_by",
+        "expires_at",
+        "accepted_at",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_webauthn_credentials": {
+      "columns": [
+        "id",
+        "admin_user_id",
+        "credential_id",
+        "public_key",
+        "counter",
+        "device_name",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_users": {
+      "columns": [
+        "id",
+        "name",
+        "email",
+        "password_hash",
+        "display_name",
+        "role",
+        "active",
+        "activation_token",
+        "invited_by",
+        "invite_token",
+        "invite_expires_at",
+        "last_login_at",
+        "is_active",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_settings": {
+      "columns": [
+        "key",
+        "value",
+        "updated_at"
+      ],
+      "totalRows": 33,
+      "sampleRows": [
+        {
+          "key": "tagline",
+          "value": "Atelier de tissage",
+          "updated_at": "2026-12-03T06:56:03.596Z"
+        },
+        {
+          "key": "hero_title",
+          "value": "Deux places",
+          "updated_at": "2026-12-03T06:56:03.607Z"
+        },
+        {
+          "key": "hero_finish",
+          "value": "sur le métier.",
+          "updated_at": "2026-12-03T06:56:03.614Z"
+        },
+        {
+          "key": "hero_subtitle",
+          "value": "Trois prochains ateliers pour apprendre à croiser les fils, deux personnes à la fois.",
+          "updated_at": "2026-12-03T06:56:03.623Z"
+        },
+        {
+          "key": "calendar_title",
+          "value": "Les prochains ateliers",
+          "updated_at": "2026-12-03T06:56:03.632Z"
+        },
+        {
+          "key": "calendar_note",
+          "value": "Un pseudonyme suffit. Votre référence s’affiche à la fin de la réservation.",
+          "updated_at": "2026-12-03T06:56:03.639Z"
+        },
+        {
+          "key": "_p_hero_image_url",
+          "value": "https://media.liasse.tech/upload/v1796280024/tapavis_tenant_atelier-navette/build_atelier-navette_c1daeaa8-5a6e-4549-b7b7-4c9ce2fad8b5.png",
+          "updated_at": "2026-12-03T06:56:03.648Z"
+        },
+        {
+          "key": "_p_nav_logo_url",
+          "value": "https://media.liasse.tech/upload/v1796280024/tapavis_tenant_atelier-navette/build_atelier-navette_d23e85df-2a00-4ed2-abb3-89689d61b878.png",
+          "updated_at": "2026-12-03T06:56:03.656Z"
+        },
+        {
+          "key": "_seed_navette_done",
+          "value": "1",
+          "updated_at": "2026-12-03T06:56:03.739Z"
+        },
+        {
+          "key": "_seed_version",
+          "value": "e70d49c2598b",
+          "updated_at": "2026-12-03T06:56:03.808Z"
+        }
+      ]
+    },
+    "site_visits": {
+      "columns": [
+        "id",
+        "path",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "posts": {
+      "columns": [
+        "id",
+        "seed_key",
+        "title",
+        "content",
+        "image_url",
+        "category",
+        "published",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 4,
+      "sampleRows": [
+        {
+          "id": 1,
+          "seed_key": "chaine",
+          "title": "Reconnaître la chaîne",
+          "content": "Avant le premier passage, faites toucher les fils déjà tendus sur le métier. Ce sont les fils de chaîne. La navette transporte celui qui les traverse.",
+          "image_url": null,
+          "category": "Vocabulaire",
+          "published": 0,
+          "created_at": "2026-12-03T06:56:03.708Z",
+          "updated_at": "2026-12-03T06:56:03.708Z"
+        },
+        {
+          "id": 2,
+          "seed_key": "tension",
+          "title": "Laisser respirer le bord",
+          "content": "Au retour de la navette, laissez un peu de jeu au fil de trame. Comparez la largeur de l’échantillon à celle des premiers rangs.",
+          "image_url": null,
+          "category": "Geste",
+          "published": 0,
+          "created_at": "2026-12-03T06:56:03.716Z",
+          "updated_at": "2026-12-03T06:56:03.716Z"
+        },
+        {
+          "id": 3,
+          "seed_key": "couleur",
+          "title": "Préparer deux navettes",
+          "content": "Enroulez une couleur par navette pour que les changements de fil restent lisibles pendant la séance de rayures.",
+          "image_url": null,
+          "category": "Préparation",
+          "published": 0,
+          "created_at": "2026-12-03T06:56:03.725Z",
+          "updated_at": "2026-12-03T06:56:03.725Z"
+        },
+        {
+          "id": 4,
+          "seed_key": "memoire",
+          "title": "Garder un échantillon témoin",
+          "content": "Glissez une petite étiquette sous chaque essai terminé. Notez le type de fil et le rythme des passages pour pouvoir reprendre le même geste.",
+          "image_url": null,
+          "category": "Échantillons",
+          "published": 0,
+          "created_at": "2026-12-03T06:56:03.731Z",
+          "updated_at": "2026-12-03T06:56:03.731Z"
+        }
+      ]
+    },
+    "workshops": {
+      "columns": [
+        "id",
+        "seed_key",
+        "title",
+        "description",
+        "day",
+        "start_time",
+        "end_time",
+        "image_url",
+        "published",
+        "confirmed",
+        "waiting",
+        "withdrawn",
+        "revision",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 4,
+      "sampleRows": [
+        {
+          "id": 1,
+          "seed_key": "toile",
+          "title": "Premiers fils de toile",
+          "description": "Passez la navette dessus, puis dessous. Vous tisserez un premier échantillon en apprenant à garder deux bords réguliers.",
+          "day": "2026-12-05T00:00:00.000Z",
+          "start_time": "10:00:00",
+          "end_time": "12:00:00",
+          "image_url": "https://media.liasse.tech/upload/v1796280026/tapavis_tenant_atelier-navette/build_atelier-navette_fd51eadd-3180-4e1a-8234-aa04cea28df9.png",
+          "published": 1,
+          "confirmed": [],
+          "waiting": [],
+          "withdrawn": [],
+          "revision": 0,
+          "created_at": "2026-12-03T06:56:03.672Z",
+          "updated_at": "2026-12-03T06:56:03.672Z"
+        },
+        {
+          "id": 2,
+          "seed_key": "rayures",
+          "title": "Dessiner des rayures",
+          "description": "Deux fils de couleurs différentes suffisent. Composez votre rythme de rayures et apprenez à changer de trame au bord du tissu.",
+          "day": "2026-12-12T00:00:00.000Z",
+          "start_time": "14:00:00",
+          "end_time": "16:00:00",
+          "image_url": "https://media.liasse.tech/upload/v1796280026/tapavis_tenant_atelier-navette/build_atelier-navette_4b392cf0-fdc7-4a5b-b0ff-bbb48ba03df4.png",
+          "published": 1,
+          "confirmed": [],
+          "waiting": [],
+          "withdrawn": [],
+          "revision": 0,
+          "created_at": "2026-12-03T06:56:03.683Z",
+          "updated_at": "2026-12-03T06:56:03.683Z"
+        },
+        {
+          "id": 3,
+          "seed_key": "serge",
+          "title": "Le sergé pas à pas",
+          "description": "Décalez le passage du fil d’un cran à chaque rang. Une diagonale se dessine : c’est le point de départ de votre échantillon de sergé.",
+          "day": "2026-12-19T00:00:00.000Z",
+          "start_time": "10:00:00",
+          "end_time": "12:00:00",
+          "image_url": "https://media.liasse.tech/upload/v1796280026/tapavis_tenant_atelier-navette/build_atelier-navette_5f1ae996-1f4f-4a36-a3d4-9badaf8bc676.png",
+          "published": 1,
+          "confirmed": [],
+          "waiting": [],
+          "withdrawn": [],
+          "revision": 0,
+          "created_at": "2026-12-03T06:56:03.691Z",
+          "updated_at": "2026-12-03T06:56:03.691Z"
+        },
+        {
+          "id": 4,
+          "seed_key": "bord",
+          "title": "Retrouver la lisière",
+          "description": "Un exercice de tension pour laisser le fil tourner au bord sans resserrer la largeur de l’ouvrage.",
+          "day": "2026-11-21T00:00:00.000Z",
+          "start_time": "14:00:00",
+          "end_time": "16:00:00",
+          "image_url": "https://media.liasse.tech/upload/v1796280026/tapavis_tenant_atelier-navette/build_atelier-navette_fd51eadd-3180-4e1a-8234-aa04cea28df9.png",
+          "published": 0,
+          "confirmed": [],
+          "waiting": [],
+          "withdrawn": [],
+          "revision": 0,
+          "created_at": "2026-12-03T06:56:03.700Z",
+          "updated_at": "2026-12-03T06:56:03.700Z"
+        }
+      ]
+    }
+  }
+}
