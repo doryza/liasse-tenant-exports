@@ -1,0 +1,136 @@
+{
+  "slug": "comptoir-du-quart",
+  "displayName": "Comptoir du Quart",
+  "description": "Créer une pâtisserie fictive avec une boutique de précommandes sans paiement. Vendre trois produits par boîtes de 4 ou 6, avec stock compté en pièces et prix CAD exprimés au cent près. Un panier peut combiner des boîtes. La confirmation affiche un total et une référence; si un produit manque, refuser tout le panier sans diminuer les autres stocks. Le personnel connecté peut annuler une commande et rendre les quantités une seule fois. Aucun message ni passerelle de paiement.",
+  "status": "active",
+  "generationVersion": 1,
+  "primaryColor": "#2858ef",
+  "iconUrl": "https://media.liasse.tech/upload/v1796280481/tapavis_tenant_comptoir-du-quart/icon_comptoir-du-quart_2cf37941-05c9-4655-98d7-4dbbeeab7517.png",
+  "enabledAuthMethods": [
+    "webauthn",
+    "sms",
+    "email"
+  ],
+  "notificationsEnabled": true,
+  "geolocationEnabled": true,
+  "customConfig": {
+    "language": "fr",
+    "buildNotify": {
+      "sms": false,
+      "push": false,
+      "email": true,
+      "language": "fr",
+      "smsNumber": null
+    },
+    "businessName": "Comptoir du Quart",
+    "contactEmail": "comptoir-du-quart@example.invalid",
+    "contactPhone": null,
+    "siteImportId": null,
+    "homepageBrief": "Créer une pâtisserie fictive avec une boutique de précommandes sans paiement. Vendre trois produits par boîtes de 4 ou 6, avec stock compté en pièces et prix CAD exprimés au cent près. Un panier peut combiner des boîtes. La confirmation affiche un total et une référence; si un produit manque, refuser tout le panier sans diminuer les autres stocks. Le personnel connecté peut annuler une commande et rendre les quantités une seule fois. Aucun message ni passerelle de paiement.",
+    "tenantJourney": "single-design",
+    "designManifest": {
+      "concept": "Le Casier Bleu",
+      "copyVoice": "Le français du comptoir : une texture, un format, un nombre de boîtes et leur équivalent en pièces.",
+      "elements": {
+        "blogSurfaced": false,
+        "pages": [
+          "La boutique",
+          "Votre panier",
+          "Bon de précommande",
+          "Mes bons",
+          "Accès personnel",
+          "Registre des précommandes",
+          "Gestion du comptoir"
+        ],
+        "userLogin": true
+      },
+      "heroThesis": "« Par quatre. Ou par six. » fait face à six cannelés dans leur boîte ouverte : la photographie explique le format avant le premier choix.",
+      "iconDirection": "Un carré bleu contient un casier ivoire vu de dessus, quatre cannelés festonnés en deux rangées de deux, sans lettres.",
+      "palette": {
+        "accents": [
+          "#D8CFBE",
+          "#923F2D"
+        ],
+        "ground": "#F8F5ED",
+        "ink": "#24211D",
+        "primary": "#2858EF"
+      },
+      "signatureMove": "Le casier photographié à six alvéoles devient un petit plan bleu de quatre ou six cases dans les sélecteurs, le panier, le bon et le registre du personnel.",
+      "summary": "Sur papier ivoire, une boîte bleue ouverte montre ce que l’on choisit ; ses alvéoles accompagnent chaque format jusqu’au bon de précommande.",
+      "typography": "Newsreader Medium pour le mot-symbole, les titres et les noms ; titre d’accueil jusqu’à 88 px, puis 48 px sur mobile, seconde ligne en italique bleu. IBM Plex Sans pour les descriptions, commandes et montants, avec chiffres tabulaires."
+    },
+    "businessAddress": null,
+    "buildRequestedAt": "2026-12-03T06:21:59.220Z",
+    "designDirections": {
+      "directions": [
+        {
+          "concept": "Le Casier Bleu",
+          "palette": {
+            "ink": "#24211D",
+            "ground": "#F8F5ED",
+            "accents": [
+              "#D8CFBE",
+              "#923F2D"
+            ],
+            "primary": "#2858EF"
+          }
+        }
+      ],
+      "recommendedIndex": 0
+    },
+    "siteImportSnapshot": null,
+    "consultationPresentedAt": null
+  },
+  "promptHistory": [
+    {
+      "prompt": "Créer une pâtisserie fictive avec une boutique de précommandes sans paiement. Vendre trois produits par boîtes de 4 ou 6, avec stock compté en pièces et prix CAD exprimés au cent près. Un panier peut combiner des boîtes. La confirmation affiche un total et une référence; si un produit manque, refuser tout le panier sans diminuer les autres stocks. Le personnel connecté peut annuler une commande et rendre les quantités une seule fois. Aucun message ni passerelle de paiement.",
+      "timestamp": "2026-12-03T06:48:02.270Z",
+      "changeNotes": "Built the French preorder shop around three pastries, with separate four- and six-piece box lines and CAD totals calculated in integer cents. Confirmation reserves the entire basket or nothing; a staff cancellation restores its pieces only once. Guest checkout requires no contact details, payment or message. Staff access uses the platform’s protected owner login instead of a separate password form.\n\nLe personnel peut retrouver une pâtisserie retirée, consulter son stock et la restaurer sans la remettre en vente. La restauration conserve la fiche et ne modifie ni les quantités ni les bons. Les images d’accueil personnalisées sont préservées lors du réamorçage, et le lien d’accès du personnel connecté mène au registre sur chaque domaine.\n\nSur téléphone, les trois liens et le compteur du panier restent visibles, et la navigation passe sous le mot-symbole quand l’espace manque. Le panier bloque la confirmation si une pâtisserie manque ou si le stock partagé ne suffit pas, mais un changement de prix affiche le nouveau total sans bloquer; les messages distinguent désormais un refus de stock d’une réponse qui n’est pas arrivée. La photo d’accueil s’affiche sans recadrage, et les totaux du panier et du bon restent insécables, alignés à droite et composés en chiffres tabulaires. Les références récentes ouvrent directement le bon correspondant, et le résultat de chaque sauvegarde s’affiche à côté du réglage, même si le volet d’import est fermé.",
+      "generationId": 10741,
+      "filesModified": [
+        "lib/catalogue.js",
+        "lib/orders.js",
+        "lib/site.js",
+        "manifest.json",
+        "public/casier.svg",
+        "public/css/admin-styles.css",
+        "public/css/styles.css",
+        "public/js/admin-media.js",
+        "public/js/admin-module.js",
+        "public/js/admin-reglages.js",
+        "public/js/bons.js",
+        "public/js/boutique.js",
+        "public/js/comptoir.js",
+        "public/js/panier.js",
+        "public/js/registre.js",
+        "public/js/sdk.js",
+        "routes.js",
+        "schema.sql",
+        "seed.js",
+        "site.contract.json",
+        "views/admin-commandes.ejs",
+        "views/admin-posts.ejs",
+        "views/admin-products.ejs",
+        "views/admin-reglages.ejs",
+        "views/admin.ejs",
+        "views/bons.ejs",
+        "views/confirmation.ejs",
+        "views/index.ejs",
+        "views/indisponible.ejs",
+        "views/panier.ejs",
+        "views/partials/admin-foot.ejs",
+        "views/partials/admin-head.ejs",
+        "views/partials/admin-shell.ejs",
+        "views/partials/admin-sidebar.ejs",
+        "views/partials/casier.ejs",
+        "views/partials/footer.ejs",
+        "views/partials/header.ejs",
+        "views/personnel-connexion.ejs"
+      ]
+    }
+  ],
+  "apiVariables": [],
+  "createdAt": "2026-12-03T06:21:59.223Z",
+  "updatedAt": "2026-12-03T06:48:05.024Z",
+  "exportedAt": "2026-12-03T06:48:05.285Z"
+}

@@ -1,0 +1,266 @@
+{
+  "exportedAt": "2026-12-03T06:48:05.305Z",
+  "tables": {
+    "admin_invites": {
+      "columns": [
+        "id",
+        "email",
+        "token",
+        "role",
+        "status",
+        "invited_by",
+        "expires_at",
+        "accepted_at",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_webauthn_credentials": {
+      "columns": [
+        "id",
+        "admin_user_id",
+        "credential_id",
+        "public_key",
+        "counter",
+        "device_name",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_users": {
+      "columns": [
+        "id",
+        "name",
+        "email",
+        "password_hash",
+        "display_name",
+        "role",
+        "active",
+        "activation_token",
+        "invited_by",
+        "invite_token",
+        "invite_expires_at",
+        "last_login_at",
+        "is_active",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_settings": {
+      "columns": [
+        "key",
+        "value",
+        "updated_at"
+      ],
+      "totalRows": 33,
+      "sampleRows": [
+        {
+          "key": "tagline",
+          "value": "Pâtisserie sur précommande",
+          "updated_at": "2026-12-03T06:47:52.139Z"
+        },
+        {
+          "key": "hero_title",
+          "value": "Par quatre.",
+          "updated_at": "2026-12-03T06:47:52.150Z"
+        },
+        {
+          "key": "hero_second",
+          "value": "Ou par six.",
+          "updated_at": "2026-12-03T06:47:52.161Z"
+        },
+        {
+          "key": "hero_subtitle",
+          "value": "Une variété par boîte. Plusieurs boîtes dans un panier.",
+          "updated_at": "2026-12-03T06:47:52.170Z"
+        },
+        {
+          "key": "hero_caption",
+          "value": "Cannelé vanille — boîte de 6",
+          "updated_at": "2026-12-03T06:47:52.178Z"
+        },
+        {
+          "key": "assortment_title",
+          "value": "Les trois pâtisseries",
+          "updated_at": "2026-12-03T06:47:52.187Z"
+        },
+        {
+          "key": "footer_text",
+          "value": "Les quantités sont réservées à la confirmation.",
+          "updated_at": "2026-12-03T06:47:52.196Z"
+        },
+        {
+          "key": "_p_hero_image_url",
+          "value": "https://media.liasse.tech/upload/v1796279469/tapavis_tenant_comptoir-du-quart/build_comptoir-du-quart_6acfc53a-d06e-41f8-b8c5-00ae01531a27.png",
+          "updated_at": "2026-12-03T06:47:52.203Z"
+        },
+        {
+          "key": "_p_nav_logo_url",
+          "value": "https://media.liasse.tech/upload/v1796279471/tapavis_tenant_comptoir-du-quart/build_comptoir-du-quart_c53c3249-a94f-4ac3-8f6a-3734ae17ae92.png",
+          "updated_at": "2026-12-03T06:47:52.212Z"
+        },
+        {
+          "key": "_seed_version",
+          "value": "c464ad7cd05a",
+          "updated_at": "2026-12-03T06:47:52.359Z"
+        }
+      ]
+    },
+    "site_visits": {
+      "columns": [
+        "id",
+        "path",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "posts": {
+      "columns": [
+        "id",
+        "seed_key",
+        "title",
+        "content",
+        "image_url",
+        "category",
+        "published",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 4,
+      "sampleRows": [
+        {
+          "id": 1,
+          "seed_key": "formats",
+          "title": "Deux formats, une variété",
+          "content": "Chaque boîte contient quatre ou six pièces de la même pâtisserie. Les formats peuvent se côtoyer dans un panier.",
+          "image_url": null,
+          "category": "Notes du comptoir",
+          "published": 0,
+          "created_at": "2026-12-03T06:47:52.246Z",
+          "updated_at": "2026-12-03T06:47:52.246Z"
+        },
+        {
+          "id": 2,
+          "seed_key": "pieces",
+          "title": "Compter les pièces",
+          "content": "Une boîte de quatre et une boîte de six mobilisent dix pièces. Le stock du comptoir est toujours exprimé en pièces.",
+          "image_url": null,
+          "category": "Notes du comptoir",
+          "published": 0,
+          "created_at": "2026-12-03T06:47:52.255Z",
+          "updated_at": "2026-12-03T06:47:52.255Z"
+        },
+        {
+          "id": 3,
+          "seed_key": "bon",
+          "title": "Lire un bon de comptoir",
+          "content": "Le bon conserve le format, le nombre de boîtes et leur prix au moment de la confirmation. Sa référence permet au personnel de retrouver la précommande.",
+          "image_url": null,
+          "category": "Notes du comptoir",
+          "published": 0,
+          "created_at": "2026-12-03T06:47:52.262Z",
+          "updated_at": "2026-12-03T06:47:52.262Z"
+        },
+        {
+          "id": 4,
+          "seed_key": "retour",
+          "title": "Remettre les pièces au comptoir",
+          "content": "Avant une annulation, le registre présente le nombre exact de pièces à restituer pour chaque pâtisserie. Le bon annulé reste au registre.",
+          "image_url": null,
+          "category": "Notes du comptoir",
+          "published": 0,
+          "created_at": "2026-12-03T06:47:52.272Z",
+          "updated_at": "2026-12-03T06:47:52.272Z"
+        }
+      ]
+    },
+    "products": {
+      "columns": [
+        "id",
+        "seed_key",
+        "name",
+        "description",
+        "image_url",
+        "stock",
+        "price4_cents",
+        "price6_cents",
+        "active",
+        "archived",
+        "version",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 3,
+      "sampleRows": [
+        {
+          "id": 1,
+          "seed_key": "canele",
+          "name": "Cannelé vanille",
+          "description": "Croûte caramélisée, cœur souple à la vanille.",
+          "image_url": "https://media.liasse.tech/upload/v1796279470/tapavis_tenant_comptoir-du-quart/build_comptoir-du-quart_6f01271f-0416-436b-9e32-38ca59fc659a.png",
+          "stock": 30,
+          "price4_cents": 1480,
+          "price6_cents": 2220,
+          "active": 1,
+          "archived": 0,
+          "version": 1,
+          "created_at": "2026-12-03T06:47:52.220Z",
+          "updated_at": "2026-12-03T06:47:52.220Z"
+        },
+        {
+          "id": 2,
+          "seed_key": "financier",
+          "name": "Financier noisette",
+          "description": "Bords dorés, mie tendre au beurre noisette.",
+          "image_url": "https://media.liasse.tech/upload/v1796279472/tapavis_tenant_comptoir-du-quart/build_comptoir-du-quart_2b26540c-ea6b-493a-a54e-20a046168986.png",
+          "stock": 24,
+          "price4_cents": 1360,
+          "price6_cents": 2040,
+          "active": 1,
+          "archived": 0,
+          "version": 1,
+          "created_at": "2026-12-03T06:47:52.230Z",
+          "updated_at": "2026-12-03T06:47:52.230Z"
+        },
+        {
+          "id": 3,
+          "seed_key": "sable",
+          "name": "Sablé citron",
+          "description": "Grain fin et friable, zeste de citron dans la pâte.",
+          "image_url": "https://media.liasse.tech/upload/v1796279469/tapavis_tenant_comptoir-du-quart/build_comptoir-du-quart_1177cacd-8797-4ab4-9936-1d9b9e40b57a.png",
+          "stock": 18,
+          "price4_cents": 1180,
+          "price6_cents": 1770,
+          "active": 1,
+          "archived": 0,
+          "version": 1,
+          "created_at": "2026-12-03T06:47:52.238Z",
+          "updated_at": "2026-12-03T06:47:52.238Z"
+        }
+      ]
+    },
+    "orders": {
+      "columns": [
+        "id",
+        "request_key",
+        "fingerprint",
+        "receipt_key",
+        "user_id",
+        "lines",
+        "total_cents",
+        "box_count",
+        "piece_count",
+        "status",
+        "cancelled_at",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    }
+  }
+}

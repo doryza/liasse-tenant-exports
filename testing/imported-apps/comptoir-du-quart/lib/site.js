@@ -1,0 +1,27 @@
+const defaults={business_name:'Comptoir du Quart',tagline:'Pâtisserie sur précommande',hero_title:'Par quatre.',hero_second:'Ou par six.',hero_subtitle:'Une variété par boîte. Plusieurs boîtes dans un panier.',hero_caption:'Cannelé vanille — boîte de 6',assortment_title:'Les trois pâtisseries',footer_text:'Les quantités sont réservées à la confirmation.'};
+const words={shop:'La boutique',basket:'Panier',menu:'Menu',skip:'Aller au contenu',see:'Voir les pâtisseries',staff:'Accès personnel',notices:'Options de notification',enable:'Activer les notifications',mybons:'Mes bons',add:'Ajouter au panier',pieces:'pièces',piece:'pièce',box:'boîte',boxes:'boîtes',of:'de',available:'disponibles',available_one:'disponible',four:'4 pièces',six:'6 pièces',less:'Enlever une boîte',more:'Ajouter une boîte',choose:'Choisir un format',quantity:'Nombre de boîtes',cart_title:'Votre panier',continue:'Continuer la sélection',empty:'Votre panier ne contient aucune boîte.',no_products:'La sélection n’est pas encore disponible. Revenez voir les pâtisseries du comptoir.',confirm:'Confirmer la précommande',confirming:'Enregistrement en cours…',total:'Total de la précommande',remove:'Retirer',not_saved:'Confirmation à vérifier',retry:'La réponse du comptoir n’est pas arrivée. Réessayez sans modifier le panier : les pièces ne seront pas réservées deux fois.',short:'{name} : {wanted} pièces demandées au total, {stock} disponibles.',off:'Cette pâtisserie n’est plus proposée. Retirez cette ligne pour continuer.',price_changed:'Le prix de cette boîte a changé. Vérifiez le nouveau total avant de confirmer.',added:'Ajout au panier : {name}, {count}.',view_cart:'Voir le panier',no_more:'Les pièces disponibles sont déjà dans votre panier.',too_few:'Pas assez de pièces pour ce format.',per_box:'la boîte',back:'Retour à la boutique',receipt:'Précommande confirmée',cancelled_title:'Précommande annulée',returned:'Pièces remises en stock',ref:'Référence',not_found:'Bon introuvable',not_found_body:'Ce lien ne correspond à aucun bon. Retrouvez les bons enregistrés sur cet appareil.',device:'Bons de cet appareil',device_intro:'Les bons créés sans connexion restent accessibles depuis ce navigateur.',device_empty:'Aucun bon enregistré sur cet appareil.',account:'Bons de mon compte',account_intro:'Connectez-vous pour retrouver les précommandes passées avec votre compte.',login:'Se connecter',logout:'Se déconnecter',account_empty:'Aucune précommande associée à ce compte.',read:'Ouvrir le bon',earlier:'Précédents',later:'Suivants',history_error:'Impossible de charger vos bons. Rechargez la page pour réessayer.',access_intro:'Le registre et les stocks sont réservés au personnel autorisé du comptoir.',access_open:'Ouvrir l’accès sécurisé',access_help:'Utilisez votre accès de gestion du site. Aucun compte client ne donne accès au registre.',service_down:'Le comptoir est momentanément indisponible.',service_help:'Rechargez la page dans un instant. Aucun stock n’a été modifié par cette consultation.',refresh:'Recharger la page',local_error:'Le navigateur ne peut pas conserver le panier. Autorisez le stockage sur cet appareil, puis réessayez.',bad_cart:'Vérifiez les formats et les nombres de boîtes du panier.',no_script:'Activez JavaScript pour composer et confirmer votre panier.',receipt_help:'Gardez le lien de ce bon pour le consulter à nouveau.',login_unavailable:'L’accès au compte est momentanément indisponible. Vos bons sur cet appareil restent consultables.',selection:'Sélection',stock:'Stock',box_format:'Format de boîte',stock_changed:'Le panier entier a été refusé. Aucune pièce n’a été réservée. Corrigez les lignes signalées ci-dessous.',last_bon:'Dernier bon enregistré',removed:'Ligne retirée du panier.',changed:'Panier mis à jour.'};
+function configValues(config={}){
+  return Object.assign({},defaults,{business_name:config.businessName||config.displayName||defaults.business_name},Object.fromEntries(Object.entries({contact_email:config.contactEmail,contact_phone:config.contactPhone,business_address:config.businessAddress}).filter(([,v])=>typeof v==='string'&&v.trim())));
+}
+async function seedSettings(db,config){
+  const vals=configValues(config);
+  for(const [key,value] of Object.entries(vals)) await db.run('INSERT INTO admin_settings(key,value) VALUES($1,$2) ON CONFLICT(key) DO NOTHING',[key,value]);
+}
+async function readSettings(db){
+  return Object.fromEntries((await db.all('SELECT key,value FROM admin_settings')).map(r=>[r.key,r.value]));
+}
+function translated(settings){
+  const t=Object.assign({},words);
+  for(const key of Object.keys(t)){
+    const value=settings['text_'+key+'_fr']??settings['text_t:'+key+'_fr'];
+    if(typeof value==='string') t[key]=value;
+  }
+  return t;
+}
+function money(n){
+  return (Number(n)/100).toLocaleString('fr-CA',{minimumFractionDigits:2,maximumFractionDigits:2})+' $ CA';
+}
+function reference(id){return 'CDQ-'+String(id).padStart(6,'0');}
+function date(d){return new Intl.DateTimeFormat('fr-CA',{dateStyle:'long',timeStyle:'short',timeZone:'America/Toronto'}).format(new Date(d));}
+function cleanJSON(value){return JSON.stringify(value).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');}
+module.exports={defaults,words,configValues,seedSettings,readSettings,translated,money,reference,date,cleanJSON};
