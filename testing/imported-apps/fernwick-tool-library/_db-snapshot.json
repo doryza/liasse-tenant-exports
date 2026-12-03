@@ -1,0 +1,301 @@
+{
+  "exportedAt": "2026-12-03T07:01:58.878Z",
+  "tables": {
+    "admin_invites": {
+      "columns": [
+        "id",
+        "email",
+        "token",
+        "role",
+        "status",
+        "invited_by",
+        "expires_at",
+        "accepted_at",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_webauthn_credentials": {
+      "columns": [
+        "id",
+        "admin_user_id",
+        "credential_id",
+        "public_key",
+        "counter",
+        "device_name",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_users": {
+      "columns": [
+        "id",
+        "name",
+        "email",
+        "password_hash",
+        "display_name",
+        "role",
+        "active",
+        "activation_token",
+        "invited_by",
+        "invite_token",
+        "invite_expires_at",
+        "last_login_at",
+        "is_active",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_settings": {
+      "columns": [
+        "key",
+        "value",
+        "updated_at"
+      ],
+      "totalRows": 36,
+      "sampleRows": [
+        {
+          "key": "business_name",
+          "value": "Fernwick Tool Library",
+          "updated_at": "2026-12-03T07:01:44.388Z"
+        },
+        {
+          "key": "hero_title",
+          "value": "The tool rack.",
+          "updated_at": "2026-12-03T07:01:44.399Z"
+        },
+        {
+          "key": "tagline",
+          "value": "Community tool lending",
+          "updated_at": "2026-12-03T07:01:44.408Z"
+        },
+        {
+          "key": "hero_subtitle",
+          "value": "Select a tool to open its unit sheet.",
+          "updated_at": "2026-12-03T07:01:44.416Z"
+        },
+        {
+          "key": "guide_title",
+          "value": "At the lending desk.",
+          "updated_at": "2026-12-03T07:01:44.425Z"
+        },
+        {
+          "key": "guide_intro",
+          "value": "A short guide to reading the board and looking after a shared rack.",
+          "updated_at": "2026-12-03T07:01:44.433Z"
+        },
+        {
+          "key": "footer_text",
+          "value": "One number, one tool, one loan at a time.",
+          "updated_at": "2026-12-03T07:01:44.439Z"
+        },
+        {
+          "key": "staff_ids",
+          "value": "",
+          "updated_at": "2026-12-03T07:01:44.446Z"
+        },
+        {
+          "key": "_p_hero_image_url",
+          "value": "https://media.liasse.tech/upload/v1796280037/tapavis_tenant_fernwick-tool-library/build_fernwick-tool-library_fc602361-ea8e-4ecc-ab18-67d975df1fd1.png",
+          "updated_at": "2026-12-03T07:01:44.455Z"
+        },
+        {
+          "key": "_p_nav_logo_url",
+          "value": "https://media.liasse.tech/upload/v1796280037/tapavis_tenant_fernwick-tool-library/build_fernwick-tool-library_021ab6f6-0292-4731-8779-b960f19da01f.png",
+          "updated_at": "2026-12-03T07:01:44.465Z"
+        }
+      ]
+    },
+    "site_visits": {
+      "columns": [
+        "id",
+        "path",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "posts": {
+      "columns": [
+        "id",
+        "title",
+        "content",
+        "image_url",
+        "category",
+        "published",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 4,
+      "sampleRows": [
+        {
+          "id": 1,
+          "title": "Read the shapes",
+          "content": "A solid ivory tool is available. An empty outline means the unit is borrowed. Amber hatching marks a unit under maintenance. Each drawing opens the same unit sheet as its numbered row in the register.",
+          "image_url": "https://media.liasse.tech/upload/v1796280036/tapavis_tenant_fernwick-tool-library/build_fernwick-tool-library_de84a17f-54c8-490f-a1eb-4664ecfc074d.png",
+          "category": "At the rack",
+          "published": 1,
+          "created_at": "2026-12-03T07:01:44.496Z",
+          "updated_at": "2026-12-03T07:01:44.496Z"
+        },
+        {
+          "id": 2,
+          "title": "Start a loan",
+          "content": "Sign in, then select the demo desk with the rack code FERNWICK. Choose an available unit, enter a fictional borrower alias and pick a due date. Use an alias, not a name or contact detail. The board changes only after the checkout is saved.",
+          "image_url": "https://media.liasse.tech/upload/v1796280037/tapavis_tenant_fernwick-tool-library/build_fernwick-tool-library_c0b66b95-2495-4c81-a486-511b3fd77727.png",
+          "category": "Checking out",
+          "published": 1,
+          "created_at": "2026-12-03T07:01:44.496Z",
+          "updated_at": "2026-12-03T07:01:44.496Z"
+        },
+        {
+          "id": 3,
+          "title": "Give a loan more time",
+          "content": "Open a borrowed unit and choose a date later than both today and its current due date. A loan can be renewed once. Use Overdue only at the staff desk to find loans that need a return or a new date.",
+          "image_url": "https://media.liasse.tech/upload/v1796280038/tapavis_tenant_fernwick-tool-library/build_fernwick-tool-library_b9ffbb70-ac56-4d38-901e-4bf5be00bcc1.png",
+          "category": "Renewing",
+          "published": 1,
+          "created_at": "2026-12-03T07:01:44.496Z",
+          "updated_at": "2026-12-03T07:01:44.496Z"
+        },
+        {
+          "id": 4,
+          "title": "Close the loop",
+          "content": "Return the tool on its own unit sheet. That clears the alias and due date. If the unit needs attention, mark it under maintenance after its return. Put it back in service when it is ready to lend.",
+          "image_url": "https://media.liasse.tech/upload/v1796280038/tapavis_tenant_fernwick-tool-library/build_fernwick-tool-library_20e14d69-a7fd-467b-8b1e-bdad6ede35f0.png",
+          "category": "Returning",
+          "published": 1,
+          "created_at": "2026-12-03T07:01:44.496Z",
+          "updated_at": "2026-12-03T07:01:44.496Z"
+        }
+      ]
+    },
+    "tools": {
+      "columns": [
+        "id",
+        "unit_no",
+        "name",
+        "category",
+        "drawing",
+        "description",
+        "image_url",
+        "state",
+        "borrower_alias",
+        "due_date",
+        "renewed",
+        "demo_offset",
+        "revision",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 6,
+      "sampleRows": [
+        {
+          "id": 1,
+          "unit_no": 1,
+          "name": "Cordless drill",
+          "category": "Workshop",
+          "drawing": "drill",
+          "description": "A battery-powered drill with a keyless chuck. The battery belongs with this numbered unit.",
+          "image_url": null,
+          "state": "Available",
+          "borrower_alias": null,
+          "due_date": null,
+          "renewed": false,
+          "demo_offset": null,
+          "revision": 1,
+          "created_at": "2026-12-03T07:01:44.480Z",
+          "updated_at": "2026-12-03T07:01:44.480Z"
+        },
+        {
+          "id": 2,
+          "unit_no": 2,
+          "name": "Orbital sander",
+          "category": "Workshop",
+          "drawing": "sander",
+          "description": "A palm-grip sander with a round sanding pad and a removable dust box.",
+          "image_url": null,
+          "state": "Borrowed",
+          "borrower_alias": "Reed",
+          "due_date": null,
+          "renewed": false,
+          "demo_offset": -2,
+          "revision": 1,
+          "created_at": "2026-12-03T07:01:44.480Z",
+          "updated_at": "2026-12-03T07:01:44.480Z"
+        },
+        {
+          "id": 3,
+          "unit_no": 3,
+          "name": "Hand trowel",
+          "category": "Garden",
+          "drawing": "trowel",
+          "description": "A narrow planting trowel with a scooped steel blade and a hanging hole in the grip.",
+          "image_url": null,
+          "state": "Available",
+          "borrower_alias": null,
+          "due_date": null,
+          "renewed": false,
+          "demo_offset": null,
+          "revision": 1,
+          "created_at": "2026-12-03T07:01:44.480Z",
+          "updated_at": "2026-12-03T07:01:44.480Z"
+        },
+        {
+          "id": 4,
+          "unit_no": 4,
+          "name": "Bypass secateurs",
+          "category": "Garden",
+          "drawing": "secateurs",
+          "description": "A pair of curved bypass blades with a spring return and a closing catch.",
+          "image_url": null,
+          "state": "Maintenance",
+          "borrower_alias": null,
+          "due_date": null,
+          "renewed": false,
+          "demo_offset": null,
+          "revision": 1,
+          "created_at": "2026-12-03T07:01:44.480Z",
+          "updated_at": "2026-12-03T07:01:44.480Z"
+        },
+        {
+          "id": 5,
+          "unit_no": 5,
+          "name": "Tape measure",
+          "category": "Measuring",
+          "drawing": "tape",
+          "description": "A retractable tape in a compact case. Match the number on the case to the register.",
+          "image_url": null,
+          "state": "Borrowed",
+          "borrower_alias": "Moss",
+          "due_date": null,
+          "renewed": true,
+          "demo_offset": 5,
+          "revision": 1,
+          "created_at": "2026-12-03T07:01:44.480Z",
+          "updated_at": "2026-12-03T07:01:44.480Z"
+        },
+        {
+          "id": 6,
+          "unit_no": 6,
+          "name": "Spirit level",
+          "category": "Measuring",
+          "drawing": "level",
+          "description": "A straight box level with a centre bubble vial and two end caps.",
+          "image_url": null,
+          "state": "Available",
+          "borrower_alias": null,
+          "due_date": null,
+          "renewed": false,
+          "demo_offset": null,
+          "revision": 1,
+          "created_at": "2026-12-03T07:01:44.480Z",
+          "updated_at": "2026-12-03T07:01:44.480Z"
+        }
+      ]
+    }
+  }
+}

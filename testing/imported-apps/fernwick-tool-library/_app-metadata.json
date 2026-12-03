@@ -1,0 +1,132 @@
+{
+  "slug": "fernwick-tool-library",
+  "displayName": "Fernwick Tool Library",
+  "description": "Build a fictional tool library with six demo tools and three categories. A signed-in staff member checks a numbered tool out to an alias, records its due date, can renew it once, returns it, or marks it under maintenance. Prevent a second checkout of the same unit and checkout during maintenance. Guests see availability without borrower details. Provide an overdue filter and seeded available, borrowed and maintenance examples. No external services or notifications.",
+  "status": "active",
+  "generationVersion": 1,
+  "primaryColor": "#2858ef",
+  "iconUrl": "https://media.liasse.tech/upload/v1796281311/tapavis_tenant_fernwick-tool-library/icon_fernwick-tool-library_6d5f8b26-e7d8-4f17-83e7-20cde27d3ef4.png",
+  "enabledAuthMethods": [
+    "webauthn",
+    "sms",
+    "email"
+  ],
+  "notificationsEnabled": true,
+  "geolocationEnabled": true,
+  "customConfig": {
+    "language": "en",
+    "buildNotify": {
+      "sms": false,
+      "push": false,
+      "email": true,
+      "language": "en",
+      "smsNumber": null
+    },
+    "businessName": "Fernwick Tool Library",
+    "contactEmail": "fernwick-tool-library@example.invalid",
+    "contactPhone": null,
+    "siteImportId": null,
+    "homepageBrief": "Build a fictional tool library with six demo tools and three categories. A signed-in staff member checks a numbered tool out to an alias, records its due date, can renew it once, returns it, or marks it under maintenance. Prevent a second checkout of the same unit and checkout during maintenance. Guests see availability without borrower details. Provide an overdue filter and seeded available, borrowed and maintenance examples. No external services or notifications.",
+    "tenantJourney": "single-design",
+    "designManifest": {
+      "concept": "Cobalt Shadow Board",
+      "copyVoice": "Brief, neighborly lending-desk English; name the unit, its state and the change just saved.",
+      "elements": {
+        "blogSurfaced": false,
+        "pages": [
+          "Tool rack",
+          "Unit sheet",
+          "Desk guide",
+          "Owner overview",
+          "Numbered tools",
+          "Guide editor",
+          "Site settings"
+        ],
+        "userLogin": true
+      },
+      "heroThesis": "The six working silhouettes tell visitors which tools are ready before they read the register.",
+      "iconDirection": "An ivory cordless drill cut into a square cobalt field, with a cobalt trigger notch that stays legible at small sizes.",
+      "palette": {
+        "accents": [
+          "#DCEBCD",
+          "#DEE7FF",
+          "#F3C466",
+          "#A43C2A"
+        ],
+        "ground": "#F7F5ED",
+        "ink": "#202827",
+        "primary": "#2858EF"
+      },
+      "signatureMove": "Each numbered tool hangs in solid ivory when available, leaves its own contour when borrowed and takes an amber hatch during maintenance; the same profile follows it onto the unit sheet.",
+      "summary": "A cobalt hanging board and its ivory register describe the same physical rack, with each numbered profile opening its own unit sheet.",
+      "typography": "Local-first Barlow Condensed Bold for the 84px rack title, 36px section heading and stamped numbers; IBM Plex Sans with tabular figures for working copy, with system fallbacks."
+    },
+    "businessAddress": null,
+    "buildRequestedAt": "2026-12-03T06:21:59.251Z",
+    "designDirections": {
+      "directions": [
+        {
+          "concept": "Cobalt Shadow Board",
+          "palette": {
+            "ink": "#202827",
+            "ground": "#F7F5ED",
+            "accents": [
+              "#DCEBCD",
+              "#DEE7FF",
+              "#F3C466",
+              "#A43C2A"
+            ],
+            "primary": "#2858EF"
+          }
+        }
+      ],
+      "recommendedIndex": 0
+    },
+    "siteImportSnapshot": null,
+    "consultationPresentedAt": null
+  },
+  "promptHistory": [
+    {
+      "prompt": "Build a fictional tool library with six demo tools and three categories. A signed-in staff member checks a numbered tool out to an alias, records its due date, can renew it once, returns it, or marks it under maintenance. Prevent a second checkout of the same unit and checkout during maintenance. Guests see availability without borrower details. Provide an overdue filter and seeded available, borrowed and maintenance examples. No external services or notifications.",
+      "timestamp": "2026-12-03T07:01:52.849Z",
+      "changeNotes": "Built the six-unit shadow board, filterable register, staff circulation sheets, desk guide and owner console. FERNWICK selects the demo desk after platform sign-in rather than acting as a public password; inventory is shared in tenant storage so competing checkouts cannot both succeed. Circulation sends no reminders or other messages. The typography uses locally installed Barlow Condensed and IBM Plex Sans with system fallbacks, not bundled font binaries.\n\nOwners can filter the tool list by availability or overdue status, search by borrower alias, and see due dates before opening a circulation record. Overdue status uses the same rack calendar as the staff desk. Borrowed tools no longer offer removal. Saved board and logo images are preserved when seeding runs again.\n\nThe rack now labels each tool independently of register filters, lets the headline wrap naturally, and keeps the opening hint visible on phones. Circulation receipts identify the saved unit and show the due date when applicable; demo desk entry prefills FERNWICK but still requires confirmation. Unit sheets return focus to the originating board or register link, or to the first filter if the row disappears, and owner circulation closes stale forms while preserving input for correctable errors. The owner overview no longer shows subscriber counts; the platform notification setting was not changed and should remain off at handoff.",
+      "generationId": 10742,
+      "filesModified": [
+        "lib/admin.js",
+        "lib/rack.js",
+        "lib/site.js",
+        "manifest.json",
+        "public/board.svg",
+        "public/css/admin-styles.css",
+        "public/css/styles.css",
+        "public/js/admin.js",
+        "public/js/app.js",
+        "public/js/rack.js",
+        "public/mark.svg",
+        "routes.js",
+        "schema.sql",
+        "seed.js",
+        "site.contract.json",
+        "views/admin-posts.ejs",
+        "views/admin-settings.ejs",
+        "views/admin-tools.ejs",
+        "views/admin.ejs",
+        "views/error.ejs",
+        "views/guide.ejs",
+        "views/index.ejs",
+        "views/partials/admin-shell.ejs",
+        "views/partials/admin-sidebar.ejs",
+        "views/partials/footer.ejs",
+        "views/partials/header.ejs",
+        "views/partials/inventory.ejs",
+        "views/partials/symbols.ejs",
+        "views/partials/unit-sheet.ejs",
+        "views/unit.ejs"
+      ]
+    }
+  ],
+  "apiVariables": [],
+  "createdAt": "2026-12-03T06:21:59.254Z",
+  "updatedAt": "2026-12-03T07:01:58.606Z",
+  "exportedAt": "2026-12-03T07:01:58.861Z"
+}
