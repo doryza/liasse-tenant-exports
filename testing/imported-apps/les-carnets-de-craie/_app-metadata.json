@@ -1,0 +1,136 @@
+{
+  "slug": "les-carnets-de-craie",
+  "displayName": "Les Carnets de Craie",
+  "description": "Les Carnets de Craie est une revue locale fictive de patrimoine et d’illustration en français. Créer une page de lecture, une archive avec recherche par titre ou sujet, et quatre articles de départ. Un rédacteur connecté crée et prévisualise un brouillon, puis le publie ou le retire. Les brouillons sont réservés à la rédaction. La recherche publique et la page de l’article reflètent l’état de publication après rechargement.",
+  "status": "active",
+  "generationVersion": 1,
+  "primaryColor": "#2858ef",
+  "iconUrl": "https://media.liasse.tech/upload/v1796275248/tapavis_tenant_les-carnets-de-craie/icon_les-carnets-de-craie_5621ac52-3b13-4968-9892-18b8567297b4.png",
+  "enabledAuthMethods": [
+    "webauthn",
+    "sms",
+    "email"
+  ],
+  "notificationsEnabled": true,
+  "geolocationEnabled": true,
+  "customConfig": {
+    "language": "fr",
+    "buildNotify": {
+      "sms": false,
+      "push": false,
+      "email": true,
+      "language": "fr",
+      "smsNumber": null
+    },
+    "businessName": "Les Carnets de Craie",
+    "contactEmail": "les-carnets-de-craie@example.invalid",
+    "contactPhone": null,
+    "siteImportId": null,
+    "homepageBrief": "Les Carnets de Craie est une revue locale fictive de patrimoine et d’illustration en français. Créer une page de lecture, une archive avec recherche par titre ou sujet, et quatre articles de départ. Un rédacteur connecté crée et prévisualise un brouillon, puis le publie ou le retire. Les brouillons sont réservés à la rédaction. La recherche publique et la page de l’article reflètent l’état de publication après rechargement.",
+    "tenantJourney": "single-design",
+    "designManifest": {
+      "concept": "Le détail témoin",
+      "copyVoice": "Français d’observation, attentif aux gestes et aux matières ; verbes directs dans la rédaction.",
+      "elements": {
+        "blogSurfaced": true,
+        "pages": [
+          "Lecture",
+          "Archives",
+          "Article",
+          "Entrée de la rédaction",
+          "Registre de rédaction",
+          "Brouillon",
+          "Aperçu privé",
+          "Administration",
+          "Atelier des planches"
+        ],
+        "userLogin": true
+      },
+      "heroThesis": "Le dernier récit publié ouvre la revue : dans la première livraison, une arête polie au ras de l’eau explique pourquoi il faut regarder la quatrième marche.",
+      "iconDirection": "Sur un carré ivoire, trois marches de profil descendent en un seul trait bleu jusqu’à deux rides d’eau, sans lettre ni texture.",
+      "palette": {
+        "accents": [
+          "#AE6248",
+          "#84917A",
+          "#D6D0C1"
+        ],
+        "ground": "#F7F4EA",
+        "ink": "#292A25",
+        "primary": "#2858EF"
+      },
+      "signatureMove": "Un carré outremer prélève une portion précise de la planche : le sommaire et les archives agrandissent cette même portion, sans redessiner le détail.",
+      "summary": "Une revue sur papier ivoire relie chaque récit de Belrive-sur-Orme à un détail matériel, isolé dans le dessin puis agrandi dans le sommaire.",
+      "typography": "Newsreader pour la manchette de 34 px, les titres de lecture jusqu’à 72 px, les légendes italiques et le récit à 22/34 px ; IBM Plex Sans pour les chapeaux, les commandes et les cotes tabulaires."
+    },
+    "businessAddress": null,
+    "buildRequestedAt": "2026-12-03T04:38:14.252Z",
+    "designDirections": {
+      "directions": [
+        {
+          "concept": "Le détail témoin",
+          "palette": {
+            "ink": "#292A25",
+            "ground": "#F7F4EA",
+            "accents": [
+              "#AE6248",
+              "#84917A",
+              "#D6D0C1"
+            ],
+            "primary": "#2858EF"
+          }
+        }
+      ],
+      "recommendedIndex": 0
+    },
+    "siteImportSnapshot": null,
+    "consultationPresentedAt": null
+  },
+  "promptHistory": [
+    {
+      "prompt": "Les Carnets de Craie est une revue locale fictive de patrimoine et d’illustration en français. Créer une page de lecture, une archive avec recherche par titre ou sujet, et quatre articles de départ. Un rédacteur connecté crée et prévisualise un brouillon, puis le publie ou le retire. Les brouillons sont réservés à la rédaction. La recherche publique et la page de l’article reflètent l’état de publication après rechargement.",
+      "timestamp": "2026-12-03T05:20:49.384Z",
+      "changeNotes": "Built the French illustrated review around four complete stories from fictional Belrive-sur-Orme. The reading page, searchable archives and article URLs all use the stored publication state; the editorial register supports private drafts, previews, publication and withdrawal. Editorial access uses the platform’s passwordless sign-in and an owner-managed list of authorized accounts rather than a separate password form.\n\nLe propriétaire peut choisir une planche par son nom lors de la création ou de la modification d’un article, puis ouvrir son aperçu privé ou sa page publiée depuis la liste. La réinitialisation des données de départ ne remplace plus le dessin du lavoir choisi par la rédaction.\n\nLes vignettes du sommaire et des archives nomment désormais le détail prélevé sans modifier son cadrage ; sur tablette, elles passent au-dessus du texte dans les trois colonnes du sommaire. Sur téléphone, le chapeau, la date et le lien de lecture précèdent la planche, et le lien « Retour aux archives » conserve la recherche et la page lorsque le lecteur vient des archives. En rédaction, le bandeau de publication reste visible au défilement à partir de 480 px de hauteur, et le dialogue de retrait affiche le titre du récit sélectionné.",
+      "generationId": 10728,
+      "filesModified": [
+        "lib/carnets.js",
+        "lib/modules.js",
+        "lib/settings.js",
+        "lib/text.js",
+        "manifest.json",
+        "public/css/admin-styles.css",
+        "public/css/styles.css",
+        "public/icon.svg",
+        "public/js/admin.js",
+        "public/js/app.js",
+        "public/js/redaction.js",
+        "routes.js",
+        "schema.sql",
+        "seed.js",
+        "site.contract.json",
+        "views/admin-planches.ejs",
+        "views/admin-posts.ejs",
+        "views/admin-settings.ejs",
+        "views/admin.ejs",
+        "views/archives.ejs",
+        "views/article.ejs",
+        "views/brouillon.ejs",
+        "views/entree.ejs",
+        "views/index.ejs",
+        "views/indisponible.ejs",
+        "views/partials/admin-shell.ejs",
+        "views/partials/admin-sidebar.ejs",
+        "views/partials/art.ejs",
+        "views/partials/cote.ejs",
+        "views/partials/footer.ejs",
+        "views/partials/header.ejs",
+        "views/partials/plate.ejs",
+        "views/partials/sample.ejs",
+        "views/registre.ejs"
+      ]
+    }
+  ],
+  "apiVariables": [],
+  "createdAt": "2026-12-03T04:38:14.256Z",
+  "updatedAt": "2026-12-03T05:20:52.002Z",
+  "exportedAt": "2026-12-03T05:20:52.511Z"
+}

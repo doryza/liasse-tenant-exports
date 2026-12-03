@@ -1,0 +1,321 @@
+{
+  "exportedAt": "2026-12-03T05:20:52.525Z",
+  "tables": {
+    "admin_users": {
+      "columns": [
+        "id",
+        "name",
+        "email",
+        "password_hash",
+        "display_name",
+        "role",
+        "active",
+        "activation_token",
+        "invited_by",
+        "invite_token",
+        "invite_expires_at",
+        "last_login_at",
+        "is_active",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_invites": {
+      "columns": [
+        "id",
+        "email",
+        "token",
+        "role",
+        "status",
+        "invited_by",
+        "expires_at",
+        "accepted_at",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_webauthn_credentials": {
+      "columns": [
+        "id",
+        "admin_user_id",
+        "credential_id",
+        "public_key",
+        "counter",
+        "device_name",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_settings": {
+      "columns": [
+        "key",
+        "value",
+        "updated_at"
+      ],
+      "totalRows": 26,
+      "sampleRows": [
+        {
+          "key": "_p_hero_image_url",
+          "value": "https://media.liasse.tech/upload/v1796273725/tapavis_tenant_les-carnets-de-craie/build_les-carnets-de-craie_35dab264-1e18-44d9-ac0e-9140b49c8839.png",
+          "updated_at": "2026-12-03T05:19:41.441Z"
+        },
+        {
+          "key": "seed_carnets_v1",
+          "value": "acheve",
+          "updated_at": "2026-12-03T05:19:41.547Z"
+        },
+        {
+          "key": "_seed_version",
+          "value": "8572cbff979d",
+          "updated_at": "2026-12-03T05:19:41.628Z"
+        },
+        {
+          "key": "_seeded_at",
+          "value": "2026-12-03 05:19:41.636579+00",
+          "updated_at": "2026-12-03T05:19:41.636Z"
+        },
+        {
+          "key": "_p_seo_title_fr",
+          "value": "Les Carnets de Craie — Revue illustrée de Belrive-sur-Orme",
+          "updated_at": "2026-12-03T05:20:41.587Z"
+        },
+        {
+          "key": "_p_seo_source_title_fr",
+          "value": "ai",
+          "updated_at": "2026-12-03T05:20:41.597Z"
+        },
+        {
+          "key": "_p_seo_description_fr",
+          "value": "Une revue locale fictive consacrée au patrimoine de Belrive-sur-Orme. Lisez les récits illustrés et parcourez les archives par titre ou sujet.",
+          "updated_at": "2026-12-03T05:20:41.614Z"
+        },
+        {
+          "key": "_p_seo_source_description_fr",
+          "value": "ai",
+          "updated_at": "2026-12-03T05:20:41.622Z"
+        },
+        {
+          "key": "_p_seo_keywords_fr",
+          "value": "Les Carnets de Craie, Belrive-sur-Orme, patrimoine local, illustration, revue fictive",
+          "updated_at": "2026-12-03T05:20:41.639Z"
+        },
+        {
+          "key": "_p_seo_source_keywords_fr",
+          "value": "ai",
+          "updated_at": "2026-12-03T05:20:41.647Z"
+        }
+      ]
+    },
+    "site_visits": {
+      "columns": [
+        "id",
+        "path",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "planches": {
+      "columns": [
+        "id",
+        "name",
+        "image_url",
+        "caption",
+        "alt_text",
+        "detail",
+        "crop_x",
+        "crop_y",
+        "crop_size",
+        "setting_key",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 5,
+      "sampleRows": [
+        {
+          "id": 1,
+          "name": "Le poirier du clos",
+          "image_url": "https://media.liasse.tech/upload/v1796273727/tapavis_tenant_les-carnets-de-craie/build_les-carnets-de-craie_7504a4fa-711a-416d-b71d-3357ed9dd255.png",
+          "caption": "Poirier palissé du clos, côté chemin.",
+          "alt_text": "Sur un mur de pierre clair, les bras du poirier suivent des fils tendus. Un lien d’osier retient la branche basse.",
+          "detail": "Lien d’osier",
+          "crop_x": 39,
+          "crop_y": 52,
+          "crop_size": 15,
+          "setting_key": null,
+          "created_at": "2026-12-03T05:19:41.459Z",
+          "updated_at": "2026-12-03T05:19:41.459Z"
+        },
+        {
+          "id": 2,
+          "name": "Le cadran de la mairie",
+          "image_url": "https://media.liasse.tech/upload/v1796273725/tapavis_tenant_les-carnets-de-craie/build_les-carnets-de-craie_e1698d02-df88-4c04-9ebb-4e020e7904fc.png",
+          "caption": "Cadran peint sur la façade de la mairie.",
+          "alt_text": "Une tige oblique projette une ombre fine sur un cadran ocre. À droite, un chiffre laisse apparaître la chaux.",
+          "detail": "Ombre sur la chaux",
+          "crop_x": 56,
+          "crop_y": 46,
+          "crop_size": 15,
+          "setting_key": null,
+          "created_at": "2026-12-03T05:19:41.475Z",
+          "updated_at": "2026-12-03T05:19:41.475Z"
+        },
+        {
+          "id": 3,
+          "name": "Le brochet suspendu",
+          "image_url": "https://media.liasse.tech/upload/v1796273725/tapavis_tenant_les-carnets-de-craie/build_les-carnets-de-craie_6a7bae48-9e03-4f82-a495-69cfdb716eea.png",
+          "caption": "Enseigne découpée de la rue Haute.",
+          "alt_text": "Un brochet en tôle pend à une potence de fer. Une seule écaille couleur d’or subsiste au milieu du flanc.",
+          "detail": "Écaille dorée",
+          "crop_x": 47,
+          "crop_y": 42,
+          "crop_size": 15,
+          "setting_key": null,
+          "created_at": "2026-12-03T05:19:41.484Z",
+          "updated_at": "2026-12-03T05:19:41.484Z"
+        },
+        {
+          "id": 4,
+          "name": "Le lavoir aux basses eaux",
+          "image_url": "https://media.liasse.tech/upload/v1796273725/tapavis_tenant_les-carnets-de-craie/build_les-carnets-de-craie_35dab264-1e18-44d9-ac0e-9140b49c8839.png",
+          "caption": "Le lavoir, depuis la rive basse.",
+          "alt_text": "Sous un toit de tuiles, des marches de pierre descendent dans l’Orme. Le nez de la dernière marche affleure entre les rides de l’eau.",
+          "detail": "Nez de marche",
+          "crop_x": 58,
+          "crop_y": 66,
+          "crop_size": 15,
+          "setting_key": "_p_hero_image_url",
+          "created_at": "2026-12-03T05:19:41.493Z",
+          "updated_at": "2026-12-03T05:19:41.493Z"
+        },
+        {
+          "id": 5,
+          "name": "La clef du jardin",
+          "image_url": "https://media.liasse.tech/upload/v1796273725/tapavis_tenant_les-carnets-de-craie/build_les-carnets-de-craie_932472b6-cd72-45cf-ab91-bc063296e877.png",
+          "caption": "Clef de fer posée sur un seuil de pierre.",
+          "alt_text": "Une longue clef forgée repose à plat. Une encoche brillante interrompt le bord sombre de son panneton.",
+          "detail": "Encoche du panneton",
+          "crop_x": 59,
+          "crop_y": 46,
+          "crop_size": 16,
+          "setting_key": null,
+          "created_at": "2026-12-03T05:19:41.501Z",
+          "updated_at": "2026-12-03T05:19:41.501Z"
+        }
+      ]
+    },
+    "posts": {
+      "columns": [
+        "id",
+        "title",
+        "slug",
+        "category",
+        "intro",
+        "content",
+        "image_url",
+        "plate_id",
+        "caption",
+        "alt_text",
+        "detail",
+        "crop_x",
+        "crop_y",
+        "crop_size",
+        "published",
+        "published_at",
+        "revision",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 4,
+      "sampleRows": [
+        {
+          "id": 1,
+          "title": "La poire contre le mur",
+          "slug": "la-poire-contre-le-mur",
+          "category": "Jardins, fruitiers",
+          "intro": "Au clos, le poirier tient au mur par quelques boucles d’osier. Une poire pousse du mauvais côté du fil.",
+          "content": "Le lien a la couleur du miel là où la pluie ne le touche pas. Deux tours autour de la branche, un tour autour du fil, puis les bouts rentrés vers le mur : de face, on ne voit presque rien. Il faut regarder le poirier de biais pour comprendre ce qui le tient. Dans le dessin, la petite boucle claire est celle du bras le plus bas.\n\nLe clos commence derrière le dernier jardin de Belrive-sur-Orme. Son mur ne monte pas beaucoup plus haut qu’un homme. Le matin, le dessus prend le jour bien avant le chemin ; à midi, la pierre rend assez de chaleur pour qu’on y pose volontiers le dos de la main. Le poirier a été conduit tout le long de cette surface. Ses branches ne sortent pas du mur comme les rayons d’une roue. Elles tournent, hésitent, reprennent une ligne horizontale à la hauteur du fil suivant.\n\nPrès du portail, une branche a grossi autour de son attache. L’osier a cédé avant le bois. Un morceau de la boucle reste pris sous une écaille d’écorce, tandis qu’un lien plus récent passe un doigt plus loin. Quelqu’un est donc revenu ici avec une poignée de brins souples. On ne sait ni quand, ni combien de branches ont eu droit au même soin. Le dessin laisse les autres liens dans l’ombre plutôt que de les inventer.\n\nIl reste une petite poire entre le fil et la pierre. On pourrait la dégager en avançant la main, mais il faudrait soulever le rameau. Vue du chemin, elle paraît plate. Depuis le portail, on aperçoit au contraire un espace de lumière entre son ventre et le mur. C’est dans cette étroite bande claire que le fruit continue de prendre sa place.",
+          "image_url": null,
+          "plate_id": 1,
+          "caption": "Poirier palissé du clos, côté chemin.",
+          "alt_text": "Sur un mur de pierre clair, les bras du poirier suivent des fils tendus. Un lien d’osier retient la branche basse.",
+          "detail": "Lien d’osier",
+          "crop_x": 39,
+          "crop_y": 52,
+          "crop_size": 15,
+          "published": 1,
+          "published_at": "2025-05-10T00:00:00.000Z",
+          "revision": 1,
+          "created_at": "2025-05-10T00:00:00.000Z",
+          "updated_at": "2025-05-10T00:00:00.000Z"
+        },
+        {
+          "id": 2,
+          "title": "À l’aplomb du cadran",
+          "slug": "a-l-aplomb-du-cadran",
+          "category": "Mesure, façades",
+          "intro": "Sur la mairie, l’ombre d’une tige traverse un chiffre peint. La chaux garde le reste de l’heure.",
+          "content": "La pointe de l’ombre est bien plus nette que celle du fer. Sur le mur de la mairie, la tige se termine par un bout un peu rond, rongé de rouille. Son ombre, elle, va jusqu’au milieu d’un chiffre et s’y perd dans un éclat de peinture. C’est ce petit passage du gris au brun que le carré retient. Dessiner le cadran en entier aurait été plus simple que de décider où finit ce trait.\n\nDepuis le banc de la place, à Belrive-sur-Orme, on voit une grande surface claire entre deux fenêtres. Le passant qui cherche l’heure lève la tête vers la cloche ; celui qui attend quelqu’un sur le banc finit par remarquer le fer. Il a fallu laisser libre ce morceau de façade. Une descente d’eau fait un coude pour le contourner, et le volet voisin, ouvert tout grand, s’arrête juste avant le premier rayon peint.\n\nNous sommes restés le temps de tailler deux crayons. Au premier, l’ombre touchait le bord du chiffre. Au second, une étroite ligne de chaux blanche les séparait déjà. Sur la planche, on garde le premier état. Ajouter le second aurait donné deux tiges à la mairie. Le dessin ne dit donc pas une heure exacte : il conserve un intervalle assez court pour que la main n’ait pas eu le temps de revenir sur son trait.\n\nLe soir, quand la place passe dans l’ombre des maisons, le cadran ne donne plus rien à lire. La tige reste pourtant très visible, sombre sur l’enduit pâle. On distingue alors une légère coulure au-dessous de son scellement. Elle descend tout droit, sans suivre aucun rayon. C’est elle, à la fin de la journée, qui indique le mieux l’aplomb du mur.",
+          "image_url": null,
+          "plate_id": 2,
+          "caption": "Cadran peint sur la façade de la mairie.",
+          "alt_text": "Une tige oblique projette une ombre fine sur un cadran ocre. À droite, un chiffre laisse apparaître la chaux.",
+          "detail": "Ombre sur la chaux",
+          "crop_x": 56,
+          "crop_y": 46,
+          "crop_size": 15,
+          "published": 1,
+          "published_at": "2025-05-24T00:00:00.000Z",
+          "revision": 1,
+          "created_at": "2025-05-24T00:00:00.000Z",
+          "updated_at": "2025-05-24T00:00:00.000Z"
+        },
+        {
+          "id": 3,
+          "title": "Le brochet de la rue Haute",
+          "slug": "le-brochet-de-la-rue-haute",
+          "category": "Enseignes, métal",
+          "intro": "Du brochet en tôle, il reste une écaille dorée. Elle accroche le jour avant toute la rue.",
+          "content": "L’écaille ne dépasse pas l’ongle du petit doigt. Elle n’est pas rapportée sur la tôle : c’est la peinture des alentours qui est partie, en laissant ce morceau jaune à sa place. Quand le poisson pivote un peu, la lumière glisse dessus. On croit une seconde que l’enseigne entière porte encore ses couleurs. Puis le brochet revient contre le mur et redevient une silhouette brune.\n\nLa rue Haute, à Belrive-sur-Orme, monte juste assez pour cacher la devanture quand on arrive de la rivière. Avant de voir la porte, on aperçoit donc le poisson. La potence le tient à distance des volets. Deux anneaux le suspendent par le dos, l’un près de la tête, l’autre au commencement de la queue. Les jours sans vent, il pend légèrement de travers : l’anneau de devant s’est allongé et sa lumière ovale mange un peu le profil de la bête.\n\nDu trottoir opposé, on peut suivre le travail de la cisaille. Le ventre dessine une seule courbe douce ; la nageoire, elle, est faite de petites coupes franches qui ne se rejoignent pas tout à fait. Nous avons gardé ces à-coups dans le trait. Une ligne régulière aurait donné un poisson plus élégant, mais elle aurait effacé la main qui a tourné la feuille de métal autour de l’outil.\n\nLa boutique en dessous a changé de vitrine. Le brochet n’explique plus ce que l’on vend derrière la vitre, et personne ne se fie à lui pour choisir une porte. Pourtant, pour donner rendez-vous dans la rue, il suffit encore de dire « sous le poisson ». Depuis le bas de la pente, on vérifie l’endroit à ce petit éclat jaune, avant même de reconnaître la tête ou la queue.",
+          "image_url": null,
+          "plate_id": 3,
+          "caption": "Enseigne découpée de la rue Haute.",
+          "alt_text": "Un brochet en tôle pend à une potence de fer. Une seule écaille couleur d’or subsiste au milieu du flanc.",
+          "detail": "Écaille dorée",
+          "crop_x": 47,
+          "crop_y": 42,
+          "crop_size": 15,
+          "published": 1,
+          "published_at": "2025-06-07T00:00:00.000Z",
+          "revision": 1,
+          "created_at": "2025-06-07T00:00:00.000Z",
+          "updated_at": "2025-06-07T00:00:00.000Z"
+        },
+        {
+          "id": 4,
+          "title": "La quatrième marche",
+          "slug": "la-quatrieme-marche",
+          "category": "Eau, pierre",
+          "intro": "On descend trois marches jusqu’au lavoir. La quatrième ne paraît qu’aux basses eaux.",
+          "content": "Sur le bord de la marche, le crayon accroche, puis glisse. La pierre est grenue sur le dessus et presque lisse à l’endroit où elle bascule dans l’eau. Cette bande polie n’est pas large : deux doigts posés à plat la couvriraient. Depuis la rive d’en face, on la prendrait pour un reflet. Il faut descendre sous le toit du lavoir et se mettre de côté pour voir qu’elle appartient bien à la pierre.\n\nÀ Belrive-sur-Orme, le chemin du lavoir tourne derrière un saule. Les tuiles apparaissent d’abord, puis le dessous noir de la charpente et enfin les marches, qui semblent s’arrêter à la troisième. Quand la rivière baisse, une assise de plus se découvre. Elle ne prolonge pas exactement les autres. Son nez avance davantage du côté du courant, comme si la volée d’escalier avait fait un petit pas de travers avant d’entrer dans l’Orme.\n\nC’est là que l’on pouvait se rapprocher de l’eau sans déplacer tout son panier. Une planche de lavage prenait appui sur le bord ; plus haut, sous l’abri, la pierre restait sèche. Il ne subsiste ni planche ni panier. On ne peut pas distribuer avec certitude les traces entre les semelles, le bois mouillé et le sable que la rivière pousse contre l’arête. Sur le dessin, le carré désigne une usure, non la main qui l’aurait faite.\n\nCe matin, un peu d’eau s’attarde dans le creux de la dernière marche. Une feuille de saule en marque le fond. On la voit très nettement tant que l’air ne bouge pas ; dès qu’une ride entre sous le toit, la feuille disparaît et la bande claire revient. En remontant vers le chemin, nous avons compté de nouveau. Depuis le haut, il n’y avait déjà plus que trois marches.",
+          "image_url": null,
+          "plate_id": 4,
+          "caption": "Le lavoir, depuis la rive basse.",
+          "alt_text": "Sous un toit de tuiles, des marches de pierre descendent dans l’Orme. Le nez de la dernière marche affleure entre les rides de l’eau.",
+          "detail": "Nez de marche",
+          "crop_x": 58,
+          "crop_y": 66,
+          "crop_size": 15,
+          "published": 1,
+          "published_at": "2025-06-21T00:00:00.000Z",
+          "revision": 1,
+          "created_at": "2025-06-21T00:00:00.000Z",
+          "updated_at": "2025-06-21T00:00:00.000Z"
+        }
+      ]
+    }
+  }
+}

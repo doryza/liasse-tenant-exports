@@ -1,0 +1,1 @@
+<% if(p.art){ const s=Number(p.crop_size)||16; %><div class="sample" aria-hidden="true"><div class="sample-plane" style="width:<%= 10000/s %>%;left:<%= -100*Number(p.crop_x)/s %>%;top:<%= -100*Number(p.crop_y)/(s*1.5) %>%"><%- include('art',{p,decorative:true}) %></div></div><% } %>
