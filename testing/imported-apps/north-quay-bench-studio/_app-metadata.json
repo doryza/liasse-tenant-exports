@@ -1,0 +1,138 @@
+{
+  "slug": "north-quay-bench-studio",
+  "displayName": "North Quay Bench Studio",
+  "description": "Build an English booking desk for a fictional shared craft studio called North Quay Bench Studio. Show two benches, Alder and Birch, side by side on desktop and usable on mobile. Each day offers rolling upcoming half-hour slots between 10 am and 4 pm in Toronto time, refreshed relative to today. A visitor can reserve 30 or 60 minutes at either bench with a made-up group alias. A 60-minute booking blocks both half-hours at that bench and leaves the other bench free. If two people request overlapping times, only one can succeed. Give the visitor a private confirmation reference. The public schedule only shows availability, never aliases or references. The signed-in staff desk lists reservations and can cancel one to free its times. No accounts for visitors, external calendars, messages or payments.",
+  "status": "active",
+  "generationVersion": 1,
+  "primaryColor": "#2858ef",
+  "iconUrl": "https://media.liasse.tech/upload/v1796334973/tapavis_tenant_north-quay-bench-studio/icon_north-quay-bench-studio_35926b24-0699-4980-a981-d98c3e22cf66.png",
+  "enabledAuthMethods": [
+    "webauthn",
+    "sms",
+    "email"
+  ],
+  "notificationsEnabled": true,
+  "geolocationEnabled": true,
+  "customConfig": {
+    "language": "en",
+    "buildNotify": {
+      "sms": false,
+      "push": false,
+      "email": true,
+      "language": "en",
+      "smsNumber": null
+    },
+    "businessName": "North Quay Bench Studio",
+    "contactEmail": "north-quay-bench-studio@example.invalid",
+    "contactPhone": null,
+    "siteImportId": null,
+    "homepageBrief": "Build an English booking desk for a fictional shared craft studio called North Quay Bench Studio. Show two benches, Alder and Birch, side by side on desktop and usable on mobile. Each day offers rolling upcoming half-hour slots between 10 am and 4 pm in Toronto time, refreshed relative to today. A visitor can reserve 30 or 60 minutes at either bench with a made-up group alias. A 60-minute booking blocks both half-hours at that bench and leaves the other bench free. If two people request overlapping times, only one can succeed. Give the visitor a private confirmation reference. The public schedule only shows availability, never aliases or references. The signed-in staff desk lists reservations and can cancel one to free its times. No accounts for visitors, external calendars, messages or payments.",
+    "tenantJourney": "single-design",
+    "designManifest": {
+      "concept": "Twin Bench Gauge",
+      "copyVoice": "Plain workshop-door English: name the bench, give the exact interval, say what happens next.",
+      "elements": {
+        "blogSurfaced": false,
+        "pages": [
+          "Public timetable",
+          "Reserve a bench",
+          "Private confirmation",
+          "Desk guide",
+          "Staff sign-in",
+          "Staff desk",
+          "Cancel reservation",
+          "Studio administration"
+        ],
+        "userLogin": false
+      },
+      "heroThesis": "“Two benches, one clock.” sits beside a paired bench drawing and the daily hours, immediately above the working timetable.",
+      "iconDirection": "Two ivory bench-top bars with short square legs and one gauge tick sit on a cobalt square, readable as a single small silhouette.",
+      "palette": {
+        "accents": [
+          "#D1CCBE",
+          "#EAE6DA",
+          "#FFFFFF"
+        ],
+        "ground": "#F7F5ED",
+        "ink": "#232722",
+        "primary": "#2858EF"
+      },
+      "signatureMove": "A square-ended cobalt bracket measures one or two contiguous half-hours inside the selected lane, labelled with the full interval without moving the other bench.",
+      "summary": "A ruled workshop sheet lets visitors read both benches against one Toronto clock, with cobalt reserved for choices and measuring marks.",
+      "typography": "Fraunces Medium for the masthead, 64px desktop and 40px mobile thesis, and bench names; IBM Plex Sans with tabular numerals for times, references and controls."
+    },
+    "businessAddress": null,
+    "buildRequestedAt": "2026-12-03T19:54:03.028Z",
+    "designDirections": {
+      "directions": [
+        {
+          "concept": "Twin Bench Gauge",
+          "palette": {
+            "ink": "#232722",
+            "ground": "#F7F5ED",
+            "accents": [
+              "#D1CCBE",
+              "#EAE6DA",
+              "#FFFFFF"
+            ],
+            "primary": "#2858EF"
+          }
+        }
+      ],
+      "recommendedIndex": 0
+    },
+    "siteImportSnapshot": null,
+    "consultationPresentedAt": null
+  },
+  "promptHistory": [
+    {
+      "prompt": "Build an English booking desk for a fictional shared craft studio called North Quay Bench Studio. Show two benches, Alder and Birch, side by side on desktop and usable on mobile. Each day offers rolling upcoming half-hour slots between 10 am and 4 pm in Toronto time, refreshed relative to today. A visitor can reserve 30 or 60 minutes at either bench with a made-up group alias. A 60-minute booking blocks both half-hours at that bench and leaves the other bench free. If two people request overlapping times, only one can succeed. Give the visitor a private confirmation reference. The public schedule only shows availability, never aliases or references. The signed-in staff desk lists reservations and can cancel one to free its times. No accounts for visitors, external calendars, messages or payments.",
+      "timestamp": "2026-12-03T21:56:14.972Z",
+      "changeNotes": "I built an anonymous booking desk with a seven-day Toronto timetable, private confirmation slips, and a staff ledger. Database constraints claim both halves of an hour together, so an overlapping request cannot leave a partial reservation. Staff access uses the tenant’s existing administrator sign-in; visitors never need an account.\n\nThe reservation editor now shows which starts fit the selected bench, date and duration, without counting the reservation being edited against itself. The database remains authoritative for competing bookings. In routes.js, staff cancellation checked the displayed revision but admin deletion used only the ID; the admin confirmation now submits its revision and rejects stale cancellations. Staff redirects now resolve from the tenant root, and module discovery returns the expected array. Private reads and cancellations remain administrator-only, including with empty configuration. Visitor bookings still require no account. Fixture acceptance scenarios are specified, not reported as executed.\n\nThe settings endpoint allows an empty mark, but views/partials/header.ejs then read an unsupplied appIconUrl; the guarded bundled fallback keeps both the timetable and the post-booking receipt renderable. Date and length changes now return to the timetable, no-fit notices appear before the rows, keyboard selection focuses Continue, and the hero, slot colors, and default copy were refined without changing owner overrides. Source review confirmed that visitors can book anonymously and receive their own POST receipt, public availability exposes neither aliases nor references, and ledger reads and cancellations require the tenant administrator even with empty settings. The isolated fixture was not available here: after clearing the mark, submitting the native form for a free 60-minute Alder interval with its cookie, _csrf, and attempt intact should return HTTP 201 with a private reference, occupy exactly two Alder half-hours, and leave Birch unchanged; at phone width date and length changes should land at the date strip, and pressing Enter on an open slot and then on Continue should open the matching alias form.",
+      "generationId": 10753,
+      "filesModified": [
+        "lib/copy.js",
+        "lib/desk.js",
+        "lib/guards.js",
+        "lib/modules.js",
+        "manifest.json",
+        "public/bench.svg",
+        "public/css/admin-styles.css",
+        "public/css/styles.css",
+        "public/js/admin.js",
+        "public/js/app.js",
+        "public/js/gauge.js",
+        "public/js/nav.js",
+        "public/mark.svg",
+        "routes.js",
+        "schema.sql",
+        "seed.js",
+        "site.contract.json",
+        "views/admin-posts.ejs",
+        "views/admin-reservations.ejs",
+        "views/admin-settings.ejs",
+        "views/admin.ejs",
+        "views/confirmation.ejs",
+        "views/error.ejs",
+        "views/guide.ejs",
+        "views/index.ejs",
+        "views/partials/admin-bottom.ejs",
+        "views/partials/admin-shell.ejs",
+        "views/partials/admin-sidebar.ejs",
+        "views/partials/admin-top.ejs",
+        "views/partials/footer.ejs",
+        "views/partials/gauge.ejs",
+        "views/partials/header.ejs",
+        "views/partials/reservation-form.ejs",
+        "views/reserve.ejs",
+        "views/staff-cancel.ejs",
+        "views/staff-sign-in.ejs",
+        "views/staff.ejs"
+      ]
+    }
+  ],
+  "apiVariables": [],
+  "createdAt": "2026-12-03T19:54:03.034Z",
+  "updatedAt": "2026-12-03T21:56:17.580Z",
+  "exportedAt": "2026-12-03T21:56:17.871Z"
+}

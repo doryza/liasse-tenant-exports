@@ -1,0 +1,15 @@
+const name = 'North Quay Bench Studio';
+const defaults = {hero_title:'Two benches, one clock.',hero_subtitle:'Reserve a half hour or an hour at Alder or Birch.',tagline:'Shared craft studio',footer_text:'Alder and Birch · Toronto time',guide_title:'Using the booking desk',guide_intro:'Choose a time, give your group a name, and keep your reference.'};
+const text = {timetable:'Public timetable',staff:'Staff desk',guide:'Desk guide',menu:'Menu',daily:'Daily',hours:'10:00 am–4:00 pm',zone:'Toronto time',today:'Today',day:'Choose a date',length:'Booking length',short:'30 min',long:'60 min',time:'Time',alder:'Alder',birch:'Birch',open:'Open',taken:'Taken',half:'30 min only',selected:'Selected',included:'Included',choose:'Choose an open time.',cont:'Continue',selection:'Your selection',no_fit:'No openings for this length on this date.',finished:'No starts left on this date.',next_day:'View next date',other_day:'Choose another date',roll:'No starts remain today. The next studio day is shown.',collision:'That time was just taken. Choose another opening.',elapsed:'That start has passed. Choose another opening.',refresh_error:'Availability could not refresh. Your time will be checked when you reserve.',reserve_title:'Reserve a bench',alias:'Group alias',alias_help:'Use a made-up name, not contact details.',short_cta:'Reserve 30 minutes',long_cta:'Reserve 60 minutes',back:'Back to the timetable',choose_again:'Choose another time',receipt:'Bench reserved.',reference:'Private reference',keep:'Copy your reference before you leave. Give it to studio staff if you need to cancel.',copy:'Copy reference',copied:'Reference copied.',manual_copy:'Select the reference and copy it.',minutes:'minutes',signin:'Staff sign-in',staff_access:'Use the studio’s administrator credentials to open the reservation ledger.',credentials:'Continue with studio credentials',private:'Staff access',signout:'Sign out',view_day:'View date',ledger:'Reservation ledger',staff_empty:'No reservations for this date.',cancel:'Cancel',cancel_q:'Cancel this reservation?',cancel_info:'This releases the full interval at this bench.',keep_booking:'Keep reservation',cancel_booking:'Cancel reservation',desk_back:'Back to staff desk',notifications:'Enable studio notifications',notes_empty:'No desk notes are published. The timetable is ready to use.',previous:'Previous page',next:'Next page',retry:'Return to the timetable',error_title:'Check the desk',available:'Availability',day_end:'Session ends',skip:'Skip to content'};
+function words(settings) {
+  const t = {...text};
+  for (const key of Object.keys(t)) if (settings['text_'+key+'_en']) t[key] = settings['text_'+key+'_en'];
+  return t;
+}
+async function settingsFor(services) {
+  const rows = await services.db.all('SELECT key,value FROM admin_settings');
+  const config = services.config || {};
+  const saved = Object.fromEntries(rows.map(row => [row.key,row.value]));
+  return {...defaults,business_name:config.businessName || config.displayName || name,...saved};
+}
+module.exports = {name,defaults,text,words,settingsFor};

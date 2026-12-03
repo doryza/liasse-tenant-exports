@@ -1,0 +1,17 @@
+const {defaults} = require('./lib/copy');
+module.exports = async function(db,context) {
+  const cfg = context && (context.config || context) || {};
+  const values = {...defaults,business_name:cfg.businessName || cfg.displayName,contact_email:cfg.contactEmail,contact_phone:cfg.contactPhone,business_address:cfg.businessAddress};
+  for (const [key,value] of Object.entries(values)) {
+    if (value) await db.run('INSERT INTO admin_settings (key,value) VALUES ($1,$2) ON CONFLICT (key) DO NOTHING',[key,value]);
+  }
+  const images = {_p_hero_image_url:'https://media.liasse.tech/upload/v1796332824/tapavis_tenant_north-quay-bench-studio/build_north-quay-bench-studio_9ee05c81-0a72-4808-b5fc-be9baec09134.png',_p_alder_image_url:'https://media.liasse.tech/upload/v1796332823/tapavis_tenant_north-quay-bench-studio/build_north-quay-bench-studio_98398cf8-1ac3-4b0c-80c2-5813437df571.png',_p_birch_image_url:'https://media.liasse.tech/upload/v1796332822/tapavis_tenant_north-quay-bench-studio/build_north-quay-bench-studio_715e5b71-7e3c-43cf-9982-25b5812667ba.png',_p_nav_logo_url:'https://media.liasse.tech/upload/v1796332826/tapavis_tenant_north-quay-bench-studio/build_north-quay-bench-studio_dac5ef90-428d-4874-8257-39a694133e14.png'};
+  for (const [key,value] of Object.entries(images)) {
+    await db.run("INSERT INTO admin_settings (key,value) VALUES ($1,$2) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW() WHERE admin_settings.value IS NULL OR admin_settings.value = '' OR left(admin_settings.value,6) = '{{IMG_'",[key,value]);
+  }
+  const seeded = await db.get('SELECT key FROM admin_settings WHERE key=$1',['_nq_notes_seeded']);
+  if (seeded) return;
+  const notes = [ ['Read the two lanes','Each horizontal line is one half hour. Read across from the time on the left to compare Alder and Birch. Both benches follow the same Toronto clock.','Timetable','https://media.liasse.tech/upload/v1796332824/tapavis_tenant_north-quay-bench-studio/build_north-quay-bench-studio_9ee05c81-0a72-4808-b5fc-be9baec09134.png'],['Find a full hour','Switch to 60 min before choosing a start. An hour needs two consecutive openings at the same bench. “30 min only” means the first half is open but the next half is not available within the session.','Booking length','https://media.liasse.tech/upload/v1796332823/tapavis_tenant_north-quay-bench-studio/build_north-quay-bench-studio_98398cf8-1ac3-4b0c-80c2-5813437df571.png'],['Choose a group alias','A short, invented name is enough. Try “Tin Finch” or “Paper Kite”. Only the staff desk sees the name you enter; the public lanes show availability.','Privacy','https://media.liasse.tech/upload/v1796332822/tapavis_tenant_north-quay-bench-studio/build_north-quay-bench-studio_715e5b71-7e3c-43cf-9982-25b5812667ba.png'],['Keep the slip','Copy the private reference from your confirmation before leaving the page. If you need to release the time, give the reference to studio staff. They can cancel the whole interval.','Confirmation','https://media.liasse.tech/upload/v1796332824/tapavis_tenant_north-quay-bench-studio/build_north-quay-bench-studio_a5937121-8513-4146-bff4-5413b1e70117.png'] ];
+  for (const row of notes) await db.run('INSERT INTO posts (title,content,category,image_url,published) SELECT $1,$2,$3,$4,1 WHERE NOT EXISTS (SELECT 1 FROM posts WHERE title=$1)',row);
+  await db.run('INSERT INTO admin_settings (key,value) VALUES ($1,$2) ON CONFLICT (key) DO NOTHING',['_nq_notes_seeded','1']);
+};

@@ -1,0 +1,197 @@
+{
+  "exportedAt": "2026-12-03T21:56:17.896Z",
+  "tables": {
+    "admin_invites": {
+      "columns": [
+        "id",
+        "email",
+        "token",
+        "role",
+        "status",
+        "invited_by",
+        "expires_at",
+        "accepted_at",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_users": {
+      "columns": [
+        "id",
+        "name",
+        "email",
+        "password_hash",
+        "display_name",
+        "role",
+        "active",
+        "activation_token",
+        "invited_by",
+        "invite_token",
+        "invite_expires_at",
+        "last_login_at",
+        "is_active",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_webauthn_credentials": {
+      "columns": [
+        "id",
+        "admin_user_id",
+        "credential_id",
+        "public_key",
+        "counter",
+        "device_name",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_settings": {
+      "columns": [
+        "key",
+        "value",
+        "updated_at"
+      ],
+      "totalRows": 35,
+      "sampleRows": [
+        {
+          "key": "hero_title",
+          "value": "Two benches, one clock.",
+          "updated_at": "2026-12-03T21:56:01.550Z"
+        },
+        {
+          "key": "hero_subtitle",
+          "value": "Reserve a half hour or an hour at Alder or Birch.",
+          "updated_at": "2026-12-03T21:56:01.562Z"
+        },
+        {
+          "key": "tagline",
+          "value": "Shared craft studio",
+          "updated_at": "2026-12-03T21:56:01.570Z"
+        },
+        {
+          "key": "footer_text",
+          "value": "Alder and Birch · Toronto time",
+          "updated_at": "2026-12-03T21:56:01.578Z"
+        },
+        {
+          "key": "guide_title",
+          "value": "Using the booking desk",
+          "updated_at": "2026-12-03T21:56:01.586Z"
+        },
+        {
+          "key": "guide_intro",
+          "value": "Choose a time, give your group a name, and keep your reference.",
+          "updated_at": "2026-12-03T21:56:01.592Z"
+        },
+        {
+          "key": "_p_hero_image_url",
+          "value": "https://media.liasse.tech/upload/v1796332824/tapavis_tenant_north-quay-bench-studio/build_north-quay-bench-studio_9ee05c81-0a72-4808-b5fc-be9baec09134.png",
+          "updated_at": "2026-12-03T21:56:01.603Z"
+        },
+        {
+          "key": "_p_alder_image_url",
+          "value": "https://media.liasse.tech/upload/v1796332823/tapavis_tenant_north-quay-bench-studio/build_north-quay-bench-studio_98398cf8-1ac3-4b0c-80c2-5813437df571.png",
+          "updated_at": "2026-12-03T21:56:01.611Z"
+        },
+        {
+          "key": "_p_birch_image_url",
+          "value": "https://media.liasse.tech/upload/v1796332822/tapavis_tenant_north-quay-bench-studio/build_north-quay-bench-studio_715e5b71-7e3c-43cf-9982-25b5812667ba.png",
+          "updated_at": "2026-12-03T21:56:01.619Z"
+        },
+        {
+          "key": "_p_nav_logo_url",
+          "value": "https://media.liasse.tech/upload/v1796332826/tapavis_tenant_north-quay-bench-studio/build_north-quay-bench-studio_dac5ef90-428d-4874-8257-39a694133e14.png",
+          "updated_at": "2026-12-03T21:56:01.630Z"
+        }
+      ]
+    },
+    "site_visits": {
+      "columns": [
+        "id",
+        "path",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "posts": {
+      "columns": [
+        "id",
+        "title",
+        "content",
+        "image_url",
+        "category",
+        "published",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 4,
+      "sampleRows": [
+        {
+          "id": 1,
+          "title": "Read the two lanes",
+          "content": "Each horizontal line is one half hour. Read across from the time on the left to compare Alder and Birch. Both benches follow the same Toronto clock.",
+          "image_url": "https://media.liasse.tech/upload/v1796332824/tapavis_tenant_north-quay-bench-studio/build_north-quay-bench-studio_9ee05c81-0a72-4808-b5fc-be9baec09134.png",
+          "category": "Timetable",
+          "published": 1,
+          "created_at": "2026-12-03T21:56:01.648Z",
+          "updated_at": "2026-12-03T21:56:01.648Z"
+        },
+        {
+          "id": 2,
+          "title": "Find a full hour",
+          "content": "Switch to 60 min before choosing a start. An hour needs two consecutive openings at the same bench. “30 min only” means the first half is open but the next half is not available within the session.",
+          "image_url": "https://media.liasse.tech/upload/v1796332823/tapavis_tenant_north-quay-bench-studio/build_north-quay-bench-studio_98398cf8-1ac3-4b0c-80c2-5813437df571.png",
+          "category": "Booking length",
+          "published": 1,
+          "created_at": "2026-12-03T21:56:01.658Z",
+          "updated_at": "2026-12-03T21:56:01.658Z"
+        },
+        {
+          "id": 3,
+          "title": "Choose a group alias",
+          "content": "A short, invented name is enough. Try “Tin Finch” or “Paper Kite”. Only the staff desk sees the name you enter; the public lanes show availability.",
+          "image_url": "https://media.liasse.tech/upload/v1796332822/tapavis_tenant_north-quay-bench-studio/build_north-quay-bench-studio_715e5b71-7e3c-43cf-9982-25b5812667ba.png",
+          "category": "Privacy",
+          "published": 1,
+          "created_at": "2026-12-03T21:56:01.666Z",
+          "updated_at": "2026-12-03T21:56:01.666Z"
+        },
+        {
+          "id": 4,
+          "title": "Keep the slip",
+          "content": "Copy the private reference from your confirmation before leaving the page. If you need to release the time, give the reference to studio staff. They can cancel the whole interval.",
+          "image_url": "https://media.liasse.tech/upload/v1796332824/tapavis_tenant_north-quay-bench-studio/build_north-quay-bench-studio_a5937121-8513-4146-bff4-5413b1e70117.png",
+          "category": "Confirmation",
+          "published": 1,
+          "created_at": "2026-12-03T21:56:01.673Z",
+          "updated_at": "2026-12-03T21:56:01.673Z"
+        }
+      ]
+    },
+    "reservations": {
+      "columns": [
+        "id",
+        "bench",
+        "studio_day",
+        "start_minute",
+        "duration",
+        "group_alias",
+        "reference",
+        "request_key",
+        "image_url",
+        "revision",
+        "hour_claim",
+        "half_claim",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    }
+  }
+}
