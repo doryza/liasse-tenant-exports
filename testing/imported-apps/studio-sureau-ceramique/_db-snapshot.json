@@ -1,0 +1,292 @@
+{
+  "exportedAt": "2026-12-03T05:19:49.139Z",
+  "tables": {
+    "admin_invites": {
+      "columns": [
+        "id",
+        "email",
+        "token",
+        "role",
+        "status",
+        "invited_by",
+        "expires_at",
+        "accepted_at",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_webauthn_credentials": {
+      "columns": [
+        "id",
+        "admin_user_id",
+        "credential_id",
+        "public_key",
+        "counter",
+        "device_name",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_users": {
+      "columns": [
+        "id",
+        "name",
+        "email",
+        "password_hash",
+        "display_name",
+        "role",
+        "active",
+        "activation_token",
+        "invited_by",
+        "invite_token",
+        "invite_expires_at",
+        "last_login_at",
+        "is_active",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_settings": {
+      "columns": [
+        "key",
+        "value",
+        "updated_at"
+      ],
+      "totalRows": 43,
+      "sampleRows": [
+        {
+          "key": "nom_studio",
+          "value": "Studio Sureau",
+          "updated_at": "2026-12-03T05:19:35.273Z"
+        },
+        {
+          "key": "tagline",
+          "value": "Céramique · Charlevoix, Québec",
+          "updated_at": "2026-12-03T05:19:35.282Z"
+        },
+        {
+          "key": "hero_title",
+          "value": "Le grain",
+          "updated_at": "2026-12-03T05:19:35.291Z"
+        },
+        {
+          "key": "hero_italique",
+          "value": "et la forme.",
+          "updated_at": "2026-12-03T05:19:35.300Z"
+        },
+        {
+          "key": "hero_subtitle",
+          "value": "Six pièces de grès, deux collections, un atelier dans Charlevoix.",
+          "updated_at": "2026-12-03T05:19:35.308Z"
+        },
+        {
+          "key": "hero_cartel",
+          "value": "Vase Estran — Batture",
+          "updated_at": "2026-12-03T05:19:35.316Z"
+        },
+        {
+          "key": "hero_detail",
+          "value": "Détail de l’arrêt d’émail.",
+          "updated_at": "2026-12-03T05:19:35.324Z"
+        },
+        {
+          "key": "hero_alt",
+          "value": "Vase trapu à col court, émail gris de brume et pied de grès nu, sur une table de plâtre.",
+          "updated_at": "2026-12-03T05:19:35.334Z"
+        },
+        {
+          "key": "collection_batture",
+          "value": "Batture",
+          "updated_at": "2026-12-03T05:19:35.343Z"
+        },
+        {
+          "key": "collection_sillons",
+          "value": "Sillons",
+          "updated_at": "2026-12-03T05:19:35.351Z"
+        }
+      ]
+    },
+    "site_visits": {
+      "columns": [
+        "id",
+        "path",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "posts": {
+      "columns": [
+        "id",
+        "title",
+        "content",
+        "image_url",
+        "category",
+        "published",
+        "seed_key",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 4,
+      "sampleRows": [
+        {
+          "id": 1,
+          "title": "Le bord de la coupe",
+          "content": "Pincée entre le pouce et l’index, la lèvre de Ressac garde une légère ondulation. La photographie de trois quarts en conserve le dessin.",
+          "image_url": null,
+          "category": "Modelage",
+          "published": 0,
+          "seed_key": "levre",
+          "created_at": "2026-12-03T05:19:35.493Z",
+          "updated_at": "2026-12-03T05:19:35.493Z"
+        },
+        {
+          "id": 2,
+          "title": "L’arrêt d’émail",
+          "content": "Sur Estran, la limite entre les deux surfaces se lit mieux de côté. Le carré du cartel prélève un peu d’émail et un peu de terre nue.",
+          "image_url": null,
+          "category": "Surface",
+          "published": 0,
+          "seed_key": "arret",
+          "created_at": "2026-12-03T05:19:35.506Z",
+          "updated_at": "2026-12-03T05:19:35.506Z"
+        },
+        {
+          "id": 3,
+          "title": "La trace de la cuillère",
+          "content": "Sur Butte, la cuillère comprime la terre par petites touches. Une lumière rasante fait apparaître leur chevauchement.",
+          "image_url": null,
+          "category": "Outil",
+          "published": 0,
+          "seed_key": "outil",
+          "created_at": "2026-12-03T05:19:35.518Z",
+          "updated_at": "2026-12-03T05:19:35.518Z"
+        },
+        {
+          "id": 4,
+          "title": "Deux terres côte à côte",
+          "content": "Dans l’accrochage complet, le gris de Batture alterne avec le roux de Sillons. Chaque collection peut aussi se regarder seule.",
+          "image_url": null,
+          "category": "Accrochage",
+          "published": 0,
+          "seed_key": "voisins",
+          "created_at": "2026-12-03T05:19:35.526Z",
+          "updated_at": "2026-12-03T05:19:35.526Z"
+        }
+      ]
+    },
+    "pieces": {
+      "columns": [
+        "id",
+        "nom",
+        "collection",
+        "technique",
+        "image_url",
+        "description_image",
+        "ordre",
+        "temoin_x",
+        "temoin_y",
+        "published",
+        "seed_key",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 6,
+      "sampleRows": [
+        {
+          "id": 1,
+          "nom": "Vase Estran",
+          "collection": "Batture",
+          "technique": "Grès tourné, émail satiné à mi-hauteur.",
+          "image_url": "https://media.liasse.tech/upload/v1796273734/tapavis_tenant_studio-sureau-ceramique/build_studio-sureau-ceramique_73a35956-e6c4-4204-a428-1f1431dbd914.png",
+          "description_image": "Vase à panse large et col court, gris de brume au-dessus d’une bande de terre nue.",
+          "ordre": 1,
+          "temoin_x": 53,
+          "temoin_y": 65,
+          "published": 1,
+          "seed_key": "estran",
+          "created_at": "2026-12-03T05:19:35.445Z",
+          "updated_at": "2026-12-03T05:19:35.445Z"
+        },
+        {
+          "id": 2,
+          "nom": "Bol Herse",
+          "collection": "Sillons",
+          "technique": "Grès roux tourné, cannelures taillées à la main.",
+          "image_url": "https://media.liasse.tech/upload/v1796273733/tapavis_tenant_studio-sureau-ceramique/build_studio-sureau-ceramique_bf6a8400-a592-48b4-bcbe-d9d7ed117530.png",
+          "description_image": "Bol ouvert en terre rousse dont les cannelures verticales retiennent la lumière.",
+          "ordre": 2,
+          "temoin_x": 48,
+          "temoin_y": 60,
+          "published": 1,
+          "seed_key": "herse",
+          "created_at": "2026-12-03T05:19:35.455Z",
+          "updated_at": "2026-12-03T05:19:35.455Z"
+        },
+        {
+          "id": 3,
+          "nom": "Coupe Ressac",
+          "collection": "Batture",
+          "technique": "Grès pincé, intérieur émaillé bleu de brume.",
+          "image_url": "https://media.liasse.tech/upload/v1796273733/tapavis_tenant_studio-sureau-ceramique/build_studio-sureau-ceramique_96d30dc6-8d2c-432c-84e0-0959504dfcd4.png",
+          "description_image": "Coupe basse au bord souple et à l’intérieur bleu pâle; le pouce a laissé sa trace sur le flanc.",
+          "ordre": 3,
+          "temoin_x": 49,
+          "temoin_y": 61,
+          "published": 1,
+          "seed_key": "ressac",
+          "created_at": "2026-12-03T05:19:35.462Z",
+          "updated_at": "2026-12-03T05:19:35.462Z"
+        },
+        {
+          "id": 4,
+          "nom": "Soliflore Butte",
+          "collection": "Sillons",
+          "technique": "Grès roux monté au colombin, surface lissée à la cuillère.",
+          "image_url": "https://media.liasse.tech/upload/v1796273735/tapavis_tenant_studio-sureau-ceramique/build_studio-sureau-ceramique_bdbd40a1-6d06-45cd-98c3-eb95b01e5fff.png",
+          "description_image": "Petit soliflore roux à ouverture étroite, marqué par le passage d’une cuillère.",
+          "ordre": 4,
+          "temoin_x": 54,
+          "temoin_y": 54,
+          "published": 1,
+          "seed_key": "butte",
+          "created_at": "2026-12-03T05:19:35.469Z",
+          "updated_at": "2026-12-03T05:19:35.469Z"
+        },
+        {
+          "id": 5,
+          "nom": "Pichet de grève",
+          "collection": "Batture",
+          "technique": "Grès tourné, anse tirée et engobe gris perle.",
+          "image_url": "https://media.liasse.tech/upload/v1796273734/tapavis_tenant_studio-sureau-ceramique/build_studio-sureau-ceramique_6dae56dd-5ab1-4a3d-bce9-3042b17d2b76.png",
+          "description_image": "Pichet gris perle à bec pincé, avec une anse arrondie sur la droite.",
+          "ordre": 5,
+          "temoin_x": 65,
+          "temoin_y": 51,
+          "published": 1,
+          "seed_key": "greve",
+          "created_at": "2026-12-03T05:19:35.478Z",
+          "updated_at": "2026-12-03T05:19:35.478Z"
+        },
+        {
+          "id": 6,
+          "nom": "Plat Parcelle",
+          "collection": "Sillons",
+          "technique": "Grès à la plaque, sillons gravés dans la terre fraîche.",
+          "image_url": "https://media.liasse.tech/upload/v1796273735/tapavis_tenant_studio-sureau-ceramique/build_studio-sureau-ceramique_819b3d0b-5308-4b84-883e-5e705f07fabd.png",
+          "description_image": "Plat oblong en terre rousse traversé de sillons parallèles légèrement irréguliers.",
+          "ordre": 6,
+          "temoin_x": 49,
+          "temoin_y": 52,
+          "published": 1,
+          "seed_key": "parcelle",
+          "created_at": "2026-12-03T05:19:35.486Z",
+          "updated_at": "2026-12-03T05:19:35.486Z"
+        }
+      ]
+    }
+  }
+}

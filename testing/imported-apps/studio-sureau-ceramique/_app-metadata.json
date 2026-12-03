@@ -1,0 +1,124 @@
+{
+  "slug": "studio-sureau-ceramique",
+  "displayName": "Studio Sureau",
+  "description": "Créer le portfolio de Studio Sureau, un atelier fictif de céramique au Québec. Une seule page en français, galerie de six pièces originales réparties entre deux collections, filtre par collection avec retour à la galerie complète, nom et technique de chaque pièce, courte présentation de la potière. Une direction visuelle sobre qui laisse de la place aux matières et aux photos. Tout contenu de démonstration est fictif.",
+  "status": "active",
+  "generationVersion": 1,
+  "primaryColor": "#2858ef",
+  "iconUrl": "https://media.liasse.tech/upload/v1796275185/tapavis_tenant_studio-sureau-ceramique/icon_studio-sureau-ceramique_d824e93d-f493-4e5f-8f7f-c83fa3cb20a9.png",
+  "enabledAuthMethods": [
+    "webauthn",
+    "sms",
+    "email"
+  ],
+  "notificationsEnabled": true,
+  "geolocationEnabled": true,
+  "customConfig": {
+    "language": "fr",
+    "buildNotify": {
+      "sms": false,
+      "push": false,
+      "email": true,
+      "language": "fr",
+      "smsNumber": null
+    },
+    "businessName": "Studio Sureau",
+    "contactEmail": "studio-sureau-ceramique@example.invalid",
+    "contactPhone": null,
+    "siteImportId": null,
+    "homepageBrief": "Créer le portfolio de Studio Sureau, un atelier fictif de céramique au Québec. Une seule page en français, galerie de six pièces originales réparties entre deux collections, filtre par collection avec retour à la galerie complète, nom et technique de chaque pièce, courte présentation de la potière. Une direction visuelle sobre qui laisse de la place aux matières et aux photos. Tout contenu de démonstration est fictif.",
+    "tenantJourney": "single-design",
+    "designManifest": {
+      "concept": "Le témoin de matière",
+      "copyVoice": "Un français québécois de cartel : le nom, la terre et le geste; le « je » appartient à la potière.",
+      "elements": {
+        "blogSurfaced": false,
+        "pages": [
+          "Portfolio — ouverture, galerie filtrable et atelier sur une seule page",
+          "Administration privée — tableau de bord, pièces, carnet et réglages"
+        ],
+        "userLogin": false
+      },
+      "heroThesis": "Le Vase Estran se regarde d’abord en entier, puis à l’endroit précis où l’émail gris de brume rencontre le grès nu.",
+      "iconDirection": "Sur un carré cobalt, une silhouette écrue trapue à col court porte une découpe carrée au bas du flanc, rappel du témoin de matière.",
+      "palette": {
+        "accents": [
+          "#C9C3B8",
+          "#625E55"
+        ],
+        "ground": "#F6F3EC",
+        "ink": "#282722",
+        "primary": "#2858EF"
+      },
+      "signatureMove": "Une découpe carrée de la photographie originale ouvre chaque cartel : 72 px sous le Vase Estran, puis 48 px sous chaque pièce, avec un point de prélèvement réglable par la potière.",
+      "summary": "Un accrochage sur fond écru présente chaque grès fictif de Charlevoix à deux distances : la silhouette entière, puis un prélèvement de sa surface.",
+      "typography": "Newsreader Medium pour le grand titre jusqu’à 96 px, les sections à 48 px et les noms à 29 px; vraie italique pour « et la forme. ». Instrument Sans pour le texte, les filtres et les cartels."
+    },
+    "businessAddress": null,
+    "buildRequestedAt": "2026-12-03T04:38:14.466Z",
+    "designDirections": {
+      "directions": [
+        {
+          "concept": "Le témoin de matière",
+          "palette": {
+            "ink": "#282722",
+            "ground": "#F6F3EC",
+            "accents": [
+              "#C9C3B8",
+              "#625E55"
+            ],
+            "primary": "#2858EF"
+          }
+        }
+      ],
+      "recommendedIndex": 0
+    },
+    "siteImportSnapshot": null,
+    "consultationPresentedAt": null
+  },
+  "promptHistory": [
+    {
+      "prompt": "Créer le portfolio de Studio Sureau, un atelier fictif de céramique au Québec. Une seule page en français, galerie de six pièces originales réparties entre deux collections, filtre par collection avec retour à la galerie complète, nom et technique de chaque pièce, courte présentation de la potière. Une direction visuelle sobre qui laisse de la place aux matières et aux photos. Tout contenu de démonstration est fictif.",
+      "timestamp": "2026-12-03T05:19:46.209Z",
+      "changeNotes": "I built a single French portfolio page with the six requested pieces, collection filters and a material detail cropped from each piece’s own photograph. The private admin includes gallery editing, crop controls, editable site copy, a studio notebook and visit statistics. Installation and notification opt-in use the platform SDK; the public portfolio requires no account.\n\nLes réglages et les suppressions ne sont confirmés que si l’API renvoie le résultat attendu. L’aperçu d’une photographie se met à jour après l’enregistrement, même si aucune photo n’était définie auparavant. Les commandes existantes de gestion des pièces et du carnet privé sont conservées.\n\nLe témoin montre un gros plan plus serré dans les cartels publics et dans l’aperçu de la potière, sans agrandir les cadres ni changer les photos. Le filtrage ne crée plus d’entrée d’historique en double, et un retour annule la requête en cours sans déplacer le focus lors du filtrage. Sur grand écran, le titre et les filtres s’alignent sur une même ligne de base, tandis que le titre d’ouverture est moins serré à toutes les tailles. Sous 600 px, chaque ligne de gestion garde le nom et ses commandes dans la largeur de l’écran, avec des boutons d’au moins 44 px et des en-têtes masqués seulement visuellement.",
+      "generationId": 10731,
+      "filesModified": [
+        "lib/galerie.js",
+        "lib/identite.js",
+        "lib/modules.js",
+        "lib/photos.js",
+        "manifest.json",
+        "public/css/admin-styles.css",
+        "public/css/styles.css",
+        "public/images/reserve.svg",
+        "public/images/sureau.svg",
+        "public/js/admin-menu.js",
+        "public/js/admin-module.js",
+        "public/js/admin-photos.js",
+        "public/js/admin-reglages.js",
+        "public/js/app.js",
+        "public/js/galerie.js",
+        "routes.js",
+        "schema.sql",
+        "seed.js",
+        "site.contract.json",
+        "views/admin-pieces.ejs",
+        "views/admin-posts.ejs",
+        "views/admin-reglages.ejs",
+        "views/admin.ejs",
+        "views/index.ejs",
+        "views/indisponible.ejs",
+        "views/partials/admin-module.ejs",
+        "views/partials/admin-photo.ejs",
+        "views/partials/admin-sidebar.ejs",
+        "views/partials/footer.ejs",
+        "views/partials/grille.ejs",
+        "views/partials/header.ejs"
+      ]
+    }
+  ],
+  "apiVariables": [],
+  "createdAt": "2026-12-03T04:38:14.470Z",
+  "updatedAt": "2026-12-03T05:19:48.892Z",
+  "exportedAt": "2026-12-03T05:19:49.120Z"
+}
