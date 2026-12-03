@@ -1,0 +1,130 @@
+{
+  "slug": "loopline-listening-club",
+  "displayName": "Loopline Listening Club",
+  "description": "Make a neighbourhood album club using eight fictitious records across three genres. Visitors can add albums to a personal shortlist, reorder and remove them, clear that list, and reopen it after refreshing the page. Save it in this browser only. A new browser starts empty. Include an album-detail link, duration and accessible keyboard controls. No external audio or member registration.",
+  "status": "active",
+  "generationVersion": 1,
+  "primaryColor": "#2858ef",
+  "iconUrl": "https://media.liasse.tech/upload/v1796281378/tapavis_tenant_loopline-listening-club/icon_loopline-listening-club_f596eeaf-b9cc-44b9-9198-f855baabe5fe.png",
+  "enabledAuthMethods": [
+    "webauthn",
+    "sms",
+    "email"
+  ],
+  "notificationsEnabled": true,
+  "geolocationEnabled": true,
+  "customConfig": {
+    "language": "en",
+    "buildNotify": {
+      "sms": false,
+      "push": false,
+      "email": true,
+      "language": "en",
+      "smsNumber": null
+    },
+    "businessName": "Loopline Listening Club",
+    "contactEmail": "loopline-listening-club@example.invalid",
+    "contactPhone": null,
+    "siteImportId": null,
+    "homepageBrief": "Make a neighbourhood album club using eight fictitious records across three genres. Visitors can add albums to a personal shortlist, reorder and remove them, clear that list, and reopen it after refreshing the page. Save it in this browser only. A new browser starts empty. Include an album-detail link, duration and accessible keyboard controls. No external audio or member registration.",
+    "tenantJourney": "single-design",
+    "designManifest": {
+      "concept": "Pull Tab Press",
+      "copyVoice": "Warm, spare record-counter English: one audible detail, one listening occasion and plain verbs for every control.",
+      "elements": {
+        "blogSurfaced": false,
+        "pages": [
+          "Record counter",
+          "Album detail",
+          "Your shortlist"
+        ],
+        "userLogin": false
+      },
+      "heroThesis": "The cobalt opening panel puts “Eight records. Your running order.” beside the actual Corner Index sleeve, so the visitor can make a first selection immediately.",
+      "iconDirection": "A cobalt square sleeve carries one thick cream loop and a small notched cream pull tab, without lettering.",
+      "palette": {
+        "accents": [
+          "#FF906F",
+          "#EDDA64"
+        ],
+        "ground": "#F7F4EA",
+        "ink": "#181A18",
+        "primary": "#2858EF"
+      },
+      "signatureMove": "Each sleeve has a separately operable, notched paper tab: it turns cobalt when selected, shows its actual position and extends into a numbered row on the shortlist.",
+      "summary": "A neighbourhood record counter pairs eight individually lettered print sleeves with perforated paper tabs that become the visitor’s running order.",
+      "typography": "Tenant-served Archivo Black for the wordmark, sleeve lettering, tight headlines and position numerals; IBM Plex Sans for listening notes, controls and tabular catalogue details."
+    },
+    "businessAddress": null,
+    "buildRequestedAt": "2026-12-03T06:21:59.461Z",
+    "designDirections": {
+      "directions": [
+        {
+          "concept": "Pull Tab Press",
+          "palette": {
+            "ink": "#181A18",
+            "ground": "#F7F4EA",
+            "accents": [
+              "#FF906F",
+              "#EDDA64"
+            ],
+            "primary": "#2858EF"
+          }
+        }
+      ],
+      "recommendedIndex": 0
+    },
+    "siteImportSnapshot": null,
+    "consultationPresentedAt": null
+  },
+  "promptHistory": [
+    {
+      "prompt": "Make a neighbourhood album club using eight fictitious records across three genres. Visitors can add albums to a personal shortlist, reorder and remove them, clear that list, and reopen it after refreshing the page. Save it in this browser only. A new browser starts empty. Include an album-detail link, duration and accessible keyboard controls. No external audio or member registration.",
+      "timestamp": "2026-12-03T07:02:59.217Z",
+      "changeNotes": "Built the eight-record counter, individual sleeve pages and a keyboard-accessible shortlist. Only ordered album IDs are saved in local storage: refreshing preserves the order, while a new browser starts empty. The owner backend manages records, artwork, editorial notes and club copy without collecting visitors’ shortlists.\n\nOwners can open a published album’s detail page directly from the records table. Save and delete controls now prevent overlapping changes, and the admin no longer reports success when a request returns a non-JSON page. Module discovery returns the records and notebook modules as an array. Visitor shortlists, stored content and permissions are unchanged.\n\nPull tabs now sit directly under their sleeves, and keyboard focus moves from record details to the pull tab without stopping at the duplicate title link. A live-count shortlist link stays below the shelf after filtering, and both navigation links stay visible on phones. Selected tabs stay cobalt on hover, and the shelf shows two sleeves per row from 375–519px without resizing the featured sleeve.",
+      "generationId": 10744,
+      "filesModified": [
+        "lib/art.js",
+        "lib/catalogue.js",
+        "lib/copy.js",
+        "lib/modules.js",
+        "lib/type.js",
+        "manifest.json",
+        "public/club-mark.svg",
+        "public/css/admin-styles.css",
+        "public/css/styles.css",
+        "public/js/admin.js",
+        "public/js/app.js",
+        "public/js/navigation.js",
+        "public/js/shortlist.js",
+        "routes.js",
+        "schema.sql",
+        "seed.js",
+        "site.contract.json",
+        "views/admin-albums.ejs",
+        "views/admin-error.ejs",
+        "views/admin-posts.ejs",
+        "views/admin-settings.ejs",
+        "views/admin.ejs",
+        "views/album.ejs",
+        "views/index.ejs",
+        "views/partials/admin-end.ejs",
+        "views/partials/admin-field.ejs",
+        "views/partials/admin-shell.ejs",
+        "views/partials/admin-sidebar.ejs",
+        "views/partials/admin-top.ejs",
+        "views/partials/footer.ejs",
+        "views/partials/header.ejs",
+        "views/partials/shelf.ejs",
+        "views/partials/sleeve.ejs",
+        "views/partials/tab.ejs",
+        "views/problem.ejs",
+        "views/shortlist.ejs"
+      ]
+    }
+  ],
+  "apiVariables": [],
+  "createdAt": "2026-12-03T06:21:59.463Z",
+  "updatedAt": "2026-12-03T07:03:02.105Z",
+  "exportedAt": "2026-12-03T07:03:02.384Z"
+}

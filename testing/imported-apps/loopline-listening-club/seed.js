@@ -1,0 +1,27 @@
+const {brandDefaults} = require('./lib/copy');
+module.exports = async function(db,services = {}) {
+  const config = services.config || db.config || {};
+  const values = brandDefaults(config);
+  for (const [key,value] of Object.entries(values)) {
+    if (key === 'business_name' && !config.businessName && !config.displayName) continue;
+    await db.run('INSERT INTO admin_settings (key,value) VALUES ($1,$2) ON CONFLICT (key) DO NOTHING',[key,value]);
+  }
+  for (const [key,value] of [['_p_hero_image_url','https://media.liasse.tech/upload/v1796280044/tapavis_tenant_loopline-listening-club/build_loopline-listening-club_9fc24c4b-237c-4a09-a1b9-881feda75ff6.png'],['_p_nav_logo_url','https://media.liasse.tech/upload/v1796280046/tapavis_tenant_loopline-listening-club/build_loopline-listening-club_85b44f58-ecc3-4994-b843-3bbf9f9044f2.png']]) {
+    await db.run("INSERT INTO admin_settings (key,value) VALUES ($1,$2) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW() WHERE admin_settings.value IS NULL OR admin_settings.value = '' OR left(admin_settings.value, 2) = '{{'",[key,value]);
+  }
+  if (await db.get("SELECT key FROM admin_settings WHERE key='_p_press_seeded'")) return;
+  const albums = [
+    ['LL01','Corner Index','Mina Vale Trio','Jazz','38:14','The piano climbs three notes and the brushes take the long way down. Put it on while the kettle warms and listen for the third turn.','https://media.liasse.tech/upload/v1796280044/tapavis_tenant_loopline-listening-club/build_loopline-listening-club_9fc24c4b-237c-4a09-a1b9-881feda75ff6.png','Steps'],
+    ['LL02','Bell Wire','Landing Echo','Dub','42:06','A clipped guitar chord comes back through the echo thinner each time, until only its edge is left. Give it the kitchen after everyone has gone home.','https://media.liasse.tech/upload/v1796280045/tapavis_tenant_loopline-listening-club/build_loopline-listening-club_b01b2ca0-ccc4-4c47-a5fd-228cd4ed293d.png','Cable'],
+    ['LL03','Rooms Above','Els Fen','Ambient','36:52','A held organ note changes colour when a second note slips in beneath it. Leave the window ajar on a slow morning and hear where the room ends.','https://media.liasse.tech/upload/v1796280045/tapavis_tenant_loopline-listening-club/build_loopline-listening-club_64c646aa-279b-4560-98e8-0cc827ea8ec5.png','Windows'],
+    ['LL04','Salt Ledger','Hester Row Four','Jazz','44:03','The horn leaves a beat of daylight between its phrase and the snare’s reply. Try it at the table when you have put your pencil down for the day.','https://media.liasse.tech/upload/v1796280044/tapavis_tenant_loopline-listening-club/build_loopline-listening-club_a589b765-f8b6-40e1-9f8e-814906adab08.png','Tallies'],
+    ['LL05','Night Bus Transfer','Soft Relay Unit','Dub','39:27','A rimshot hops from left to right while the bass stays put in the middle. Take the long way home with the streetlights for company.','https://media.liasse.tech/upload/v1796280045/tapavis_tenant_loopline-listening-club/build_loopline-listening-club_c53e52bb-1338-4e4d-b2b9-0042ebb406af.png','Transfers'],
+    ['LL06','Still Yard','Cal Orra','Ambient','34:16','Two low tones drift apart just far enough to make a quiet pulse. Put it beside an afternoon task that doesn’t need a clock.','https://media.liasse.tech/upload/v1796280045/tapavis_tenant_loopline-listening-club/build_loopline-listening-club_04daec47-7370-4315-94f8-c5bf07c245f2.png','Horizon'],
+    ['LL07','Nickel Steps','Plinth Parade','Jazz','40:31','A brass phrase keeps arriving a beat late, then lands exactly with the walking bass. Save it for the first coat coming off at the end of the week.','https://media.liasse.tech/upload/v1796280045/tapavis_tenant_loopline-listening-club/build_loopline-listening-club_9c6c91b7-c394-4702-b283-08d0ef689191.png','Dots'],
+    ['LL08','Shutter Rattle','Downpipe Social','Dub','43:05','A metal scrape cuts across the bass line and returns as a softer, shaking echo. Hear it just before dusk, with the last shop shutters coming down.','https://media.liasse.tech/upload/v1796280046/tapavis_tenant_loopline-listening-club/build_loopline-listening-club_f14d3c45-9609-48d7-9fde-f352b7175be1.png','Slats']
+  ];
+  for (const row of albums) await db.run('INSERT INTO albums (catalogue_id,title,artist,genre,duration,counter_note,image_url,print_style) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT (catalogue_id) DO NOTHING',row);
+  const posts = [['Start with the rimshot','Put Bell Wire beside Night Bus Transfer. Listen for what the echo takes away, rather than what it adds.'],['Leave a little air','Try Rooms Above after Salt Ledger. The organ holds the space the horn leaves behind.'],['Three ways upstairs','The piano on Corner Index climbs in short steps. Nickel Steps takes the same corner with brass instead.'],['A quiet last side','Still Yard makes a good closing record. Let the pulse run out before deciding what comes next.']];
+  for (const [title,content] of posts) await db.run('INSERT INTO posts (title,content,category,published) SELECT $1,$2,$3,0 WHERE NOT EXISTS (SELECT 1 FROM posts WHERE title=$1)',[title,content,'Counter notebook']);
+  await db.run("INSERT INTO admin_settings (key,value) VALUES ('_p_press_seeded','1') ON CONFLICT (key) DO NOTHING");
+};
