@@ -1,0 +1,122 @@
+{
+  "slug": "cinema-des-brumes",
+  "displayName": "Cinéma des Brumes",
+  "description": "Créer le microsite bilingue français/anglais d’un festival de cinéma fictif sur deux jours. Préparer huit projections de films inventés avec réalisateur, durée et salle. Le visiteur combine les filtres jour et genre, les efface, ouvre une fiche partageable, et change de langue sans perdre la projection. Montrer un état vide pour les filtres sans séance. Grille de programmation lisible sur mobile.",
+  "status": "active",
+  "generationVersion": 1,
+  "primaryColor": "#2858ef",
+  "iconUrl": "https://media.liasse.tech/upload/v1796274751/tapavis_tenant_cinema-des-brumes/icon_cinema-des-brumes_8b68fde5-96d6-4173-9c80-be87167c06df.png",
+  "enabledAuthMethods": [
+    "webauthn",
+    "sms",
+    "email"
+  ],
+  "notificationsEnabled": true,
+  "geolocationEnabled": true,
+  "customConfig": {
+    "language": "both",
+    "buildNotify": {
+      "sms": false,
+      "push": false,
+      "email": true,
+      "language": "fr",
+      "smsNumber": null
+    },
+    "businessName": "Cinéma des Brumes",
+    "contactEmail": "cinema-des-brumes@example.invalid",
+    "contactPhone": null,
+    "siteImportId": null,
+    "homepageBrief": "Créer le microsite bilingue français/anglais d’un festival de cinéma fictif sur deux jours. Préparer huit projections de films inventés avec réalisateur, durée et salle. Le visiteur combine les filtres jour et genre, les efface, ouvre une fiche partageable, et change de langue sans perdre la projection. Montrer un état vide pour les filtres sans séance. Grille de programmation lisible sur mobile.",
+    "tenantJourney": "single-design",
+    "designManifest": {
+      "concept": "La Bande Nette",
+      "copyVoice": "Coastal cinémathèque French and English: exact about screenings, one concrete image per synopsis.",
+      "elements": {
+        "blogSurfaced": false,
+        "pages": [
+          "Programme et salles / Schedule and venues",
+          "Fiche de projection / Screening sheet",
+          "Régie / Festival desk"
+        ],
+        "userLogin": false
+      },
+      "heroThesis": "A small ferry passes a signal mast beside the two-line festival title, placing two days of cinema in Port-Serein before the reader chooses a screening.",
+      "iconDirection": "A slate ferry hull and mast on warm paper, sharpened by a single aligned cobalt band without lettering.",
+      "palette": {
+        "accents": [
+          "#C9D1CE",
+          "#485C65"
+        ],
+        "ground": "#F5F3EB",
+        "ink": "#17232B",
+        "primary": "#2858EF"
+      },
+      "signatureMove": "Each film has its own two-ink print with a horizontal fifth-height band of registered cobalt detail, seen first as a ledger thumbnail and then at reading scale on its screening sheet.",
+      "summary": "A coastal festival poster opens onto a chronological ledger: the illustrations soften into harbour mist while times, rooms and titles remain precise.",
+      "typography": "Newsreader Medium for titles and day headings, with italic reserved for Brumes; IBM Plex Sans for controls, synopses and tabular screening times."
+    },
+    "businessAddress": null,
+    "buildRequestedAt": "2026-12-03T04:38:14.217Z",
+    "designDirections": {
+      "directions": [
+        {
+          "concept": "La Bande Nette",
+          "palette": {
+            "ink": "#17232B",
+            "ground": "#F5F3EB",
+            "accents": [
+              "#C9D1CE",
+              "#485C65"
+            ],
+            "primary": "#2858EF"
+          }
+        }
+      ],
+      "recommendedIndex": 0
+    },
+    "siteImportSnapshot": null,
+    "consultationPresentedAt": null
+  },
+  "promptHistory": [
+    {
+      "prompt": "Créer le microsite bilingue français/anglais d’un festival de cinéma fictif sur deux jours. Préparer huit projections de films inventés avec réalisateur, durée et salle. Le visiteur combine les filtres jour et genre, les efface, ouvre une fiche partageable, et change de langue sans perdre la projection. Montrer un état vide pour les filtres sans séance. Grille de programmation lisible sur mobile.",
+      "timestamp": "2026-12-03T05:12:32.284Z",
+      "changeNotes": "I built the bilingual festival programme around the eight specified films, with combined day and genre filters, shareable screening sheets, and return links that restore the reader’s selection. The owner desk manages screenings, venues, illustrations and bilingual copy. Earlier festival dates remain as supplied; the site makes no ticketing or availability claims.\n\nLa liste des projections affiche désormais le jour, l’heure, la salle et la visibilité de chaque séance. Pour programmer une deuxième séance du même film, la régie peut reprendre ses traductions et son illustration dans une nouvelle fiche, masquée par défaut. Annuler ne crée rien ; enregistrer crée une projection distincte sans modifier l’originale.\n\nSur mobile, les titres et les noms de salle peuvent revenir à la ligne, les vignettes réapparaissent de 520 à 759 px et l’illustration rejoint le titre à partir de 600 px. Programme et Salles sont accessibles sans menu, et un filet cobalt repère la séance retrouvée sans décaler les horaires. Les deux commandes d’effacement transfèrent le focus sur « Tous » avant l’actualisation, sans déplacer le focus lors d’un changement ordinaire ; le parcours Dimanche + Animation → Voir les 8 séances reste à vérifier dans un navigateur. L’URL canonique et l’adresse préremplie à copier utilisent le domaine visité, sans filtres ni fragment, et le partage natif reste inchangé.",
+      "generationId": 10732,
+      "filesModified": [
+        "lib/content.js",
+        "lib/programme.js",
+        "lib/words.js",
+        "manifest.json",
+        "public/css/admin-styles.css",
+        "public/css/styles.css",
+        "public/harbour.svg",
+        "public/icon.svg",
+        "public/js/admin.js",
+        "public/js/app.js",
+        "routes.js",
+        "schema.sql",
+        "seed.js",
+        "site.contract.json",
+        "views/admin-posts.ejs",
+        "views/admin-screenings.ejs",
+        "views/admin-settings.ejs",
+        "views/admin-venues.ejs",
+        "views/admin.ejs",
+        "views/index.ejs",
+        "views/message.ejs",
+        "views/partials/admin-shell.ejs",
+        "views/partials/admin-sidebar.ejs",
+        "views/partials/footer.ejs",
+        "views/partials/header.ejs",
+        "views/partials/image-tools.ejs",
+        "views/partials/ledger.ejs",
+        "views/projection.ejs"
+      ]
+    }
+  ],
+  "apiVariables": [],
+  "createdAt": "2026-12-03T04:38:14.221Z",
+  "updatedAt": "2026-12-03T05:12:34.932Z",
+  "exportedAt": "2026-12-03T05:12:35.180Z"
+}

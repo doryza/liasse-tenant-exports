@@ -1,0 +1,381 @@
+{
+  "exportedAt": "2026-12-03T05:12:35.195Z",
+  "tables": {
+    "admin_users": {
+      "columns": [
+        "id",
+        "name",
+        "email",
+        "password_hash",
+        "display_name",
+        "role",
+        "active",
+        "activation_token",
+        "invited_by",
+        "invite_token",
+        "invite_expires_at",
+        "last_login_at",
+        "is_active",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_invites": {
+      "columns": [
+        "id",
+        "email",
+        "token",
+        "role",
+        "status",
+        "invited_by",
+        "expires_at",
+        "accepted_at",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_webauthn_credentials": {
+      "columns": [
+        "id",
+        "admin_user_id",
+        "credential_id",
+        "public_key",
+        "counter",
+        "device_name",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_settings": {
+      "columns": [
+        "key",
+        "value",
+        "updated_at"
+      ],
+      "totalRows": 35,
+      "sampleRows": [
+        {
+          "key": "hero_title",
+          "value": "Cinéma des Brumes",
+          "updated_at": "2026-12-03T05:12:20.934Z"
+        },
+        {
+          "key": "festival_port",
+          "value": "Port-Serein",
+          "updated_at": "2026-12-03T05:12:20.943Z"
+        },
+        {
+          "key": "festival_year",
+          "value": "2026",
+          "updated_at": "2026-12-03T05:12:20.950Z"
+        },
+        {
+          "key": "_p_hero_image_url",
+          "value": "https://media.liasse.tech/upload/v1796273740/tapavis_tenant_cinema-des-brumes/build_cinema-des-brumes_fbadff84-7055-42cb-a344-c5eebafea8d6.png",
+          "updated_at": "2026-12-03T05:12:20.957Z"
+        },
+        {
+          "key": "_p_festival_seeded",
+          "value": "1",
+          "updated_at": "2026-12-03T05:12:21.100Z"
+        },
+        {
+          "key": "_seed_version",
+          "value": "f9ee859a8320",
+          "updated_at": "2026-12-03T05:12:21.176Z"
+        },
+        {
+          "key": "_seeded_at",
+          "value": "2026-12-03 05:12:21.182081+00",
+          "updated_at": "2026-12-03T05:12:21.182Z"
+        },
+        {
+          "key": "_p_seo_title_fr",
+          "value": "Cinéma des Brumes — Programme du festival",
+          "updated_at": "2026-12-03T05:12:21.593Z"
+        },
+        {
+          "key": "_p_seo_source_title_fr",
+          "value": "ai",
+          "updated_at": "2026-12-03T05:12:21.601Z"
+        },
+        {
+          "key": "_p_seo_description_fr",
+          "value": "Parcourez les projections du festival fictif de Port-Serein par jour et par genre. Chaque fiche présente le film, sa réalisation, sa durée et sa salle.",
+          "updated_at": "2026-12-03T05:12:21.614Z"
+        }
+      ]
+    },
+    "site_visits": {
+      "columns": [
+        "id",
+        "path",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "posts": {
+      "columns": [
+        "id",
+        "title",
+        "content",
+        "image_url",
+        "category",
+        "published",
+        "created_at",
+        "updated_at",
+        "seed_ref"
+      ],
+      "totalRows": 4,
+      "sampleRows": [
+        {
+          "id": 1,
+          "title": "L’ordre des séances",
+          "content": "Les deux journées se lisent dans l’ordre des heures de début. Les séances de La Criée et du Sémaphore figurent dans le même programme.",
+          "image_url": null,
+          "category": "Rédaction",
+          "published": 0,
+          "created_at": "2026-12-03T05:12:21.071Z",
+          "updated_at": "2026-12-03T05:12:21.071Z",
+          "seed_ref": "note-0"
+        },
+        {
+          "id": 2,
+          "title": "Un plan, deux encres",
+          "content": "Pour chaque film, choisir un seul détail du récit. La bande nette traverse ce détail sans interrompre les contours de l’image.",
+          "image_url": null,
+          "category": "Rédaction",
+          "published": 0,
+          "created_at": "2026-12-03T05:12:21.078Z",
+          "updated_at": "2026-12-03T05:12:21.078Z",
+          "seed_ref": "note-1"
+        },
+        {
+          "id": 3,
+          "title": "Les noms du port",
+          "content": "Garder Port-Serein, La Criée et Le Sémaphore dans les deux langues. Les titres et les synopsis ont chacun leur traduction.",
+          "image_url": null,
+          "category": "Rédaction",
+          "published": 0,
+          "created_at": "2026-12-03T05:12:21.086Z",
+          "updated_at": "2026-12-03T05:12:21.086Z",
+          "seed_ref": "note-2"
+        },
+        {
+          "id": 4,
+          "title": "Partager une projection",
+          "content": "Une adresse par séance et par langue : le lien partagé ouvre la fiche, sans reprendre les filtres de lecture.",
+          "image_url": null,
+          "category": "Rédaction",
+          "published": 0,
+          "created_at": "2026-12-03T05:12:21.094Z",
+          "updated_at": "2026-12-03T05:12:21.094Z",
+          "seed_ref": "note-3"
+        }
+      ]
+    },
+    "venues": {
+      "columns": [
+        "id",
+        "name",
+        "note_fr",
+        "note_en",
+        "image_url",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 2,
+      "sampleRows": [
+        {
+          "id": 1,
+          "name": "La Criée",
+          "note_fr": "Ancienne halle du quai nord",
+          "note_en": "Former market hall on the north quay",
+          "image_url": null,
+          "created_at": "2026-12-03T05:12:20.969Z",
+          "updated_at": "2026-12-03T05:12:20.969Z"
+        },
+        {
+          "id": 2,
+          "name": "Le Sémaphore",
+          "note_fr": "Tour de l’avant-port",
+          "note_en": "Signal tower at the harbour mouth",
+          "image_url": null,
+          "created_at": "2026-12-03T05:12:20.981Z",
+          "updated_at": "2026-12-03T05:12:20.981Z"
+        }
+      ]
+    },
+    "screenings": {
+      "columns": [
+        "id",
+        "title_fr",
+        "title_en",
+        "director",
+        "day",
+        "start_time",
+        "genre",
+        "runtime",
+        "venue_id",
+        "synopsis_fr",
+        "synopsis_en",
+        "image_url",
+        "published",
+        "seed_ref",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 8,
+      "sampleRows": [
+        {
+          "id": 1,
+          "title_fr": "Les Dormeurs du quai",
+          "title_en": "Sleepers on the Quay",
+          "director": "Lise Orval",
+          "day": "sat",
+          "start_time": "10:30",
+          "genre": "fiction",
+          "runtime": 82,
+          "venue_id": 1,
+          "synopsis_fr": "À l’aube, une conductrice de bus retrouve au terminus les passagers de la veille, encore endormis sur leurs sièges.",
+          "synopsis_en": "At dawn, a bus driver finds yesterday’s passengers still asleep in their seats at the terminus.",
+          "image_url": "https://media.liasse.tech/upload/v1796273741/tapavis_tenant_cinema-des-brumes/build_cinema-des-brumes_d57d07f0-95b3-474e-914d-cbf30782a8a4.png",
+          "published": 1,
+          "seed_ref": "film-1",
+          "created_at": "2026-12-03T05:12:20.989Z",
+          "updated_at": "2026-12-03T05:12:20.989Z"
+        },
+        {
+          "id": 2,
+          "title_fr": "Le Poids d’un nuage",
+          "title_en": "The Weight of a Cloud",
+          "director": "Nilo Saret",
+          "day": "sat",
+          "start_time": "14:00",
+          "genre": "documentary",
+          "runtime": 64,
+          "venue_id": 2,
+          "synopsis_fr": "Un observateur météo à la retraite ouvre ses carnets : quarante années de nuages y tiennent en quelques traits de crayon.",
+          "synopsis_en": "A retired weather observer opens his diaries, where forty years of clouds lie between the covers in pencil.",
+          "image_url": "https://media.liasse.tech/upload/v1796273743/tapavis_tenant_cinema-des-brumes/build_cinema-des-brumes_e6616717-f38f-4445-b252-951f171f63e7.png",
+          "published": 1,
+          "seed_ref": "film-2",
+          "created_at": "2026-12-03T05:12:20.999Z",
+          "updated_at": "2026-12-03T05:12:20.999Z"
+        },
+        {
+          "id": 3,
+          "title_fr": "L’Encre des lucioles",
+          "title_en": "Firefly Ink",
+          "director": "Mina Varel",
+          "day": "sat",
+          "start_time": "16:30",
+          "genre": "animation",
+          "runtime": 52,
+          "venue_id": 2,
+          "synopsis_fr": "D’un encrier renversé s’échappe un essaim de lumières qui se disperse dans une forêt de papier.",
+          "synopsis_en": "A toppled ink bottle releases a swarm of lights into a forest of folded paper.",
+          "image_url": "https://media.liasse.tech/upload/v1796273740/tapavis_tenant_cinema-des-brumes/build_cinema-des-brumes_5171fc29-958e-44dc-b474-fcd57e09a945.png",
+          "published": 1,
+          "seed_ref": "film-3",
+          "created_at": "2026-12-03T05:12:21.007Z",
+          "updated_at": "2026-12-03T05:12:21.007Z"
+        },
+        {
+          "id": 4,
+          "title_fr": "Le Dernier Bac",
+          "title_en": "The Last Ferry",
+          "director": "Aya Solen",
+          "day": "sat",
+          "start_time": "20:30",
+          "genre": "fiction",
+          "runtime": 94,
+          "venue_id": 1,
+          "synopsis_fr": "Un passeur reprend la mer pour un colis dont l’étiquette porte l’adresse de sa maison d’enfance.",
+          "synopsis_en": "A ferryman makes one extra crossing for a parcel addressed to his childhood home.",
+          "image_url": "https://media.liasse.tech/upload/v1796273739/tapavis_tenant_cinema-des-brumes/build_cinema-des-brumes_b36eca13-01ea-4d92-9b5b-6f081aac2ea1.png",
+          "published": 1,
+          "seed_ref": "film-4",
+          "created_at": "2026-12-03T05:12:21.014Z",
+          "updated_at": "2026-12-03T05:12:21.014Z"
+        },
+        {
+          "id": 5,
+          "title_fr": "La Chambre des cartes",
+          "title_en": "The Map Room",
+          "director": "Noé Alren",
+          "day": "sun",
+          "start_time": "11:00",
+          "genre": "documentary",
+          "runtime": 71,
+          "venue_id": 2,
+          "synopsis_fr": "Sur la grande carte du port, un cartographe doit effacer le dernier contour d’une île disparue.",
+          "synopsis_en": "On the harbour’s master chart, a cartographer must erase the last outline of a vanished island.",
+          "image_url": "https://media.liasse.tech/upload/v1796273743/tapavis_tenant_cinema-des-brumes/build_cinema-des-brumes_643639df-be07-4721-9e90-8272b0892ded.png",
+          "published": 1,
+          "seed_ref": "film-5",
+          "created_at": "2026-12-03T05:12:21.036Z",
+          "updated_at": "2026-12-03T05:12:21.036Z"
+        },
+        {
+          "id": 6,
+          "title_fr": "Une seconde de sel",
+          "title_en": "A Second of Salt",
+          "director": "Inès Varot",
+          "day": "sun",
+          "start_time": "14:15",
+          "genre": "experimental",
+          "runtime": 46,
+          "venue_id": 1,
+          "synopsis_fr": "Sur une seule vitre, les cristaux de sel gardent la trace d’une marée qui se retire.",
+          "synopsis_en": "Salt crystals on a single pane of glass record the passage of a retreating tide.",
+          "image_url": "https://media.liasse.tech/upload/v1796273743/tapavis_tenant_cinema-des-brumes/build_cinema-des-brumes_16680919-6ccc-4403-a07a-235ccf4299a7.png",
+          "published": 1,
+          "seed_ref": "film-6",
+          "created_at": "2026-12-03T05:12:21.049Z",
+          "updated_at": "2026-12-03T05:12:21.049Z"
+        },
+        {
+          "id": 7,
+          "title_fr": "Onze fenêtres",
+          "title_en": "Eleven Windows",
+          "director": "Tao Mirel",
+          "day": "sun",
+          "start_time": "17:00",
+          "genre": "fiction",
+          "runtime": 87,
+          "venue_id": 2,
+          "synopsis_fr": "Une fille fait traverser la cour à une mélodie, d’une fenêtre ouverte à la suivante.",
+          "synopsis_en": "A girl sends a melody across a courtyard, one open window at a time.",
+          "image_url": "https://media.liasse.tech/upload/v1796273741/tapavis_tenant_cinema-des-brumes/build_cinema-des-brumes_7700b90f-e4c2-4640-8f6e-15a4704a0ac3.png",
+          "published": 1,
+          "seed_ref": "film-7",
+          "created_at": "2026-12-03T05:12:21.056Z",
+          "updated_at": "2026-12-03T05:12:21.056Z"
+        },
+        {
+          "id": 8,
+          "title_fr": "La Ville à l’oreille",
+          "title_en": "A City by Ear",
+          "director": "Iris Delvan",
+          "day": "sun",
+          "start_time": "20:00",
+          "genre": "documentary",
+          "runtime": 78,
+          "venue_id": 1,
+          "synopsis_fr": "Au dernier matin de la criée, une preneuse de son tend son micro entre les caisses de poisson.",
+          "synopsis_en": "On the fish market’s final morning, a sound recordist threads her microphone between the crates to gather its voices.",
+          "image_url": "https://media.liasse.tech/upload/v1796273740/tapavis_tenant_cinema-des-brumes/build_cinema-des-brumes_7a49a364-949d-4dc7-8dd7-c5810d875759.png",
+          "published": 1,
+          "seed_ref": "film-8",
+          "created_at": "2026-12-03T05:12:21.063Z",
+          "updated_at": "2026-12-03T05:12:21.063Z"
+        }
+      ]
+    }
+  }
+}
