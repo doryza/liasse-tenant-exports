@@ -1,0 +1,27 @@
+const {nextFriday,shift,imageKey} = require('./lib/edition');
+const {configSeed} = require('./lib/store');
+module.exports = async function(db,services) {
+  if (services && services.config) await configSeed(db,services.config);
+  await db.run('INSERT INTO admin_settings (key,value) VALUES ($1,$2) ON CONFLICT(key) DO NOTHING',['_p_edition_friday',nextFriday(new Date())]);
+  const anchor = (await db.get('SELECT value FROM admin_settings WHERE key=$1',['_p_edition_friday'])).value;
+  const entries = [
+    ['Sillage','Ferry Wake','Vu de la poupe, le quai disparaît entre les deux branches du sillage.','From the stern, the wharf vanishes between the two arms of the wake.',0,'18:30',78,'https://media.liasse.tech/upload/v1796280025/tapavis_tenant_signal-ridge-screenings/build_signal-ridge-screenings_009c0962-12ef-443f-8d16-a72a597f1459.png'],
+    ['Fenêtre au nord','North Window','D’un étage à l’autre, un seul carreau retient encore la lumière.','Floor by floor the facade goes dark; one pane holds the light.',0,'20:10',87,'https://media.liasse.tech/upload/v1796280025/tapavis_tenant_signal-ridge-screenings/build_signal-ridge-screenings_9db15719-5578-48f1-ad19-67e9ac1056e1.png'],
+    ['La colline des antennes','Relay Hill','L’herbe se couche sur la crête. Le mât reste droit dans le vent.','Grass bends along the crest. The mast holds straight against the wind.',0,'22:00',94,'https://media.liasse.tech/upload/v1796280025/tapavis_tenant_signal-ridge-screenings/build_signal-ridge-screenings_1f6a1a07-af5b-41ab-bb19-f617280c0fff.png'],
+    ['Le déversoir','Spillway','Une feuille descend les gradins de béton, puis ressort du remous.','A leaf drops down the concrete steps and reappears beyond the eddy.',1,'18:45',80,'https://media.liasse.tech/upload/v1796280025/tapavis_tenant_signal-ridge-screenings/build_signal-ridge-screenings_c8b29008-cfb1-4d3c-a9eb-5ecb961bfed6.png'],
+    ['Papier carbone','Carbon Copy','Deux tracés de rues se superposent. Au détour d’une ruelle, les lignes se séparent.','Two street plans lie one over the other. At an alley mouth, the lines part.',1,'20:30',93,'https://media.liasse.tech/upload/v1796280027/tapavis_tenant_signal-ridge-screenings/build_signal-ridge-screenings_236b377e-d6a6-4fee-b5aa-9a1cddcde2b4.png'],
+    ['La boucle de nuit','Night Loop','Sous les fils du tramway, la ville passe au lendemain.','Beneath the streetcar wires, the city slips into tomorrow.',1,'23:10',91,'https://media.liasse.tech/upload/v1796280027/tapavis_tenant_signal-ridge-screenings/build_signal-ridge-screenings_0d0b14f8-2f2e-45cc-821e-bc0a6cb63edb.png']
+  ];
+  const values = [];
+  const tuples = entries.map(([fr,en,nf,ne,offset,time,dur,img],i) => {
+    const p = values.length;
+    values.push(i+1,fr,en,nf,ne,shift(anchor,offset),time,dur,img,'signal-ridge-e01-s'+String(i+1).padStart(2,'0')+'@signalridge.invalid');
+    return `($${p+1}::int,$${p+2}::text,$${p+3}::text,$${p+4}::text,$${p+5}::text,$${p+6}::date,$${p+7}::time,$${p+8}::int,$${p+9}::text,$${p+10}::text)`;
+  });
+  await db.run(`WITH once AS (INSERT INTO admin_settings (key,value) VALUES ('_p_seed_screenings','1') ON CONFLICT(key) DO NOTHING RETURNING key), vals(n,fr,en,nf,ne,d,h,dur,img,uid) AS (VALUES ${tuples.join(',')}), slots AS (SELECT vals.*,((d+h) AT TIME ZONE 'America/Toronto') AS instant FROM vals,once) INSERT INTO screenings (title,title_en,note,note_en,slot,image_url,uid) SELECT fr,en,nf,ne,tstzrange(instant,instant+dur*INTERVAL '1 minute','[)'),img,uid FROM slots ORDER BY n`,values);
+  for (const [i,row] of entries.entries()) {
+    await db.run("INSERT INTO admin_settings (key,value) VALUES ($1,$2) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW() WHERE left(admin_settings.value,2)='{{'",[imageKey(i+1),row[7]]);
+  }
+  await db.run("INSERT INTO admin_settings (key,value) VALUES ('_p_nav_logo_url',$1) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW() WHERE left(admin_settings.value,2)='{{'",['https://media.liasse.tech/upload/v1796280025/tapavis_tenant_signal-ridge-screenings/build_signal-ridge-screenings_e263ffa2-fce3-4e85-9fe2-e93a7c674450.png']);
+  await db.run(`WITH once AS (INSERT INTO admin_settings (key,value) VALUES ('_p_seed_notes','1') ON CONFLICT(key) DO NOTHING RETURNING key) INSERT INTO posts (title,title_en,content,content_en,category,published) SELECT v.*,0 FROM once CROSS JOIN (VALUES ('Lire le sillage','Reading the wake','Garder les deux branches du sillage visibles dans la petite image.','Keep both arms of the wake visible in the small frame.','Image'),('Le changement de jour','The change of day','Le dernier plan du samedi appartient au dimanche. Vérifier les deux dates sur la fiche.','Saturday’s last shot belongs to Sunday. Check both dates on the time sheet.','Horaire'),('Intervalle sans image','An interval without a picture','Laisser le papier nu entre les séances : cette largeur indique le temps du changement.','Leave the paper bare between films: this width is the changeover time.','Montage'),('Grille décalée','Offset grid','Agrandir le plan des rues sans réaligner ses deux passages.','Enlarge the street plan without bringing the two impressions back into register.','Image')) AS v(a,b,c,d,e)`);
+};

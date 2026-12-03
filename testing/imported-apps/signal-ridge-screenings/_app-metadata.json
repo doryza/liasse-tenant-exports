@@ -1,0 +1,123 @@
+{
+  "slug": "signal-ridge-screenings",
+  "displayName": "Signal Ridge Screenings",
+  "description": "Build a bilingual fictional film society schedule for two upcoming evenings in America/Toronto with six screenings. Show the Toronto start, duration, and end, including a late show that crosses midnight. Each detail page exports one valid .ics event with actual start/end instants and a stable UID. Language switching keeps the screening. A day filter and an empty-state reset work on mobile. No tickets, email or external calendar API.",
+  "status": "active",
+  "generationVersion": 1,
+  "primaryColor": "#2858ef",
+  "iconUrl": "https://media.liasse.tech/upload/v1796321015/tapavis_tenant_signal-ridge-screenings/icon_signal-ridge-screenings_e0838e2e-64e8-4d22-84b3-5472c9b4780d.png",
+  "enabledAuthMethods": [
+    "webauthn",
+    "sms",
+    "email"
+  ],
+  "notificationsEnabled": true,
+  "geolocationEnabled": true,
+  "customConfig": {
+    "language": "both",
+    "buildNotify": {
+      "sms": false,
+      "push": false,
+      "email": true,
+      "language": "fr",
+      "smsNumber": null
+    },
+    "businessName": "Signal Ridge Screenings",
+    "contactEmail": "signal-ridge-screenings@example.invalid",
+    "contactPhone": null,
+    "siteImportId": null,
+    "homepageBrief": "Build a bilingual fictional film society schedule for two upcoming evenings in America/Toronto with six screenings. Show the Toronto start, duration, and end, including a late show that crosses midnight. Each detail page exports one valid .ics event with actual start/end instants and a stable UID. Language switching keeps the screening. A day filter and an empty-state reset work on mobile. No tickets, email or external calendar API.",
+    "tenantJourney": "single-design",
+    "designManifest": {
+      "concept": "Midnight Splice",
+      "copyVoice": "Economical fr-CA and en-CA programme notes, with exact 24-hour Toronto times.",
+      "elements": {
+        "blogSurfaced": false,
+        "pages": [
+          "Bilingual programme with dated start-day filters",
+          "Language-prefixed screening details with single-event .ics downloads",
+          "Owner dashboard, screening editor, private desk notes and wording editor"
+        ],
+        "userLogin": false
+      },
+      "heroThesis": "Six films occupy two Toronto evenings, but the last image belongs to Sunday.",
+      "iconDirection": "A paper-white ridge on a cobalt square breaks near its right edge, with a short final peak continuing beyond the cut.",
+      "palette": {
+        "accents": [
+          "#A63B27"
+        ],
+        "ground": "#F6F3E9",
+        "ink": "#172027",
+        "primary": "#2858EF"
+      },
+      "signatureMove": "Two illustrated tracks share an 18:00–01:00 axis; paper gaps measure changeovers, and the oxide midnight cut crosses Night Loop exactly 50 minutes into its 91-minute frame.",
+      "summary": "A repertory screening sheet makes elapsed time visible through six cobalt illustrations separated by the actual changeovers.",
+      "typography": "Newsreader Medium for headlines and film titles, Newsreader italic for programme notes, and IBM Plex Sans with tabular figures for timing and controls."
+    },
+    "businessAddress": null,
+    "buildRequestedAt": "2026-12-03T06:21:59.191Z",
+    "designDirections": {
+      "directions": [
+        {
+          "concept": "Midnight Splice",
+          "palette": {
+            "ink": "#172027",
+            "ground": "#F6F3E9",
+            "accents": [
+              "#A63B27"
+            ],
+            "primary": "#2858EF"
+          }
+        }
+      ],
+      "recommendedIndex": 0
+    },
+    "siteImportSnapshot": null,
+    "consultationPresentedAt": null
+  },
+  "promptHistory": [
+    {
+      "prompt": "Build a bilingual fictional film society schedule for two upcoming evenings in America/Toronto with six screenings. Show the Toronto start, duration, and end, including a late show that crosses midnight. Each detail page exports one valid .ics event with actual start/end instants and a stable UID. Language switching keeps the screening. A day filter and an empty-state reset work on mobile. No tickets, email or external calendar API.",
+      "timestamp": "2026-12-03T18:03:37.849Z",
+      "changeNotes": "Built the bilingual Signal Ridge programme around a shared evening timeline. Edition dates are set once, and each screening’s detail page and calendar download use the same Toronto start instant and elapsed runtime. The day filter, language switch and return link preserve browsing context; the owner can manage screenings, artwork and wording without adding tickets, accounts or email.\n\nThe screening editor now previews the Toronto end date and time, including midnight crossings, and identifies conflicting screenings before save. The existing database constraint remains authoritative. Module discovery now returns the dashboard’s expected array, and wording saves verify the server’s acknowledgement before showing success.\n\nEach screening row is now one link, with a visible keyboard outline and cobalt feedback on the title and arrow. The timeline adds localized 20:00 and 22:00 labels and fine hourly ticks without changing the artwork or midnight cut; the mobile masthead gives FR, EN, and Menu 44×44px targets. Filters now announce the selected day and screening count, and only an empty-state reset scrolls an offscreen All/Tous control into view. Both calendar download labels now explain what the file is for, while preserving owner overrides.",
+      "generationId": 10739,
+      "filesModified": [
+        "seed.js",
+        "routes.js",
+        "schema.sql",
+        "lib/copy.js",
+        "lib/store.js",
+        "manifest.json",
+        "lib/edition.js",
+        "lib/modules.js",
+        "lib/calendar.js",
+        "public/icon.svg",
+        "views/admin.ejs",
+        "views/index.ejs",
+        "public/frame.svg",
+        "public/js/app.js",
+        "views/notice.ejs",
+        "site.contract.json",
+        "views/screening.ejs",
+        "public/css/styles.css",
+        "views/admin-posts.ejs",
+        "public/js/programme.js",
+        "views/admin-settings.ejs",
+        "public/js/admin-module.js",
+        "views/partials/footer.ejs",
+        "views/partials/header.ejs",
+        "views/partials/strips.ejs",
+        "views/admin-screenings.ejs",
+        "public/css/admin-styles.css",
+        "public/js/admin-settings.js",
+        "views/partials/admin-top.ejs",
+        "views/partials/admin-shell.ejs",
+        "views/partials/admin-sidebar.ejs"
+      ]
+    }
+  ],
+  "apiVariables": [],
+  "createdAt": "2026-12-03T06:21:59.193Z",
+  "updatedAt": "2026-12-03T18:03:40.581Z",
+  "exportedAt": "2026-12-03T18:03:40.861Z"
+}

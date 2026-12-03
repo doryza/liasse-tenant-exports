@@ -1,0 +1,276 @@
+{
+  "exportedAt": "2026-12-03T18:03:40.882Z",
+  "tables": {
+    "admin_users": {
+      "columns": [
+        "id",
+        "name",
+        "email",
+        "password_hash",
+        "display_name",
+        "role",
+        "active",
+        "activation_token",
+        "invited_by",
+        "invite_token",
+        "invite_expires_at",
+        "last_login_at",
+        "is_active",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_invites": {
+      "columns": [
+        "id",
+        "email",
+        "token",
+        "role",
+        "status",
+        "invited_by",
+        "expires_at",
+        "accepted_at",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "admin_webauthn_credentials": {
+      "columns": [
+        "id",
+        "admin_user_id",
+        "credential_id",
+        "public_key",
+        "counter",
+        "device_name",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "screenings": {
+      "columns": [
+        "id",
+        "uid",
+        "title",
+        "title_en",
+        "note",
+        "note_en",
+        "slot",
+        "image_url",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 6,
+      "sampleRows": [
+        {
+          "id": 1,
+          "uid": "signal-ridge-e01-s01@signalridge.invalid",
+          "title": "Sillage",
+          "title_en": "Ferry Wake",
+          "note": "Vu de la poupe, le quai disparaît entre les deux branches du sillage.",
+          "note_en": "From the stern, the wharf vanishes between the two arms of the wake.",
+          "slot": "[\"2026-12-04 23:30:00+00\",\"2026-12-05 00:48:00+00\")",
+          "image_url": "https://media.liasse.tech/upload/v1796280025/tapavis_tenant_signal-ridge-screenings/build_signal-ridge-screenings_009c0962-12ef-443f-8d16-a72a597f1459.png",
+          "created_at": "2026-12-03T18:03:20.496Z",
+          "updated_at": "2026-12-03T18:03:20.496Z"
+        },
+        {
+          "id": 2,
+          "uid": "signal-ridge-e01-s02@signalridge.invalid",
+          "title": "Fenêtre au nord",
+          "title_en": "North Window",
+          "note": "D’un étage à l’autre, un seul carreau retient encore la lumière.",
+          "note_en": "Floor by floor the facade goes dark; one pane holds the light.",
+          "slot": "[\"2026-12-05 01:10:00+00\",\"2026-12-05 02:37:00+00\")",
+          "image_url": "https://media.liasse.tech/upload/v1796280025/tapavis_tenant_signal-ridge-screenings/build_signal-ridge-screenings_9db15719-5578-48f1-ad19-67e9ac1056e1.png",
+          "created_at": "2026-12-03T18:03:20.496Z",
+          "updated_at": "2026-12-03T18:03:20.496Z"
+        },
+        {
+          "id": 3,
+          "uid": "signal-ridge-e01-s03@signalridge.invalid",
+          "title": "La colline des antennes",
+          "title_en": "Relay Hill",
+          "note": "L’herbe se couche sur la crête. Le mât reste droit dans le vent.",
+          "note_en": "Grass bends along the crest. The mast holds straight against the wind.",
+          "slot": "[\"2026-12-05 03:00:00+00\",\"2026-12-05 04:34:00+00\")",
+          "image_url": "https://media.liasse.tech/upload/v1796280025/tapavis_tenant_signal-ridge-screenings/build_signal-ridge-screenings_1f6a1a07-af5b-41ab-bb19-f617280c0fff.png",
+          "created_at": "2026-12-03T18:03:20.496Z",
+          "updated_at": "2026-12-03T18:03:20.496Z"
+        },
+        {
+          "id": 4,
+          "uid": "signal-ridge-e01-s04@signalridge.invalid",
+          "title": "Le déversoir",
+          "title_en": "Spillway",
+          "note": "Une feuille descend les gradins de béton, puis ressort du remous.",
+          "note_en": "A leaf drops down the concrete steps and reappears beyond the eddy.",
+          "slot": "[\"2026-12-05 23:45:00+00\",\"2026-12-06 01:05:00+00\")",
+          "image_url": "https://media.liasse.tech/upload/v1796280025/tapavis_tenant_signal-ridge-screenings/build_signal-ridge-screenings_c8b29008-cfb1-4d3c-a9eb-5ecb961bfed6.png",
+          "created_at": "2026-12-03T18:03:20.496Z",
+          "updated_at": "2026-12-03T18:03:20.496Z"
+        },
+        {
+          "id": 5,
+          "uid": "signal-ridge-e01-s05@signalridge.invalid",
+          "title": "Papier carbone",
+          "title_en": "Carbon Copy",
+          "note": "Deux tracés de rues se superposent. Au détour d’une ruelle, les lignes se séparent.",
+          "note_en": "Two street plans lie one over the other. At an alley mouth, the lines part.",
+          "slot": "[\"2026-12-06 01:30:00+00\",\"2026-12-06 03:03:00+00\")",
+          "image_url": "https://media.liasse.tech/upload/v1796280027/tapavis_tenant_signal-ridge-screenings/build_signal-ridge-screenings_236b377e-d6a6-4fee-b5aa-9a1cddcde2b4.png",
+          "created_at": "2026-12-03T18:03:20.496Z",
+          "updated_at": "2026-12-03T18:03:20.496Z"
+        },
+        {
+          "id": 6,
+          "uid": "signal-ridge-e01-s06@signalridge.invalid",
+          "title": "La boucle de nuit",
+          "title_en": "Night Loop",
+          "note": "Sous les fils du tramway, la ville passe au lendemain.",
+          "note_en": "Beneath the streetcar wires, the city slips into tomorrow.",
+          "slot": "[\"2026-12-06 04:10:00+00\",\"2026-12-06 05:41:00+00\")",
+          "image_url": "https://media.liasse.tech/upload/v1796280027/tapavis_tenant_signal-ridge-screenings/build_signal-ridge-screenings_0d0b14f8-2f2e-45cc-821e-bc0a6cb63edb.png",
+          "created_at": "2026-12-03T18:03:20.496Z",
+          "updated_at": "2026-12-03T18:03:20.496Z"
+        }
+      ]
+    },
+    "admin_settings": {
+      "columns": [
+        "key",
+        "value",
+        "updated_at"
+      ],
+      "totalRows": 40,
+      "sampleRows": [
+        {
+          "key": "_p_edition_friday",
+          "value": "2026-12-04",
+          "updated_at": "2026-12-03T18:03:20.463Z"
+        },
+        {
+          "key": "_p_seed_screenings",
+          "value": "1",
+          "updated_at": "2026-12-03T18:03:20.496Z"
+        },
+        {
+          "key": "_p_hero_image_url",
+          "value": "https://media.liasse.tech/upload/v1796280025/tapavis_tenant_signal-ridge-screenings/build_signal-ridge-screenings_009c0962-12ef-443f-8d16-a72a597f1459.png",
+          "updated_at": "2026-12-03T18:03:20.516Z"
+        },
+        {
+          "key": "_p_frame_2_image_url",
+          "value": "https://media.liasse.tech/upload/v1796280025/tapavis_tenant_signal-ridge-screenings/build_signal-ridge-screenings_9db15719-5578-48f1-ad19-67e9ac1056e1.png",
+          "updated_at": "2026-12-03T18:03:20.531Z"
+        },
+        {
+          "key": "_p_frame_3_image_url",
+          "value": "https://media.liasse.tech/upload/v1796280025/tapavis_tenant_signal-ridge-screenings/build_signal-ridge-screenings_1f6a1a07-af5b-41ab-bb19-f617280c0fff.png",
+          "updated_at": "2026-12-03T18:03:20.545Z"
+        },
+        {
+          "key": "_p_frame_4_image_url",
+          "value": "https://media.liasse.tech/upload/v1796280025/tapavis_tenant_signal-ridge-screenings/build_signal-ridge-screenings_c8b29008-cfb1-4d3c-a9eb-5ecb961bfed6.png",
+          "updated_at": "2026-12-03T18:03:20.560Z"
+        },
+        {
+          "key": "_p_frame_5_image_url",
+          "value": "https://media.liasse.tech/upload/v1796280027/tapavis_tenant_signal-ridge-screenings/build_signal-ridge-screenings_236b377e-d6a6-4fee-b5aa-9a1cddcde2b4.png",
+          "updated_at": "2026-12-03T18:03:20.576Z"
+        },
+        {
+          "key": "_p_frame_6_image_url",
+          "value": "https://media.liasse.tech/upload/v1796280027/tapavis_tenant_signal-ridge-screenings/build_signal-ridge-screenings_0d0b14f8-2f2e-45cc-821e-bc0a6cb63edb.png",
+          "updated_at": "2026-12-03T18:03:20.594Z"
+        },
+        {
+          "key": "_p_nav_logo_url",
+          "value": "https://media.liasse.tech/upload/v1796280025/tapavis_tenant_signal-ridge-screenings/build_signal-ridge-screenings_e263ffa2-fce3-4e85-9fe2-e93a7c674450.png",
+          "updated_at": "2026-12-03T18:03:20.612Z"
+        },
+        {
+          "key": "_p_seed_notes",
+          "value": "1",
+          "updated_at": "2026-12-03T18:03:20.629Z"
+        }
+      ]
+    },
+    "site_visits": {
+      "columns": [
+        "id",
+        "path",
+        "created_at"
+      ],
+      "totalRows": 0,
+      "sampleRows": []
+    },
+    "posts": {
+      "columns": [
+        "id",
+        "title",
+        "title_en",
+        "content",
+        "content_en",
+        "image_url",
+        "category",
+        "published",
+        "created_at",
+        "updated_at"
+      ],
+      "totalRows": 4,
+      "sampleRows": [
+        {
+          "id": 1,
+          "title": "Lire le sillage",
+          "title_en": "Reading the wake",
+          "content": "Garder les deux branches du sillage visibles dans la petite image.",
+          "content_en": "Keep both arms of the wake visible in the small frame.",
+          "image_url": null,
+          "category": "Image",
+          "published": 0,
+          "created_at": "2026-12-03T18:03:20.629Z",
+          "updated_at": "2026-12-03T18:03:20.629Z"
+        },
+        {
+          "id": 2,
+          "title": "Le changement de jour",
+          "title_en": "The change of day",
+          "content": "Le dernier plan du samedi appartient au dimanche. Vérifier les deux dates sur la fiche.",
+          "content_en": "Saturday’s last shot belongs to Sunday. Check both dates on the time sheet.",
+          "image_url": null,
+          "category": "Horaire",
+          "published": 0,
+          "created_at": "2026-12-03T18:03:20.629Z",
+          "updated_at": "2026-12-03T18:03:20.629Z"
+        },
+        {
+          "id": 3,
+          "title": "Intervalle sans image",
+          "title_en": "An interval without a picture",
+          "content": "Laisser le papier nu entre les séances : cette largeur indique le temps du changement.",
+          "content_en": "Leave the paper bare between films: this width is the changeover time.",
+          "image_url": null,
+          "category": "Montage",
+          "published": 0,
+          "created_at": "2026-12-03T18:03:20.629Z",
+          "updated_at": "2026-12-03T18:03:20.629Z"
+        },
+        {
+          "id": 4,
+          "title": "Grille décalée",
+          "title_en": "Offset grid",
+          "content": "Agrandir le plan des rues sans réaligner ses deux passages.",
+          "content_en": "Enlarge the street plan without bringing the two impressions back into register.",
+          "image_url": null,
+          "category": "Image",
+          "published": 0,
+          "created_at": "2026-12-03T18:03:20.629Z",
+          "updated_at": "2026-12-03T18:03:20.629Z"
+        }
+      ]
+    }
+  }
+}
