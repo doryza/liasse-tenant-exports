@@ -53,11 +53,31 @@ module.exports = function (services) {
 
   // --- The page -----------------------------------------------------------
   function renderHome(req, res) {
-    res.render('index', { canonical: req.lang === 'en' ? 'en/' : '.' });
+    const portal = services.partnerPortal || 'https://order.command.restaurant/promo-partners';
+    const expires = new Date(Date.now() + 60 * 86400000);
+    res.render('index', { canonical: req.lang === 'en' ? 'en/' : '.', portal,
+      demo: services.partnerDemo === true,
+      exampleExpiry: expires.toLocaleDateString(req.lang + '-CA', {
+        timeZone: 'America/Toronto', day: 'numeric', month: 'short', year: 'numeric' }),
+    });
   }
   router.get('/', renderHome);
   router.get('/en/', renderHome);
   router.get('/en', (req, res) => res.redirect(301, tenantPath(req, '/en/')));
+
+  // Member access is confined to the custom domain. Command owns the
+  // sign-in challenge, authorization, offers, pass data and the ledger.
+  require('./lib/shop')({ router, services, tenantPath });
+  router.get('/shop', (req, res) => {
+    if (!services.shopOrigin && (String(req.get('Host')).toLowerCase() !== 'promodollars.ca' || tenantPath(req, '/') !== '/')) {
+      return res.redirect(302, 'https://promodollars.ca/shop?lang=' + req.lang);
+    }
+    res.set('Referrer-Policy', 'no-referrer');
+    res.set('Cache-Control', 'private, no-store');
+    res.set('Content-Security-Policy', "frame-ancestors 'none'; object-src 'none'; base-uri 'self'");
+    res.render('shop');
+  });
+  router.get('/shop/', (req, res) => res.redirect(302, tenantPath(req, '/shop?lang=' + req.lang)));
 
   // --- Owner console ------------------------------------------------------
   router.get('/admin', wrap(async (req, res) => {

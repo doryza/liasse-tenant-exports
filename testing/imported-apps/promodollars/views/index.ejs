@@ -15,26 +15,98 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Instrument+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="public/css/site.css">
+<link rel="stylesheet" href="public/css/partners.css">
+<script defer src="public/js/partners.js"></script>
 </head>
-<body class="stage-page">
-<a class="skip" href="#main"><%= t.skip %></a>
-
-<header class="top">
-  <a class="house" href="<%= homeHref %>"><%= t.brand %></a>
-  <a class="lang" href="<%= otherLangHref %>" hreflang="<%= lang === 'en' ? 'fr' : 'en' %>" lang="<%= lang === 'en' ? 'fr' : 'en' %>" aria-label="<%= t.other_language_label %>"><%= t.other_language %></a>
+<%
+const fr = lang === 'fr';
+const say = (f, e) => fr ? f : e;
+const start = portal + '?lng=' + lang + '#create';
+const shop = demo ? portal + '/passes?lng=' + lang : 'shop?lang=' + lang;
+const motto = word('motto');
+const split = motto.indexOf('. ');
+const money = n => fr ? n + ' $' : '$' + n;
+%>
+<body class="partners">
+<a class="skip" href="<%= homeHref %>#main"><%= t.skip %></a>
+<div class="night">
+<header class="wrap mast">
+  <a class="logo" href="<%= homeHref %>"><span class="mark"><%- include('partials/coin') %></span>Promo Dollars</a>
+  <nav aria-label="<%= say('Navigation','Navigation') %>">
+    <a href="<%= homeHref %>#how"><%= say('Fonctionnement','How it works') %></a>
+    <a href="<%= homeHref %>#calculator"><%= say('Simulateur','Calculator') %></a>
+    <a href="<%= homeHref %>#faq">FAQ</a>
+    <a href="<%= portal %>?lng=<%= lang %>#login"><%= say('Espace commerce','Business portal') %> ↗</a>
+  </nav>
+  <div class="actions">
+    <a class="locale" href="<%= otherLangHref %>" aria-label="<%= t.other_language_label %>"><%= t.other_language %></a>
+    <a class="login" href="<%= shop %>"><%= say('Mon solde','My balance') %> <span>→</span></a>
+  </div>
 </header>
-
-<main id="main" class="stage">
-  <div class="emblem"><%- include('partials/coin') %></div>
-  <h1 class="name"><%= t.brand %><span class="dot" aria-hidden="true">.</span></h1>
-  <div class="rule" aria-hidden="true"></div>
-  <p class="status" data-setting-key="<%= wordKey('status') %>"><%= word('status') %></p>
-  <p class="motto" data-setting-key="<%= wordKey('motto') %>"><%= word('motto') %></p>
+<main class="wrap hero" id="main">
+  <div class="pitch">
+    <p class="label" data-setting-key="<%= wordKey('status') %>"><%= word('status') %></p>
+    <h1 data-setting-key="<%= wordKey('motto') %>"><%= split === -1 ? motto : motto.slice(0,split+1) %><% if(split !== -1) { %><br><em><%= motto.slice(split+2) %></em><% } %></h1>
+    <p class="lead"><%= say('Les membres de Command.Restaurant échangent leurs Promo Dollars contre une passe de rabais à votre image. Vous choisissez le taux, la limite et la date d’expiration.', 'Command.Restaurant members trade their Promo Dollars for a discount pass with your brand. You set the rate, the limit and the expiry date.') %></p>
+    <div class="cta"><a class="primary" href="<%= start %>"><%= say('Créer une offre','Create an offer') %> <span>→</span></a>
+    <a class="quiet" href="<%= shop %>"><%= say('Voir les passes','Shop passes') %> ↗</a></div>
+  </div>
+  <figure class="art" aria-label="<%= say('Exemple de passe Spa Boréal','Example Spa Boréal pass') %>">
+    <svg class="rings" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+    <% for(let i=0;i<42;i++){ %><ellipse transform="rotate(<%= i*3 %> 310 310)" cx="310" cy="310" rx="299" ry="214" stroke="currentColor" stroke-width="0.7"/><% } %>
+    </svg>
+    <img alt="" class="token token-b" src="public/art/coin.svg">
+    <div class="sample">
+      <div class="passhead"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 31 19 5l16 26H2Zm8 0 17-21 11 21H10Zm-4-7h25M14 17h12"/></svg>Spa Boréal <small style="margin-left:auto;font-size:.36em"><%= say('Exemple','Example') %></small></div>
+      <img src="public/art/boreal.svg" alt="" class="landscape">
+      <div class="benefit"><div><small><%= say('Rabais maximal','Save up to') %></small><strong><%= money(50) %></strong></div>
+      <div><small><%= say('Par visite','Per visit') %></small><b><%= say('25 %','25%') %></b><span><%= say('Dès 100 $','On $100+') %></span></div></div>
+      <div class="stub"><div><small><%= say('Valide jusqu’au','Valid through') %></small><b><%= exampleExpiry %></b><span>Saint-Sauveur, QC</span></div><img src="public/art/example.svg" alt=""></div>
+    </div>
+    <img alt="" class="token token-a" src="public/art/coin.svg">
+  </figure>
 </main>
-
-<footer class="foot">
-  <span>© <%= currentYear %> <%= t.brand %></span>
-  <span class="aside" data-setting-key="<%= wordKey('aside') %>"><%= word('aside') %></span>
-</footer>
+</div>
+<section class="wrap steps" id="how">
+  <% for (const [i, [title,body]] of [
+    [say('Créez votre passe','Design your pass'),say('Ajoutez vos couleurs et vos conditions. Limitez le nombre de passes pour contrôler le rabais total.', 'Choose your colours and terms. Set a pass limit to control the total discount you offer.')],
+    [say('Le client fait l’échange','Members exchange'),say('Le membre voit le coût et les conditions avant de confirmer sur ce site ou dans l’appli, puis ajoute la passe à son portefeuille.', 'Members review the cost and terms here or in the app, then save the pass to their phone’s wallet.')],
+    [say('Validez en boutique','Redeem in store'),say('Scannez le code et entrez le sous-total admissible. Appliquez le rabais affiché à votre caisse avant taxes.', 'Scan the code and enter the eligible subtotal. Apply the displayed discount at your register before tax.')]
+  ].entries()) { %>
+    <article><span>0<%= i+1 %></span><h2><%= title %></h2><p><%= body %></p></article>
+  <% } %>
+</section>
+<section id="calculator" class="wrap calc">
+  <div>
+    <p class="label"><%= say('Simulateur','Offer calculator') %></p>
+    <h2><%= say('Combien offrez-vous ?','What will you offer?') %></h2>
+    <p><%= say('Une passe de 50 $ coûte 50 Promo Dollars. Chaque visite de 100 $ ou plus donne droit au taux choisi, jusqu’à épuisement de la passe.', 'A $50 pass costs 50 Promo Dollars. Your rate applies to each eligible visit of $100 or more, up to the credit left on the pass.') %></p>
+    <fieldset><legend><%= say('Taux d’acceptation','Acceptance rate') %></legend>
+    <% for(const n of [10,15,20,25]){ %><label><input type="radio" name="rate" value="<%= n %>" <%= n===25?'checked':'' %>><span><%= n %><%= say(' %','%') %></span></label><% } %>
+    </fieldset>
+    <label class="range" for="bill"><%= say('Sous-total admissible','Eligible subtotal') %> <output id="subtotal"><%= money(100) %></output></label>
+    <input id="bill" type="range" min="100" max="500" value="100" step="5">
+  </div>
+  <div class="receipt" aria-live="polite">
+    <p class="label">Spa Boréal</p>
+    <dl>
+    <% for(const [id,label,value] of [
+      ['amount',say('Sous-total','Subtotal'),money(100)],['discount',say('Rabais de la passe','Pass discount'),'−'+money(25)],
+      ['due',say('À payer avant taxes','Due before tax'),money(75)],['left',say('Solde de la passe','Left on the pass'),money(25)]
+    ]) { %><div><dt><%= label %></dt><dd id="<%= id %>"><%= value %></dd></div><% } %>
+    </dl>
+    <small><%= say('Le solde peut servir lors d’une autre visite avant l’échéance.','Unused credit is good for another qualifying visit before expiry.') %></small>
+  </div>
+</section>
+<section id="faq" class="wrap faq"><h2><%= say('Questions fréquentes','Common questions') %></h2>
+<div>
+<% for(const [q,a] of [
+ [say('Qui paie le rabais ?','Who pays for the discount?'),say('Votre commerce accorde le rabais avant taxes. Il n’y a aucun remboursement par Command.Restaurant. Avec 100 passes de 50 $, le maximum de rabais est de 5 000 $.', 'Your business funds the pre-tax discount. Command.Restaurant does not reimburse it. With 100 passes worth $50 each, the most you could discount is $5,000.')],
+ [say('Quels commerces peuvent participer ?','Which businesses can join?'),say('Le projet pilote vise les commerces hors restauration, par exemple les spas, les boutiques et les centres de loisirs. La participation est gratuite pendant le projet pilote, sur approbation.', 'The pilot is for non-restaurant businesses such as spas, shops and activity centres. Participation is free during the pilot, subject to approval.')],
+ [say('Que se passe-t-il à l’expiration ?', 'What happens when a pass expires?'),say('La portion inutilisée de la passe expire à la date affichée. Les Promo Dollars non échangés gardent leurs conditions habituelles. Si le commerce ne peut honorer la passe, la portion non fournie retourne au solde Promo Dollars.', 'Unused pass credit expires on the date shown. Unexchanged Promo Dollars keep their usual terms. If the business cannot honour the pass, the unfulfilled portion returns to the member’s Promo Dollars balance.')],
+ [say('Puis-je mettre une offre en pause ?', 'Can I pause an offer?'),say('Oui. Vous bloquez immédiatement les nouveaux échanges. Les passes déjà émises conservent leur taux, leurs conditions et leur échéance.', 'Yes. New exchanges stop immediately. Issued passes keep their original rate, terms and expiry date.')]
+]) { %><details><summary><%= q %></summary><p><%= a %></p></details><% } %>
+</div></section>
+<footer class="wrap foot"><a href="<%= portal %>?lng=<%= lang %>#login"><%= say('Espace commerce','Business portal') %> ↗</a><span>© <%= currentYear %> Promo Dollars</span><span class="aside" data-setting-key="<%= wordKey('aside') %>"><%= word('aside') %></span></footer>
 </body>
 </html>

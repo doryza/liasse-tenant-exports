@@ -1,0 +1,98 @@
+<%
+  const fr = lang === 'fr';
+  const say = (f, e) => fr ? f : e;
+  const login = 'shop/login?lang=' + lang;
+%>
+<!doctype html>
+<html lang="<%= lang %>-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#092a21">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title><%= say('Boutique de passes','Pass shop') %> · Promo Dollars</title>
+<link rel="stylesheet" href="public/css/site.css">
+<link rel="stylesheet" href="public/css/partners.css">
+<link rel="stylesheet" href="public/css/shop.css">
+<script src="public/js/shop.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+</head>
+<body class="partners shop">
+<div class="night">
+<header class="wrap mast">
+  <a class="logo" href="<%= homeHref %>"><span class="mark"><%- include('partials/coin') %></span>Promo Dollars</a>
+  <div role="navigation" class="actions">
+    <a class="locale" href="shop?lang=<%= fr ? 'en' : 'fr' %>"><%= t.other_language %></a>
+    <a class="business" href="<%= homeHref %>"><%= say('Pour les commerces','For businesses') %> ↗</a>
+    <a class="login" id="sign-in" href="<%= login %>"><%= say('Accéder','Continue') %></a>
+    <button class="login" id="sign-out" hidden><%= say('Quitter','Sign out') %></button>
+  </div>
+</header>
+<section class="wrap profile">
+  <div>
+    <p class="label">Command.Restaurant</p>
+    <h1><%= say('Boutique de passes','Pass shop') %></h1>
+    <p class="intro"><%= say('Échangez vos Promo Dollars contre des passes de rabais chez les commerces participants.', 'Trade your Promo Dollars for discount passes at participating local businesses.') %></p>
+  </div>
+  <section class="account" aria-live="polite">
+    <img src="public/art/coin.svg" alt="">
+    <div id="guest">
+      <h2><%= say('Vous avez des Promo Dollars ?', 'Already earning Promo Dollars?') %></h2>
+      <p><%= say('Retrouvez votre solde et vos passes avec votre compte Command.Restaurant.', 'Use your Command.Restaurant account to see your balance and passes.') %></p>
+      <a class="primary" href="<%= login %>"><%= say('Continuer avec Command.Restaurant', 'Continue with Command.Restaurant') %> →</a>
+    </div>
+    <div id="member" hidden>
+      <span><%= say('Promo Dollars disponibles', 'Available Promo Dollars') %></span>
+      <strong id="available"></strong><span id="pending"></span>
+    </div>
+  </section>
+</section>
+</div>
+<main class="wrap">
+  <div id="notice" tabindex="-1" role="alert" hidden></div>
+  <p id="checking" role="status"><%= say('Chargement de la boutique…','Loading the shop…') %></p>
+  <noscript><%= say('Activez JavaScript pour ouvrir votre compte et consulter les offres.', 'Enable JavaScript to sign in and view offers.') %></noscript>
+  <section id="shop" hidden>
+    <p id="verify" hidden><%= say('Confirmez votre numéro et votre adhésion dans Command.Restaurant pour faire un échange.', 'Confirm your number and program membership in Command.Restaurant to exchange.') %> <a href="https://order.command.restaurant/manger/compte?promo=1&amp;lng=<%= lang %>"><%= say('Compte Command', 'Command account') %> ↗</a></p>
+    <div class="bar">
+      <div class="tabs">
+        <button id="browse" aria-pressed="true"><%= say('Offres','Offers') %></button>
+        <button id="mine" aria-pressed="false" hidden><%= say('Mes passes','My passes') %> <span id="count"></span></button>
+      </div>
+      <div class="filters" hidden>
+        <input type="search" placeholder="<%= say('Commerce ou ville', 'Business or city') %>" aria-label="<%= say('Commerce ou ville', 'Business or city') %>" id="filter">
+        <label id="affordable" hidden><input type="checkbox" id="within"> <%= say('Selon mon solde','Within my balance') %></label>
+      </div>
+    </div>
+    <div id="cards" aria-live="polite"></div>
+    <section class="empty" id="empty" hidden>
+      <img src="public/art/boreal.svg" alt="">
+      <div><h2 id="empty-title"></h2><p id="empty-body"></p>
+        <button id="reset" hidden><%= say('Effacer les filtres','Clear filters') %></button>
+        <a id="learn" href="<%= homeHref %>#calculator"><%= say('Essayer un exemple de rabais', 'Try a sample discount') %> →</a>
+      </div>
+    </section>
+  </section>
+  <div class="guide">
+    <h2><%= say('Comment utiliser une passe','How a pass works') %></h2>
+    <ol>
+      <li><b><%= say('Choisissez une offre','Choose your offer') %></b><p><%= say('Vérifiez le coût, le taux, l’achat minimal et la date d’expiration avant de confirmer.', 'Review the cost, rate, minimum purchase and expiry before confirming.') %></p></li>
+      <li><b><%= say('Gardez votre passe','Save your pass') %></b><p><%= say('Votre solde disponible est débité une seule fois. Retrouvez le code dans Mes passes ou dans votre portefeuille mobile.', 'Your available balance is debited once. Find the code in My passes or save it to your mobile wallet.') %></p></li>
+      <li><b><%= say('Présentez le code','Show your code') %></b><p><%= say('Le commerce applique le rabais avant taxes. Utilisez le crédit restant lors d’une autre visite admissible avant l’échéance.', 'The business applies the discount before tax. Use any credit left on another eligible visit before expiry.') %></p></li>
+    </ol>
+  </div>
+</main>
+<footer class="wrap foot">
+  <a href="<%= homeHref %>"><%= say('Pour les commerces', 'For businesses') %> ↗</a>
+  <a href="https://command.restaurant/terms/promo-dollars?lng=<%= lang %>"><%= say('Conditions du programme','Program terms') %> ↗</a>
+  <a href="https://command.restaurant/support"><%= say('Aide','Support') %> ↗</a>
+</footer>
+<dialog id="review" aria-labelledby="review-title">
+  <h2 id="review-title"><%= say('Confirmer l’échange','Confirm exchange') %></h2>
+  <div id="summary"></div>
+  <p><%= say('L’échange est définitif. Le crédit inutilisé expire avec la passe. Si le commerce ne peut honorer la passe, la portion non fournie revient à votre solde Promo Dollars.', 'This exchange is final. Unused credit expires with the pass. If the business cannot honour it, the unfulfilled amount returns to your Promo Dollars balance.') %></p>
+  <div class="modal-actions"><button id="confirm"></button><button id="cancel"><%= say('Annuler', 'Cancel') %></button></div>
+</dialog>
+</body>
+</html>

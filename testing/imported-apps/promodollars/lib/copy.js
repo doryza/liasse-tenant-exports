@@ -4,8 +4,8 @@
  * The inline editor finds them through data-setting-key on the page.
  */
 const DEFAULTS = {
-  status_fr: 'Le registre s’ouvre bientôt',
-  status_en: 'The ledger opens soon',
+  status_fr: 'Pour les commerces locaux',
+  status_en: 'For local businesses',
   motto_fr: 'Gagnés ailleurs. Dépensés chez vous.',
   motto_en: 'Earned elsewhere. Spent with you.',
   aside_fr: 'Tout s’inscrit au registre.',

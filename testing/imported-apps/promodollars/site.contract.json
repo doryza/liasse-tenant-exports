@@ -3,8 +3,8 @@
   "slug": "promodollars",
   "canonical": "https://liasse.tech/pwa/promodollars/",
   "intended_domain": "promodollars.ca",
-  "reference": "Operator build, 2026-10-29 (no build request): coming-soon page for Promo Dollars as an independent entity.",
-  "purpose": "A bilingual, deliberately sparse coming-soon page for Promo Dollars (the shared promo-dollar ledger from Command.Restaurant, to become an independent ledger any business can opt into). It says almost nothing on purpose, in the manner of vendvite.app: one coin, the name, one line.",
+  "reference": "Promo Dollars partner pilot",
+  "purpose": "Members use their existing Command.Restaurant account to trade available Promo Dollars for branded discount passes. Local businesses publish offers and redeem passes through Command.",
   "languages": {
     "default": "fr",
     "supported": [
@@ -12,11 +12,11 @@
       "en"
     ],
     "selection": "/ is French, /en/ is English; ?lang= sets the scoped pwa_lang cookie (used by /admin only).",
-    "content": "Every visible sentence is an admin_settings key <field>_fr / <field>_en with a default in lib/copy.js. An emptied key falls back to its default. Interface strings and the illustrative ledger rows are in lib/i18n.js."
+    "content": "The business headline, audience label and footer aside retain bilingual owner-editable settings. The product explanations and example calculator are localized in the page."
   },
   "design": {
-    "concept": "La pièce",
-    "thesis": "Mystery over explanation. A dark forest-black stage with one struck brass coin (inline SVG: milled edge, « P$ » in relief, a bilingual legend around the rim, a slow light sweep), the gold name with a mint full stop, a hairline rule, one line in spaced capitals and the motto in italics. Nothing else.",
+    "concept": "Gagnés ailleurs. Dépensés chez vous.",
+    "thesis": "The original brass coin beside a sample merchant pass, followed by a three-step explanation and a discount calculator.",
     "type": "Newsreader 600 (name, coin mark), Newsreader italic (motto, footer aside), Instrument Sans (capitals line, footer), IBM Plex Mono (coin legend).",
     "palette": {
       "night": "#050B08",
@@ -26,9 +26,9 @@
       "cream": "#E9E1CC"
     },
     "signature_details": [
-      "The coin is drawn in SVG (views/partials/coin.ejs), not an image: sharp at any size, legend from i18n coin_legend, fitted to the rim with textLength",
-      "Gold gradient name with a mint full stop",
-      "Coin floats and a sheen sweeps across it; both off under prefers-reduced-motion"
+      "Bilingual brass coin",
+      "Illustrated Spa Boréal pass",
+      "Interactive pre-tax receipt"
     ]
   },
   "pages": [
@@ -36,7 +36,13 @@
       "fr": "/",
       "en": "/en/",
       "view": "index",
-      "job": "Coming-soon stage: coin, name, capitals line (status), motto, footer aside"
+      "job": "Explain the pilot, model a discount and link to the business portal and shop."
+    },
+    {
+      "fr": "/shop?lang=fr",
+      "en": "/shop?lang=en",
+      "view": "shop",
+      "job": "Browse open offers, sign in with Command, exchange available rewards, recover passes and save to a mobile wallet."
     },
     {
       "path": "/admin",
@@ -45,15 +51,19 @@
     }
   ],
   "data": {
-    "admin_settings": "status, motto, aside — each _fr and _en. Rows exist only once edited."
+    "admin_settings": "status, motto, aside — each _fr and _en. Rows exist only once edited.",
+    "shop": "Command owns the ledger and issues passes. This tenant stores no account, balance or pass in its database. Use only the dedicated domain for account access."
   },
   "api": [
     "GET /api/admin/copy — current words and defaults (owner only)",
-    "PUT /api/admin/copy {values:{key:value}} — at most 200 characters each; empty deletes the row (back to default)"
+    "PUT /api/admin/copy {values:{key:value}} — at most 200 characters each; empty deletes the row (back to default)",
+    "GET /shop/login starts a verifier-bound handoff on order.command.restaurant",
+    "GET /api/shop/catalog lists offers and, for members, balances and passes",
+    "POST /api/shop/{token,exchange,pass,logout} uses a scoped shop session and same-origin requests"
   ],
-  "editor": "data-setting-key on every editable sentence (key_<lang>); data-lk on the ledger labels.",
+  "editor": "data-setting-key on status, motto and aside",
   "gaps": [
-    "No launch date, contact address or sign-up form: deliberately none (mystery brief). Add a waitlist only once a contact email for promodollars.ca exists.",
-    "The brand mark is a locally drawn placeholder coin; replace views/partials/coin.ejs and _brand-*.png when a real logo exists."
+    "Accounts, issuance and validation are handled by the separately gated Command.Restaurant partner portal.",
+    "The pilot requires approval and does not collect payment."
   ]
 }
