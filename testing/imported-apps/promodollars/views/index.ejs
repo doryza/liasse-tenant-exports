@@ -60,7 +60,7 @@ const money = n => fr ? n + ' $' : '$' + n;
     </div>
     <div class="invitation">
       <h2 data-setting-key="<%= wordKey('motto') %>"><%= split === -1 ? motto : motto.slice(0,split+1) %><% if(split !== -1) { %> <em><%= motto.slice(split+2) %></em><% } %></h2>
-      <p class="lead"><%= say('Invitez les membres à échanger leur solde disponible contre une passe de rabais à votre image. Vous fixez le taux, la limite et la date d’expiration.', 'Give members a reason to visit. Let them trade their available balance for your branded discount pass. You set the rate, limit and expiry date.') %></p>
+      <p class="lead"><%= say('Invitez les membres à échanger leur solde disponible contre une passe de rabais à votre image. Offrez jusqu’à 50 % de rabais et fixez la limite et la date d’expiration.', 'Give members a reason to visit. Let them trade their available balance for your branded discount pass. Offer up to 50% off and set your own limit and expiry date.') %></p>
     </div>
     <div class="cta"><a class="primary" href="<%= start %>"><%= say('Créer une offre','Create an offer') %> <span>→</span></a>
     <a class="quiet" href="<%= shop %>"><%= say('Voir les passes','Shop passes') %> ↗</a></div>
@@ -96,8 +96,20 @@ const money = n => fr ? n + ' $' : '$' + n;
     <p class="label"><%= say('Simulateur','Offer calculator') %></p>
     <h2><%= say('Combien offrez-vous ?','What will you offer?') %></h2>
     <p><%= say('Une passe de 50 $ coûte 50 Promo Dollars. Chaque visite de 100 $ ou plus donne droit au taux choisi, jusqu’à épuisement de la passe.', 'A $50 pass costs 50 Promo Dollars. Your rate applies to each eligible visit of $100 or more, up to the credit left on the pass.') %></p>
-    <fieldset><legend><%= say('Taux d’acceptation','Acceptance rate') %></legend>
-    <% for(const n of [10,15,20,25]){ %><label><input type="radio" name="rate" value="<%= n %>" <%= n===25?'checked':'' %>><span><%= n %><%= say(' %','%') %></span></label><% } %>
+    <fieldset><legend><%= say('Rabais par visite','Discount per visit') %></legend>
+      <div class="rates">
+        <% for(const n of [10,15,20,25,30,35,40,45,50]){ %>
+          <label class="<%= n === 50 ? 'peak-rate' : '' %>">
+            <input type="radio" name="rate" value="<%= n %>" <%= n === 25 ? 'checked' : '' %>>
+            <% if (n === 50) { %>
+              <span>
+                <svg class="glint" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M10 2C11 10 12 11 20 12C12 13 11 14 10 22C9 14 8 13 0 12C8 11 9 10 10 2ZM20 0Q20.5 3.5 24 4Q20.5 4.5 20 8Q19.5 4.5 16 4Q19.5 3.5 20 0Z"/></svg>
+                <b><%= say('50 %','50%') %></b><small><%= say('Offre vedette','Standout offer') %></small>
+              </span>
+            <% } else { %><span><%= n %><%= say(' %','%') %></span><% } %>
+          </label>
+        <% } %>
+      </div>
     </fieldset>
     <label class="range" for="bill"><%= say('Sous-total admissible','Eligible subtotal') %> <output id="subtotal"><%= money(100) %></output></label>
     <input id="bill" type="range" min="100" max="500" value="100" step="5">
@@ -110,12 +122,14 @@ const money = n => fr ? n + ' $' : '$' + n;
       ['due',say('À payer avant taxes','Due before tax'),money(75)],['left',say('Solde de la passe','Left on the pass'),money(25)]
     ]) { %><div><dt><%= label %></dt><dd id="<%= id %>"><%= value %></dd></div><% } %>
     </dl>
-    <small><%= say('Le solde peut servir lors d’une autre visite avant l’échéance.','Unused credit is good for another qualifying visit before expiry.') %></small>
+    <small id="full-credit" hidden><%= say('Le client utilise tout le crédit de sa passe en une visite.', 'The customer uses the full pass credit in one visit.') %></small>
+    <small id="remaining-credit"><%= say('Le solde peut servir lors d’une autre visite avant l’échéance.','Unused credit is good for another qualifying visit before expiry.') %></small>
   </div>
 </section>
 <section id="faq" class="wrap faq"><h2><%= say('Questions fréquentes','Common questions') %></h2>
 <div>
 <% for(const [q,a] of [
+ [say('Quel taux puis-je offrir ?', 'Which rates can I offer?'),say('Les commerces hors restauration approuvés peuvent offrir de 10 % à 50 % de rabais, par tranches de 5 points. Pour attirer de nouveaux clients, essayez une offre vedette à 50 % en quantité limitée. Le rabais ne dépasse jamais le crédit restant sur la passe. Pour les commandes au restaurant, le maximum demeure de 25 %.', 'Approved non-restaurant businesses can offer 10% to 50% off in five-point steps. To attract new customers, try a limited run of 50% passes. The discount is capped at the credit left on the pass. Restaurant orders keep their 25% maximum.')],
  [say('Qui paie le rabais ?','Who pays for the discount?'),say('Votre commerce accorde le rabais avant taxes. Il n’y a aucun remboursement par Command.Restaurant. Avec 100 passes de 50 $, le maximum de rabais est de 5 000 $.', 'Your business funds the pre-tax discount. Command.Restaurant does not reimburse it. With 100 passes worth $50 each, the most you could discount is $5,000.')],
  [say('Quels commerces peuvent participer ?','Which businesses can join?'),say('Le projet pilote vise les commerces hors restauration, par exemple les spas, les boutiques et les centres de loisirs. La participation est gratuite pendant le projet pilote, sur approbation.', 'The pilot is for non-restaurant businesses such as spas, shops and activity centres. Participation is free during the pilot, subject to approval.')],
  [say('Que se passe-t-il à l’expiration ?', 'What happens when a pass expires?'),say('La portion inutilisée de la passe expire à la date affichée. Les Promo Dollars non échangés gardent leurs conditions habituelles. Si le commerce ne peut honorer la passe, la portion non fournie retourne au solde Promo Dollars.', 'Unused pass credit expires on the date shown. Unexchanged Promo Dollars keep their usual terms. If the business cannot honour the pass, the unfulfilled portion returns to the member’s Promo Dollars balance.')],

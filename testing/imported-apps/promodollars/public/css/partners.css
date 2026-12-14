@@ -293,7 +293,14 @@
 .faq h2 {
   font-size: clamp(35px, 3.65vw, 54px);
 }
+.calc .rates {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.calc .rates label { position: relative; }
 .calc fieldset {
+  min-width: 0;
   border: 0;
   padding: 0;
   margin: 24px 0;
@@ -311,7 +318,7 @@
 }
 .calc fieldset span {
   display: inline-block;
-  width: 22%;
+  width: 100%;
   padding: 10px 0;
   text-align: center;
   border: 1px solid #8eab99;
@@ -356,6 +363,7 @@
 #discount {
   color: #167044;
 }
+.receipt small[hidden] { display: none; }
 .receipt small {
   color: #58635d;
   display: block;
@@ -620,4 +628,67 @@
   #ledger:not([hidden]) + .invitation { padding-top: 20px; }
   .pitch .cta { margin-top: 21px; }
   .pilot-note { margin-top: 10px; }
+}
+
+.peak-rate {
+  grid-column: 1 / -1;
+}
+.rates .peak-rate span {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 8px;
+  border: 1px solid #cda455;
+  color: #173a2b;
+  background: linear-gradient(105deg, #fcf3da, #ffe6aa, #fff4d9);
+}
+.peak-rate b {
+  font: 600 19px/1.25 var(--sans);
+}
+.peak-rate small {
+  border-left: 1px solid #94774477;
+  padding-left: 11px;
+  font: 600 14px/1.2 var(--sans);
+}
+.peak-rate .glint {
+  flex: none;
+  color: #96620e;
+}
+.rates .peak-rate input:checked + span {
+  border-color: #10392e;
+  color: #fff;
+  background: linear-gradient(105deg, #10392e, #175541, #10392e);
+}
+.peak-rate input:checked + span small { border-color: #e2ce9277; }
+.peak-rate input:checked + span .glint { color: #ffdf93; }
+.peak-rate input:checked + span::after {
+  content: '✓';
+  position: absolute;
+  right: 5%;
+  color: #ffdf93;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .peak-rate span::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 38%, #fff6 50%, transparent 62%);
+    transform: translateX(-75%);
+    animation: pass-sheen 5.8s ease-in-out -3.4s infinite;
+  }
+  .peak-rate .glint {
+    animation: pass-glint 5.8s ease-in-out -3.4s infinite;
+  }
+  @keyframes pass-sheen {
+    0%, 68% { transform: translateX(-75%); }
+    94%, 100% { transform: translateX(75%); }
+  }
+  @keyframes pass-glint {
+    0%, 71%, 89%, 100% { transform: rotate(0) scale(1); }
+    80% { transform: rotate(16deg) scale(1.14); }
+  }
 }

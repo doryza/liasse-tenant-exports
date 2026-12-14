@@ -220,6 +220,9 @@
       create('small', pass ? t('Crédit restant', 'Credit remaining') : t('Économisez jusqu’à', 'Save up to')),
       create('strong', money(pass ? (pass.status === 'active' ? pass.remainingCents : 0) : o.capCents))
     );
+    if (!pass && o.rate === 50) {
+      brand.append(create('span', t('✦ Jusqu’à 50 % par visite', '✦ Up to 50% off per visit'), 'top-rate'));
+    }
     article.append(brand);
     details(o, article);
     if (pass) passActions(pass, article);
