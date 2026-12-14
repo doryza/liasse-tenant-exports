@@ -68,6 +68,8 @@ module.exports = function (services) {
     const expires = new Date(Date.now() + 60 * 86400000);
     res.render('index', { snapshot, canonical: req.lang === 'en' ? 'en/' : '.', portal,
       demo: services.partnerDemo === true,
+      simToday: new Date().toLocaleDateString('en-CA', { timeZone: 'America/Toronto' }),
+      simExpiry: expires.toLocaleDateString('en-CA', { timeZone: 'America/Toronto' }),
       exampleExpiry: expires.toLocaleDateString(req.lang + '-CA', {
         timeZone: 'America/Toronto', day: 'numeric', month: 'short', year: 'numeric' }),
     });

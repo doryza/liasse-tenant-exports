@@ -1,0 +1,104 @@
+<%
+const fr = lang === 'fr';
+const say = (f, e) => fr ? f : e;
+const money = n => fr ? n + ' $' : '$' + n;
+%>
+<section id="calculator" class="wrap calc" aria-labelledby="sim-title">
+  <header class="sim-head">
+    <div>
+      <p class="label"><%= say('Simulateur','Offer simulator') %></p>
+      <h2 id="sim-title"><%= say('Imaginez votre offre','Try an offer') %></h2>
+    </div>
+    <button type="button" class="sim-text" id="sim-reset"><span aria-hidden="true">↺</span> <%= say('Réinitialiser','Reset') %></button>
+  </header>
+  <div class="sim-presets" role="group" aria-label="<%= say('Exemples de passes','Example passes') %>">
+    <% for (const [label, cap, rate, minimum, qty, bill] of [
+      [say('Première visite','First visit'), 10, 50, 20, 25, 20],
+      [say('Visites répétées','Repeat visits'), 50, 25, 100, 100, 100],
+      [say('Achat important','Larger purchase'), 100, 20, 250, 20, 500]
+    ]) { %>
+      <button type="button" data-credit="<%= cap %>" data-rate="<%= rate %>" data-minimum="<%= minimum %>" data-count="<%= qty %>" data-bill="<%= bill %>" aria-pressed="<%= cap===50 %>">
+        <b><%= label %></b><span><%= money(cap) %> · <%= rate %><%= say(' %','%') %></span>
+      </button>
+    <% } %>
+  </div>
+  <div class="sim-layout">
+    <div class="sim-settings">
+      <h3><%= say('Votre passe','Your pass') %></h3>
+      <div class="sim-pair">
+        <label><%= say('Crédit par passe ($)','Pass credit ($)') %>
+          <input id="sim-cap" type="number" inputmode="decimal" min="0.01" max="100" step="0.01" value="50" aria-describedby="sim-limits" required>
+          <small id="sim-limits"><%= say('De 0,01 $ à 100 $','$0.01 to $100') %></small>
+        </label>
+        <label><%= say('Achat minimal ($)','Minimum spend ($)') %>
+          <input id="sim-minimum" type="number" inputmode="decimal" min="0" max="100000" step="0.01" value="100" required>
+          <small><%= say('0 $ pour aucun minimum','$0 for no minimum') %></small>
+        </label>
+      </div>
+      <fieldset><legend><%= say('Rabais par visite','Discount per visit') %></legend>
+      <div class="rates">
+        <% for(const n of [10,15,20,25,30,35,40,45,50]){ %>
+          <label class="<%= n === 50 ? 'peak-rate' : '' %>">
+            <input type="radio" name="rate" value="<%= n %>" <%= n === 25 ? 'checked' : '' %>>
+            <% if (n === 50) { %>
+              <span>
+                <svg class="glint" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M10 2C11 10 12 11 20 12C12 13 11 14 10 22C9 14 8 13 0 12C8 11 9 10 10 2ZM20 0Q20.5 3.5 24 4Q20.5 4.5 20 8Q19.5 4.5 16 4Q19.5 3.5 20 0Z"/></svg>
+                <b><%= say('50 %','50%') %></b><small><%= say('Offre vedette','Standout offer') %></small>
+              </span>
+            <% } else { %><span><%= n %><%= say(' %','%') %></span><% } %>
+          </label>
+        <% } %>
+      </div>
+    </fieldset>
+      <div class="sim-pair">
+        <label><%= say('Nombre de passes','Pass limit') %>
+          <input id="sim-count" type="number" min="1" max="100000" step="1" inputmode="numeric" value="100" required>
+        </label>
+        <label><%= say('Dernier jour valide','Valid through') %>
+          <input id="sim-expiry" type="date" min="<%= simToday %>" max="9999-12-31" value="<%= simExpiry %>" required>
+          <small><%= say('Heure de Toronto','Toronto time') %></small>
+        </label>
+      </div>
+      <div class="sim-funding">
+        <span><%= say('Rabais maximal à financer','Maximum discounts you fund') %></span>
+        <strong id="sim-budget"><%= fr ? '5 000 $' : '$5,000' %></strong>
+        <small id="sim-budget-detail"></small>
+      </div>
+    </div>
+    <div class="receipt">
+      <div class="sim-ticket">
+        <span class="label"><%= say('Coût pour le membre','Member exchanges') %></span>
+        <strong id="sim-cost">50 Promo Dollars</strong>
+        <span id="sim-rule"></span>
+      </div>
+      <div class="sim-body">
+        <h3><%= say('À la caisse','At checkout') %></h3>
+        <p class="sim-hint"><%= say('Simulez les achats admissibles avant taxes et avant l’échéance de la passe.', 'Try eligible purchases before tax and before the pass expires.') %></p>
+        <div id="sim-visits">
+          <div class="sim-visit">
+            <label><span><%= say('Visite 1 ($)','Visit 1 ($)') %></span>
+              <input id="bill" type="number" inputmode="decimal" min="0.01" max="100000" step="0.01" value="100" required>
+            </label>
+            <output></output>
+          </div>
+        </div>
+        <button type="button" class="sim-text" id="sim-add">＋ <%= say('Ajouter une visite','Add a visit') %></button>
+        <div aria-live="polite" aria-atomic="true">
+          <dl>
+            <% for(const [id,label,value] of [
+              ['amount',say('Total des achats','Total purchases'),money(100)],['discount',say('Rabais total','Total discount'),'−'+money(25)],
+              ['due',say('À payer avant taxes','Due before tax'),money(75)],['left',say('Crédit restant','Credit left'),money(25)]
+            ]) { %><div><dt><%= label %></dt><dd id="<%= id %>"><%= value %></dd></div><% } %>
+          </dl>
+          <meter id="sim-meter" min="0" max="5000" value="2500" aria-label="<%= say('Crédit utilisé','Credit used') %>"></meter>
+          <small class="sim-hint" id="sim-advice"></small>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="sim-bottom">
+    <p id="sim-guide" role="status"><%= say('Vérifiez les réglages dans votre espace commerce avant de publier.', 'Review these settings in your business account before publishing.') %></p>
+    <a class="primary" id="sim-open" href="<%= start %>"><%= say('Créer cette offre','Use these settings') %> <span>→</span></a>
+  </footer>
+  <noscript><%= say('Activez JavaScript pour modifier cet exemple.', 'Enable JavaScript to change this example.') %></noscript>
+</section>

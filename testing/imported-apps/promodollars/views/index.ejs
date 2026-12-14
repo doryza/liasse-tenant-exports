@@ -36,7 +36,7 @@ const money = n => fr ? n + ' $' : '$' + n;
   <a class="logo" href="<%= homeHref %>"><span class="mark"><%- include('partials/coin') %></span>Promo Dollars</a>
   <nav aria-label="<%= say('Navigation','Navigation') %>">
     <a href="<%= homeHref %>#how"><%= say('Fonctionnement','How it works') %></a>
-    <a href="<%= homeHref %>#calculator"><%= say('Simulateur','Calculator') %></a>
+    <a href="<%= homeHref %>#calculator"><%= say('Simulateur','Simulator') %></a>
     <a href="<%= homeHref %>#faq">FAQ</a>
     <a href="<%= portal %>?lng=<%= lang %>#login"><%= say('Espace commerce','Business portal') %> ↗</a>
   </nav>
@@ -64,7 +64,7 @@ const money = n => fr ? n + ' $' : '$' + n;
     </div>
     <div class="cta"><a class="primary" href="<%= start %>"><%= say('Créer une offre','Create an offer') %> <span>→</span></a>
     <a class="quiet" href="<%= shop %>"><%= say('Voir les passes','Shop passes') %> ↗</a></div>
-    <p class="pilot-note"><%= say('Projet pilote gratuit pour les commerces approuvés.', 'Free for approved businesses during the pilot.') %></p>
+    <p class="pilot-note"><%= say('Projet pilote gratuit pour les commerces approuvés.', 'Free for approved businesses during the pilot.') %> <a href="<%= homeHref %>#calculator"><%= say('Simuler une offre','Try the simulator') %> ↓</a></p>
   </div>
   <figure class="art" aria-label="<%= say('Exemple de passe Spa Boréal','Example Spa Boréal pass') %>">
     <svg class="rings" viewBox="0 0 620 620" fill="none" aria-hidden="true">
@@ -91,41 +91,7 @@ const money = n => fr ? n + ' $' : '$' + n;
     <article><span>0<%= i+1 %></span><h2><%= title %></h2><p><%= body %></p></article>
   <% } %>
 </section>
-<section id="calculator" class="wrap calc">
-  <div>
-    <p class="label"><%= say('Simulateur','Offer calculator') %></p>
-    <h2><%= say('Combien offrez-vous ?','What will you offer?') %></h2>
-    <p><%= say('Une passe de 50 $ coûte 50 Promo Dollars. Chaque visite de 100 $ ou plus donne droit au taux choisi, jusqu’à épuisement de la passe.', 'A $50 pass costs 50 Promo Dollars. Your rate applies to each eligible visit of $100 or more, up to the credit left on the pass.') %></p>
-    <fieldset><legend><%= say('Rabais par visite','Discount per visit') %></legend>
-      <div class="rates">
-        <% for(const n of [10,15,20,25,30,35,40,45,50]){ %>
-          <label class="<%= n === 50 ? 'peak-rate' : '' %>">
-            <input type="radio" name="rate" value="<%= n %>" <%= n === 25 ? 'checked' : '' %>>
-            <% if (n === 50) { %>
-              <span>
-                <svg class="glint" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M10 2C11 10 12 11 20 12C12 13 11 14 10 22C9 14 8 13 0 12C8 11 9 10 10 2ZM20 0Q20.5 3.5 24 4Q20.5 4.5 20 8Q19.5 4.5 16 4Q19.5 3.5 20 0Z"/></svg>
-                <b><%= say('50 %','50%') %></b><small><%= say('Offre vedette','Standout offer') %></small>
-              </span>
-            <% } else { %><span><%= n %><%= say(' %','%') %></span><% } %>
-          </label>
-        <% } %>
-      </div>
-    </fieldset>
-    <label class="range" for="bill"><%= say('Sous-total admissible','Eligible subtotal') %> <output id="subtotal"><%= money(100) %></output></label>
-    <input id="bill" type="range" min="100" max="500" value="100" step="5">
-  </div>
-  <div class="receipt" aria-live="polite">
-    <p class="label">Spa Boréal</p>
-    <dl>
-    <% for(const [id,label,value] of [
-      ['amount',say('Sous-total','Subtotal'),money(100)],['discount',say('Rabais de la passe','Pass discount'),'−'+money(25)],
-      ['due',say('À payer avant taxes','Due before tax'),money(75)],['left',say('Solde de la passe','Left on the pass'),money(25)]
-    ]) { %><div><dt><%= label %></dt><dd id="<%= id %>"><%= value %></dd></div><% } %>
-    </dl>
-    <small id="full-credit" hidden><%= say('Le client utilise tout le crédit de sa passe en une visite.', 'The customer uses the full pass credit in one visit.') %></small>
-    <small id="remaining-credit"><%= say('Le solde peut servir lors d’une autre visite avant l’échéance.','Unused credit is good for another qualifying visit before expiry.') %></small>
-  </div>
-</section>
+<%- include('partials/simulator', { start }) %>
 <section id="faq" class="wrap faq"><h2><%= say('Questions fréquentes','Common questions') %></h2>
 <div>
 <% for(const [q,a] of [
