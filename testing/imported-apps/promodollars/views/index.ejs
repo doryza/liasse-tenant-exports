@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="public/css/site.css">
 <link rel="stylesheet" href="public/css/partners.css">
 <script defer src="public/js/partners.js"></script>
+<% if (!demo) { %><script defer src="public/js/ledger.js"></script><% } %>
 </head>
 <%
 const fr = lang === 'fr';
@@ -25,6 +26,7 @@ const start = portal + '?lng=' + lang + '#create';
 const shop = demo ? portal + '/passes?lng=' + lang : 'shop?lang=' + lang;
 const motto = word('motto');
 const split = motto.indexOf('. ');
+const total = snapshot ? (snapshot.totalCents / 100).toLocaleString(lang + '-CA', { style: 'currency', currency: 'CAD' }) : '';
 const money = n => fr ? n + ' $' : '$' + n;
 %>
 <body class="partners">
@@ -45,11 +47,24 @@ const money = n => fr ? n + ' $' : '$' + n;
 </header>
 <main class="wrap hero" id="main">
   <div class="pitch">
-    <p class="label" data-setting-key="<%= wordKey('status') %>"><%= word('status') %></p>
-    <h1 data-setting-key="<%= wordKey('motto') %>"><%= split === -1 ? motto : motto.slice(0,split+1) %><% if(split !== -1) { %><br><em><%= motto.slice(split+2) %></em><% } %></h1>
-    <p class="lead"><%= say('Les membres de Command.Restaurant échangent leurs Promo Dollars contre une passe de rabais à votre image. Vous choisissez le taux, la limite et la date d’expiration.', 'Command.Restaurant members trade their Promo Dollars for a discount pass with your brand. You set the rate, the limit and the expiry date.') %></p>
+    <div class="ledger-eyebrow">
+      <p class="label" data-setting-key="<%= wordKey('status') %>"><%= word('status') %></p>
+      <% if (!demo) { %>
+      <span id="ledger-status" data-mode="snapshot"><%= snapshot ? say('Dernier relevé','Last reading') : say('Actualisation…','Updating…') %></span>
+      <% } %>
+    </div>
+    <div id="ledger" <%= snapshot ? '' : 'hidden' %>>
+      <h1><span id="ledger-amount" data-width="<%= total.length > 13 ? 'long' : total.length > 11 ? 'medium' : 'normal' %>" data-as-of="<%= snapshot ? snapshot.asOf : '' %>"><%= total %></span>
+        <span class="ledger-unit"><%= say('en Promo Dollars', 'in Promo Dollars') %></span></h1>
+      <p class="ledger-detail"><%= say('Solde total des membres de Command.Restaurant, y compris les Promo Dollars en attente.', 'Combined balance of Command.Restaurant members, including pending rewards.') %></p>
+    </div>
+    <div class="invitation">
+      <h2 data-setting-key="<%= wordKey('motto') %>"><%= split === -1 ? motto : motto.slice(0,split+1) %><% if(split !== -1) { %> <em><%= motto.slice(split+2) %></em><% } %></h2>
+      <p class="lead"><%= say('Invitez les membres à échanger leur solde disponible contre une passe de rabais à votre image. Vous fixez le taux, la limite et la date d’expiration.', 'Give members a reason to visit. Let them trade their available balance for your branded discount pass. You set the rate, limit and expiry date.') %></p>
+    </div>
     <div class="cta"><a class="primary" href="<%= start %>"><%= say('Créer une offre','Create an offer') %> <span>→</span></a>
     <a class="quiet" href="<%= shop %>"><%= say('Voir les passes','Shop passes') %> ↗</a></div>
+    <p class="pilot-note"><%= say('Projet pilote gratuit pour les commerces approuvés.', 'Free for approved businesses during the pilot.') %></p>
   </div>
   <figure class="art" aria-label="<%= say('Exemple de passe Spa Boréal','Example Spa Boréal pass') %>">
     <svg class="rings" viewBox="0 0 620 620" fill="none" aria-hidden="true">

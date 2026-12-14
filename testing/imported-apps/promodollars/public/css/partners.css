@@ -535,3 +535,89 @@
     margin-bottom: 15px;
   }
 }
+
+/* The figure belongs to the whole program. The pass alongside it is an example. */
+.hero .pitch { min-width: 0; container-type: inline-size; }
+.ledger-eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 23px;
+}
+.ledger-eyebrow .label { margin: 0; }
+#ledger-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 11px/1.45 var(--mono);
+  color: #e4d2ad;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+#ledger-status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+#ledger-status[data-mode="live"] { color: #8de9b6; }
+#ledger-status[data-mode="live"]::before { box-shadow: 0 0 0 4px #71e8a516; }
+#ledger[hidden] { display: none; }
+.hero #ledger h1 { margin: 26px 0 12px; }
+#ledger-amount, .ledger-unit { display: block; }
+#ledger-amount {
+  font: 500 clamp(34px, 7.8vw, 118px)/1 var(--serif);
+  font-size: min(17.8cqw, 118px);
+  letter-spacing: -.046em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: #f3d28a;
+  white-space: nowrap;
+}
+#ledger-amount[data-width="medium"] { font-size: min(14.2cqw, 100px); }
+#ledger-amount[data-width="long"] { font-size: min(8.5cqw, 68px); }
+.ledger-unit {
+  letter-spacing: -.045em;
+  font-size: min(9.6cqw, 56px);
+  line-height: 1.07;
+}
+.ledger-detail, .pilot-note {
+  color: #b6cbc1;
+  font: 400 15px/1.45 var(--sans);
+  max-width: 430px;
+}
+.invitation {
+  margin-top: 27px;
+  max-width: 510px;
+}
+#ledger:not([hidden]) + .invitation {
+  border-top: 1px solid #cfe6d339;
+  padding-top: 26px;
+}
+.invitation h2 {
+  margin: 0 0 11px;
+  font: 500 clamp(24px, 2.4vw, 34px)/1.12 var(--serif);
+  letter-spacing: -.035em;
+}
+.invitation .lead {
+  font-size: clamp(16px, 1.32vw, 18px);
+  line-height: 1.5;
+}
+.pitch .cta { margin: 25px 0 0; }
+.pilot-note { margin-top: 13px; font-size: 13px; }
+@media (min-width:761px) {
+  .partners .hero { padding-block: clamp(44px, 4.5vw, 74px); }
+}
+@media (max-width:760px) {
+  .partners .hero { padding-top: 35px; }
+  .hero #ledger h1 { margin: 23px 0 10px; }
+  .ledger-eyebrow { gap: 6px 15px; }
+  .ledger-eyebrow .label, #ledger-status { font-size: 10px; letter-spacing: .08em; }
+  .ledger-eyebrow .label { gap: 8px; }
+  .ledger-eyebrow .label::before { width: 18px; }
+  .ledger-detail { font-size: 14px; }
+  .invitation { margin-top: 19px; }
+  #ledger:not([hidden]) + .invitation { padding-top: 20px; }
+  .pitch .cta { margin-top: 21px; }
+  .pilot-note { margin-top: 10px; }
+}

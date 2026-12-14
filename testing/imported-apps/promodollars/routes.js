@@ -29,6 +29,15 @@ module.exports = function (services) {
   }
   const wrap = (fn) => async (req, res, next) => { try { await fn(req, res, next); } catch (e) { fail(req, res, e); } };
 
+  // The public homepage fallback bypasses all account and owner middleware.
+  const ledger = require('./lib/ledger')(services);
+  router.get('/api/ledger-total', wrap(async (_req, res) => {
+    res.set('Cache-Control', 'no-store, no-transform');
+    const snapshot = await ledger();
+    if (!snapshot) return res.status(503).json({ error: 'unavailable' });
+    res.json(snapshot);
+  }));
+
   // --- Request context ----------------------------------------------------
   router.use(wrap(async (req, res, next) => {
     const q = req.query.lang;
@@ -52,17 +61,19 @@ module.exports = function (services) {
   }));
 
   // --- The page -----------------------------------------------------------
-  function renderHome(req, res) {
+  async function renderHome(req, res) {
+    const snapshot = services.partnerDemo ? null : await ledger();
+    res.set('Cache-Control', 'no-store');
     const portal = services.partnerPortal || 'https://order.command.restaurant/promo-partners';
     const expires = new Date(Date.now() + 60 * 86400000);
-    res.render('index', { canonical: req.lang === 'en' ? 'en/' : '.', portal,
+    res.render('index', { snapshot, canonical: req.lang === 'en' ? 'en/' : '.', portal,
       demo: services.partnerDemo === true,
       exampleExpiry: expires.toLocaleDateString(req.lang + '-CA', {
         timeZone: 'America/Toronto', day: 'numeric', month: 'short', year: 'numeric' }),
     });
   }
-  router.get('/', renderHome);
-  router.get('/en/', renderHome);
+  router.get('/', wrap(renderHome));
+  router.get('/en/', wrap(renderHome));
   router.get('/en', (req, res) => res.redirect(301, tenantPath(req, '/en/')));
 
   // Member access is confined to the custom domain. Command owns the
